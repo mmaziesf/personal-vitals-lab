@@ -1,0 +1,16 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+analysis/output/
+__pycache__/
+*.pyc
+.venv/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
