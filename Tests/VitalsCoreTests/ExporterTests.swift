@@ -80,13 +80,16 @@ final class ExporterTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: result.zipURL.path))
         let zip = try Data(contentsOf: result.zipURL)
         XCTAssertEqual([UInt8](zip.prefix(4)), [0x50, 0x4B, 0x03, 0x04])
+        #if os(macOS) || os(Linux)
         try assertPythonCanRead(zip: result.zipURL)
+        #endif
         XCTAssertThrowsError(try Exporter(database: database).export(
             ExportRequest(typeIdentifiers: [heart], start: inside, end: outside),
             into: parent
         ))
     }
 
+    #if os(macOS) || os(Linux)
     private func assertPythonCanRead(zip url: URL) throws {
         let python = ["/usr/bin/python3", "/usr/local/bin/python3"].first {
             FileManager.default.isExecutableFile(atPath: $0)
@@ -115,6 +118,7 @@ final class ExporterTests: XCTestCase {
         let error = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
         XCTAssertEqual(process.terminationStatus, 0, error)
     }
+    #endif
 }
 
 enum CSVTable {

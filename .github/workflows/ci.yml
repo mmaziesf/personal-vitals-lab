@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: Linux package and analysis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Swift
+        uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "6.4.3"
+
+      - name: Cache SwiftPM
+        uses: actions/cache@v4
+        with:
+          path: |
+            .build
+            ~/.cache/org.swift.swiftpm
+          key: linux-spm-${{ hashFiles('Package.resolved') }}
+          restore-keys: linux-spm-
+
+      - name: Install SQLite headers
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+
+      - name: Swift package tests
+        run: swift test
+
+      - name: Python analysis tests
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r analysis/requirements.txt
+          .venv/bin/python -m unittest discover -s analysis -p 'test_*.py'
+
+  apple:
+    name: macOS build and simulator tests
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Show Xcode
+        run: |
+          xcode-select -p
+          xcodebuild -version
+          swift --version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Cache SwiftPM
+        uses: actions/cache@v4
+        with:
+          path: |
+            .build
+            SourcePackages
+            ~/Library/Caches/org.swift.swiftpm
+          key: macos-spm-${{ hashFiles('Package.resolved') }}
+          restore-keys: macos-spm-
+
+      - name: Generate the Xcode project
+        run: xcodegen generate
+
+      - name: Resolve simulators
+        id: sims
+        run: |
+          echo "ios=$(python3 .github/scripts/simulator_destination.py iphone)" >> "$GITHUB_OUTPUT"
+          echo "watch=$(python3 .github/scripts/simulator_destination.py watch)" >> "$GITHUB_OUTPUT"
+
+      - name: Swift package tests
+        run: swift test
+
+      - name: Build iOS app
+        run: |
+          xcodebuild \
+            -project PersonalVitalsLab.xcodeproj \
+            -scheme PersonalVitalsLab \
+            -destination "${{ steps.sims.outputs.ios }}" \
+            -clonedSourcePackagesDirPath SourcePackages \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Build watchOS app
+        run: |
+          xcodebuild \
+            -project PersonalVitalsLab.xcodeproj \
+            -scheme PersonalVitalsLabWatch \
+            -destination "${{ steps.sims.outputs.watch }}" \
+            -clonedSourcePackagesDirPath SourcePackages \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Test on the iOS simulator
+        run: |
+          xcodebuild \
+            -project PersonalVitalsLab.xcodeproj \
+            -scheme PersonalVitalsLab \
+            -destination "${{ steps.sims.outputs.ios }}" \
+            -clonedSourcePackagesDirPath SourcePackages \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            test

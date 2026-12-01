@@ -70,14 +70,40 @@ targets:
     entitlements:
       path: Apps/Watch/PersonalVitalsLabWatch.entitlements
 
+  # Logic tests for the simulator. They compile the same suite as `swift test`
+  # so `xcodebuild test` exercises VitalsCore against the iOS SDK, including HealthKit.
+  PersonalVitalsLabTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/VitalsCoreTests
+    dependencies:
+      - package: VitalsCore
+        product: VitalsCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.personalvitals.lab.tests
+        GENERATE_INFOPLIST_FILE: YES
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        BUNDLE_LOADER: ""
+        TEST_HOST: ""
+
 schemes:
   PersonalVitalsLab:
     build:
       targets:
         PersonalVitalsLab: all
         PersonalVitalsLabWatch: all
+        PersonalVitalsLabTests: [test]
     run:
       config: Debug
+    test:
+      config: Debug
+      targets:
+        - PersonalVitalsLabTests
   PersonalVitalsLabWatch:
     build:
       targets:
