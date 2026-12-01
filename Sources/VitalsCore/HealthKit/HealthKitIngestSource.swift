@@ -224,8 +224,8 @@ enum ECGVoltages {
                     }
                     return
                 }
-                if let measurement {
-                    let volts = measurement.quantity.doubleValue(for: .volt())
+                if let measurement, let quantity = measurement.quantity(for: .appleWatchSimilarToLeadI) {
+                    let volts = quantity.doubleValue(for: HKUnit.volt())
                     box.append(ECGVoltageDraft(timeSinceStart: measurement.timeSinceSampleStart, voltage: volts))
                 }
                 if done, let voltages = box.finish() {
