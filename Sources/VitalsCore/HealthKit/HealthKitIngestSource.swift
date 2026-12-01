@@ -216,25 +216,23 @@ enum ECGVoltages {
     static func fetch(store: HKHealthStore, electrocardiogram: HKElectrocardiogram) async throws -> [ECGVoltageDraft] {
         try await withCheckedThrowingContinuation { continuation in
             let box = VoltageBox()
-            let query = HKElectrocardiogramQuery(electrocardiogram: electrocardiogram) { _, result in
-                switch result {
-                case .measurement(let measurement):
-                    let volts = measurement.quantity.doubleValue(for: .volt())
-                    box.append(ECGVoltageDraft(timeSinceStart: measurement.timeSinceSampleStart, voltage: volts))
-                case .done:
-                    if let voltages = box.finish() {
-                        continuation.resume(returning: voltages)
-                    }
-                case .error(let error):
+            // The HealthKit callback is (query, measurement, done, error). `done` ends the series.
+            let handler: (HKElectrocardiogramQuery, HKElectrocardiogram.VoltageMeasurement?, Bool, Error?) -> Void = { _, measurement, done, error in
+                if let error {
                     if box.finish() != nil {
                         continuation.resume(throwing: error)
                     }
-                @unknown default:
-                    if box.finish() != nil {
-                        continuation.resume(throwing: VitalsError.message("Unknown ECG query result."))
-                    }
+                    return
+                }
+                if let measurement {
+                    let volts = measurement.quantity.doubleValue(for: .volt())
+                    box.append(ECGVoltageDraft(timeSinceStart: measurement.timeSinceSampleStart, voltage: volts))
+                }
+                if done, let voltages = box.finish() {
+                    continuation.resume(returning: voltages)
                 }
             }
+            let query = HKElectrocardiogramQuery(electrocardiogram: electrocardiogram, dataHandler: handler)
             store.execute(query)
         }
     }
