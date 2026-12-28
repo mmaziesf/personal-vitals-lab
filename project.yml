@@ -45,6 +45,11 @@ targets:
         SUPPORTS_MACCATALYST: NO
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+      configs:
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: Apple Distribution
+          PROVISIONING_PROFILE_SPECIFIER: PersonalVitalsLab AppStore
     entitlements:
       path: Apps/iOS/PersonalVitalsLab.entitlements
 
@@ -69,6 +74,11 @@ targets:
         TARGETED_DEVICE_FAMILY: "4"
         WATCHOS_DEPLOYMENT_TARGET: "10.0"
         SKIP_INSTALL: YES
+      configs:
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: Apple Distribution
+          PROVISIONING_PROFILE_SPECIFIER: PersonalVitalsLab Watch AppStore
     entitlements:
       path: Apps/Watch/PersonalVitalsLabWatch.entitlements
 

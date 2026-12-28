@@ -65,7 +65,9 @@ Health access:
 
 The watch screen can start a recording. That starts a workout (required for 800 Hz batched IMU) and the sensor channels you leave enabled. Stop it to save the workout into Health and to queue waveform chunk files for the phone. The iPhone Raw tab lists ingested sessions and sample counts. Events saved on the watch are stored on the watch immediately and sent to the phone with Watch Connectivity. The phone is the archive.
 
-Motion permission uses `NSMotionUsageDescription` on both apps. Water depth on Apple Watch Ultra also uses the standard Shallow Depth and Pressure capability. SensorKit is not used.
+Motion permission uses `NSMotionUsageDescription` on both apps. SensorKit is not used. Default Watch entitlements request HealthKit only so a signed TestFlight archive matches the current App Store profile. Water depth on Apple Watch Ultra still compiles; enable Shallow Depth and Pressure later with the steps in [docs/testflight.md](docs/testflight.md) and [docs/raw-sensor-capabilities.md](docs/raw-sensor-capabilities.md).
+
+Signed TestFlight archives are a manual GitHub Actions workflow. Leave `upload_testflight` false for a dry-run export, then turn it on after the App Store Connect app record exists. See [docs/testflight.md](docs/testflight.md).
 
 ### The 7-day re-sign
 
@@ -73,7 +75,7 @@ A free Personal Team provisioning profile expires 7 days after Xcode issues it. 
 
 Reinstalling by running from Xcode over the existing app keeps the on-device SQLite file. Deleting the app deletes the archive. Export a zip before the profile expires if you cannot get back to the Mac that week.
 
-The default entitlements file contains only `com.apple.developer.healthkit`. It does not request iCloud, push, App Groups, or background modes. HealthKit itself is what the app needs in order to read samples. If a future Xcode refuses that entitlement for a Personal Team, a paid Apple Developer Program membership is required to read Health data. There is no way to read HealthKit without the entitlement.
+The default iPhone and Watch entitlements files contain only `com.apple.developer.healthkit`. They do not request iCloud, push, App Groups, background modes, or Shallow Depth and Pressure. HealthKit itself is what the app needs in order to read samples. If a future Xcode refuses that entitlement for a Personal Team, a paid Apple Developer Program membership is required to read Health data. There is no way to read HealthKit without the entitlement.
 
 ## Repository layout
 
@@ -88,6 +90,8 @@ The default entitlements file contains only `com.apple.developer.healthkit`. It 
 | `analysis` | Pandas plots of an export. |
 | `docs/healthkit-background-delivery.md` | How to turn background delivery on later. |
 | `docs/raw-sensor-capabilities.md` | What watch and phone sensors are raw, processed, SensorKit-only, or absent. |
+| `docs/testflight.md` | Manual TestFlight archive, App Store signing, and optional Ultra depth entitlement. |
+| `.github/workflows/testflight.yml` | Manual signed archive; optional upload to TestFlight. |
 
 ## Architecture
 

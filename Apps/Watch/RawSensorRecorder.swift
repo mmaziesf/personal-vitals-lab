@@ -337,7 +337,11 @@ final class RawSensorRecorder: NSObject, ObservableObject {
     }
 
     private func startWaterSubmersion() {
-        guard #available(watchOS 9.0, *), CMWaterSubmersionManager.waterSubmersionAvailable else { return }
+        guard #available(watchOS 9.0, *) else { return }
+        // Default App Store entitlements omit Shallow Depth and Pressure.
+        // waterSubmersionAvailable is false off Ultra / Simulator; missing
+        // entitlement surfaces later as CMErrorNotEntitled on the delegate.
+        guard CMWaterSubmersionManager.waterSubmersionAvailable else { return }
         let manager = CMWaterSubmersionManager()
         manager.delegate = self
         water = manager
@@ -514,7 +518,10 @@ extension RawSensorRecorder: CMWaterSubmersionManagerDelegate {
 
     func manager(_ manager: CMWaterSubmersionManager, errorOccurred error: Error) {
         DispatchQueue.main.async {
-            self.status = "Water sensor: \(error.localizedDescription)"
+            // Keep the rest of the session running when Ultra depth is missing
+            // or the signed app lacks Shallow Depth and Pressure.
+            self.water = nil
+            self.status = "Water sensor unavailable: \(error.localizedDescription)"
         }
     }
 }
