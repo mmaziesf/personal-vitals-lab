@@ -489,7 +489,7 @@ extension RawSensorRecorder: CMWaterSubmersionManagerDelegate {
                     measurement.surfacePressure.converted(to: .kilopascals).value,
                     Double(measurement.submersionState.rawValue),
                 ],
-                valueText: String(describing: measurement.depthState)
+                valueText: String(describing: measurement.submersionState)
             )
         )
     }
