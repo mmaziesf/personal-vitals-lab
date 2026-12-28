@@ -4,7 +4,7 @@ import GRDB
 /// Local SQLite archive. HealthKit anchors are opaque blobs; nothing in this type imports HealthKit.
 public final class VitalsDatabase: Sendable {
     public let path: String
-    private let queue: DatabaseQueue
+    let queue: DatabaseQueue
 
     public init(path: String) throws {
         var configuration = Configuration()
@@ -581,6 +581,9 @@ public final class VitalsDatabase: Sendable {
         migrator.registerMigration("v1_initial") { db in
             try db.execute(sql: Schema.v1)
         }
+        migrator.registerMigration("v2_raw_sensors") { db in
+            try db.execute(sql: Schema.v2)
+        }
         return migrator
     }()
 
@@ -590,7 +593,7 @@ public final class VitalsDatabase: Sendable {
         "device_model", "device_hardware_version", "device_software_version", "metadata_json",
     ]
 
-    private func writeQuery(
+    func writeQuery(
         to url: URL,
         header: [String],
         sql: String,
@@ -867,12 +870,12 @@ public final class VitalsDatabase: Sendable {
         )
     }
 
-    private static func text(_ row: Row, _ column: String) -> String {
+    static func text(_ row: Row, _ column: String) -> String {
         let value: String? = row[column]
         return value ?? ""
     }
 
-    private static func number(_ row: Row, _ column: String) -> String {
+    static func number(_ row: Row, _ column: String) -> String {
         let value: Double? = row[column]
         return NumberText.string(value)
     }
@@ -1004,6 +1007,58 @@ private enum Schema {
         last_sync_at TEXT,
         last_error TEXT
     );
+    """
+
+    static let v2 = """
+    CREATE TABLE raw_sensor_sessions (
+        session_id TEXT PRIMARY KEY NOT NULL,
+        started_at TEXT NOT NULL,
+        ended_at TEXT,
+        device_name TEXT,
+        device_model TEXT,
+        hardware_version TEXT,
+        software_version TEXT,
+        channels_json TEXT NOT NULL,
+        activity TEXT,
+        imu_source TEXT,
+        sample_count INTEGER NOT NULL DEFAULT 0,
+        chunk_count INTEGER NOT NULL DEFAULT 0,
+        transfer_status TEXT NOT NULL,
+        ingested_at TEXT,
+        notes TEXT
+    );
+    CREATE INDEX idx_raw_sessions_start ON raw_sensor_sessions(started_at);
+
+    CREATE TABLE raw_sensor_chunks (
+        chunk_id TEXT PRIMARY KEY NOT NULL,
+        session_id TEXT NOT NULL REFERENCES raw_sensor_sessions(session_id) ON DELETE CASCADE,
+        channel TEXT NOT NULL,
+        sequence INTEGER NOT NULL,
+        nominal_sample_rate_hz REAL,
+        unit TEXT,
+        axes TEXT,
+        sample_count INTEGER NOT NULL,
+        started_at TEXT NOT NULL,
+        ended_at TEXT NOT NULL,
+        ingested_at TEXT NOT NULL,
+        UNIQUE(session_id, channel, sequence)
+    );
+    CREATE INDEX idx_raw_chunks_session ON raw_sensor_chunks(session_id, channel, sequence);
+
+    CREATE TABLE raw_sensor_samples (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        session_id TEXT NOT NULL,
+        chunk_id TEXT NOT NULL REFERENCES raw_sensor_chunks(chunk_id) ON DELETE CASCADE,
+        channel TEXT NOT NULL,
+        timestamp TEXT NOT NULL,
+        t_seconds REAL NOT NULL,
+        v0 REAL,
+        v1 REAL,
+        v2 REAL,
+        v3 REAL,
+        value_text TEXT
+    );
+    CREATE INDEX idx_raw_samples_session_channel ON raw_sensor_samples(session_id, channel, t_seconds);
     """
 }
 

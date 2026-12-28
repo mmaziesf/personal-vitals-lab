@@ -4,7 +4,7 @@ A personal iPhone and Apple Watch app for collecting your own HealthKit vital si
 
 This is not an App Store product and it is not a medical device. It does not diagnose, treat, or interpret results. Nothing here is a substitute for a clinician.
 
-Phase 1 is ingest, local storage, and export. Later phases can compute baselines on device and expand the watch app. Those are not built yet.
+Phase 1 is HealthKit ingest, local storage, and export. This branch adds watch raw-sensor waveform capture, Watch Connectivity file transfer, and export of those sessions. Daily baselines on device are still later work.
 
 ## What Phase 1 does
 
@@ -13,19 +13,19 @@ Phase 1 is ingest, local storage, and export. Later phases can compute baselines
 - Stores the archive in SQLite through [GRDB](https://github.com/groue/GRDB.swift) on the iPhone. The watch keeps its own small event database and sends events to the phone.
 - Exports a zip of CSV files plus `manifest.json` through the share sheet, for the types and date range you pick.
 - A watch app that can start an `HKWorkoutSession` (so the watch samples heart rate more often) and log a symptom, illness, medication, lab, or note.
+- Watch raw recording: high-rate IMU (`CMBatchedSensorManager` with `CMMotionManager` fallback), gyroscope, magnetometer, barometer, optional Ultra water depth, background accelerometer, and live workout quantities. Sessions move to the iPhone as chunk files (`WCSession.transferFile`) and show on the Raw tab.
+
+Sensor access, rates, and what stays processed-only or SensorKit-only is in [docs/raw-sensor-capabilities.md](docs/raw-sensor-capabilities.md). This is personal research, not a medical device.
 
 Background delivery, iCloud, and background modes are not in the default signing configuration. The hook to turn HealthKit background delivery on later is in [docs/healthkit-background-delivery.md](docs/healthkit-background-delivery.md).
 
 ## What was verified here
 
-This workspace has no Mac, so the iOS and watch targets were not compiled.
+Linux can run the shared package tests and the Python analysis tests. iOS and watchOS simulator builds run in GitHub Actions on macOS. Real waveforms still need an iPhone and Apple Watch.
 
-Verified on Linux with Swift 6.4.3:
+Verified on Linux with Swift 6.2.1: `swift test` for `VitalsCore`, including raw-sensor chunk codecs, idempotent ingest, and waveform export. Python tests cover the daily-baseline plot and the raw-waveform summary.
 
-- `swift test` for the `VitalsCore` package: 23 tests covering CSV escaping, RR intervals, sleep and ECG value names, SQLite upserts, deletions, heartbeat and ECG series, event validation, anchors, the ingest coordinator, and zip export (including Python's `zipfile` reading the archive).
-- `python3 -m unittest discover -s analysis -p 'test_*.py'` for the daily-baseline plot.
-
-You still need a Mac to generate the Xcode project, sign it, and install it on a device.
+You still need a Mac to generate the Xcode project, sign it, and install it on a device. High-rate batched IMU, water depth, and Watch Connectivity file transfer need real hardware.
 
 ## Set up on a Mac
 
@@ -63,7 +63,9 @@ Health access:
 2. Turn on every category you want archived. Categories the watch does not record (for example ECG on a watch without the ECG app, or wrist temperature on an older watch) stay empty. That is expected.
 3. Leave the app in the foreground for the first sync. Years of heart rate can take a while. Status rows show a count and the last sample time when each type finishes. An error on a row is stored and the anchor is kept, so the next sync retries that page.
 
-The watch screen can start a workout. Stop it to save the workout into Health. The iPhone app picks the workout up on the next sync, along with the denser heart-rate samples Health stored for that session. Events saved on the watch are stored on the watch immediately and sent to the phone with Watch Connectivity. The phone is the archive.
+The watch screen can start a recording. That starts a workout (required for 800 Hz batched IMU) and the sensor channels you leave enabled. Stop it to save the workout into Health and to queue waveform chunk files for the phone. The iPhone Raw tab lists ingested sessions and sample counts. Events saved on the watch are stored on the watch immediately and sent to the phone with Watch Connectivity. The phone is the archive.
+
+Motion permission uses `NSMotionUsageDescription` on both apps. Water depth on Apple Watch Ultra also uses the standard Shallow Depth and Pressure capability. SensorKit is not used.
 
 ### The 7-day re-sign
 
@@ -85,6 +87,7 @@ The default entitlements file contains only `com.apple.developer.healthkit`. It 
 | `project.yml` | XcodeGen spec for the iOS app, the watch app, and the local package. |
 | `analysis` | Pandas plots of an export. |
 | `docs/healthkit-background-delivery.md` | How to turn background delivery on later. |
+| `docs/raw-sensor-capabilities.md` | What watch and phone sensors are raw, processed, SensorKit-only, or absent. |
 
 ## Architecture
 
@@ -125,6 +128,8 @@ Overlapping syncs (launch plus a foreground event) share one pass. The coordinat
 
 `daily_features` — stub, unique on `(day, feature_name)`. Phase 1 does not compute rows. The analysis script computes baselines from the raw CSVs instead. The table is there so a later phase can fill it without a migration surprise. You can still export it.
 
+`raw_sensor_sessions`, `raw_sensor_chunks`, `raw_sensor_samples` — watch waveform sessions. A chunk is unique on `chunk_id`, so a repeated Watch Connectivity delivery does not duplicate samples.
+
 `sample_deletions` — tombstones. The original start time is copied off the row before it is deleted, when we had it.
 
 `sync_anchors` — opaque anchor blob, last sync time, and the last error string. An error does not clear the anchor.
@@ -138,6 +143,7 @@ The share sheet sends one zip:
 - `series/heartbeat_series.csv` and `series/heartbeat_beats.csv`
 - `series/ecg_records.csv` and `series/ecg_voltages.csv`
 - `user_events.csv`, `daily_features.csv`, `deletions.csv`
+- `raw/sessions.csv`, `raw/chunks.csv`, `raw/samples.csv`
 
 Parquet is not used. A Parquet writer on iOS means a large native dependency, and these CSVs load in pandas directly. Nested beats and voltages are their own CSVs rather than JSON blobs for the same reason.
 
@@ -151,6 +157,12 @@ python3 analysis/vitals_plots.py /path/to/PersonalVitalsExport.zip --timezone Am
 That writes `analysis/output/daily_vitals.png` with daily means and a trailing 28-day baseline for resting heart rate, HRV SDNN, oxygen saturation, and respiratory rate. The baseline line starts after 7 days of daily means. `analysis/vitals_overview.ipynb` calls the same functions.
 
 Daily step totals are not plotted. Step samples from different sources overlap, and summing them without a dedupe rule would over-count. Phase 1 keeps the raw samples so that choice can be made later.
+
+```bash
+python3 analysis/raw_waveforms.py /path/to/PersonalVitalsExport.zip --json
+```
+
+That prints session, chunk, and per-channel sample counts from `raw/*.csv`.
 
 ## Tests
 
@@ -173,7 +185,7 @@ In Xcode, open `Package.swift` and run the `VitalsCore` tests if you want them i
 - Compute daily features on the phone into `daily_features`: resting heart rate, SDNN, RMSSD from the stored RR intervals, SpO2, respiratory rate, sleep-stage minutes, and steps with an explicit overlap rule.
 - Show a personal review of how today's value sits against the trailing 28-day baseline. That review stays on device and is not a diagnostic alert.
 - An ECG viewer that lines symptoms up with the voltage series already stored.
-- Watch capture beyond the workout shell: complications or a richer event log. Beat-level streaming during a session, if HealthKit's saved workout samples are coarser than you want.
+- Watch capture beyond the current recording session: complications, a richer event log, or on-device plots of a stored waveform.
 - An encrypted file backup you copy off the phone yourself. iCloud is still not part of the default configuration.
 
 ## Privacy

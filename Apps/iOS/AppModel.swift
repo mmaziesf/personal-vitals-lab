@@ -8,6 +8,7 @@ final class AppModel: ObservableObject {
     @Published var statuses: [TypeSyncReport] = []
     @Published var isSyncing = false
     @Published var events: [UserEvent] = []
+    @Published var rawSessions: [RawSensorSessionRecord] = []
     @Published var exportURL: URL?
     @Published var isExporting = false
     @Published var banner: String?
@@ -41,11 +42,17 @@ final class AppModel: ObservableObject {
                 self?.receiveWatchPayload(data)
             }
         }
+        receiver.onRawFile = { [weak self] data, metadata in
+            Task { @MainActor in
+                self?.receiveRawFile(data, metadata: metadata)
+            }
+        }
         receiver.start()
     }
 
     func onLaunch() async {
         reloadEvents()
+        reloadRawSessions()
         reloadStatus()
         await syncIfAuthorized()
     }
@@ -104,7 +111,14 @@ final class AppModel: ObservableObject {
         }
     }
 
-    func export(types: [String], start: Date, end: Date, includeEvents: Bool, includeDailyFeatures: Bool) {
+    func export(
+        types: [String],
+        start: Date,
+        end: Date,
+        includeEvents: Bool,
+        includeDailyFeatures: Bool,
+        includeRawWaveforms: Bool
+    ) {
         guard let database else { return }
         isExporting = true
         exportURL = nil
@@ -116,7 +130,8 @@ final class AppModel: ObservableObject {
                     start: start,
                     end: end,
                     includeEvents: includeEvents,
-                    includeDailyFeatures: includeDailyFeatures
+                    includeDailyFeatures: includeDailyFeatures,
+                    includeRawWaveforms: includeRawWaveforms
                 ),
                 into: FileManager.default.temporaryDirectory
             )
@@ -138,6 +153,16 @@ final class AppModel: ObservableObject {
         }
     }
 
+    private func receiveRawFile(_ data: Data, metadata: [String: Any]) {
+        guard let database else { return }
+        do {
+            try RawSensorIngest.ingestFile(data: data, metadata: metadata, into: database, ingestedAt: Date())
+            reloadRawSessions()
+        } catch {
+            banner = error.localizedDescription
+        }
+    }
+
     private func markAuthorizationRequested() {
         authorizationRequested = true
         UserDefaults.standard.set(true, forKey: defaultsKey)
@@ -145,6 +170,10 @@ final class AppModel: ObservableObject {
 
     private func reloadEvents() {
         events = (try? database?.events()) ?? []
+    }
+
+    func reloadRawSessions() {
+        rawSessions = (try? database?.rawSensorSessions()) ?? []
     }
 
     private func reloadStatus() {

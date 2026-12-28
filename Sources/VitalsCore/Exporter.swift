@@ -6,19 +6,22 @@ public struct ExportRequest: Sendable, Equatable {
     public var end: Date
     public var includeEvents: Bool
     public var includeDailyFeatures: Bool
+    public var includeRawWaveforms: Bool
 
     public init(
         typeIdentifiers: [String],
         start: Date,
         end: Date,
         includeEvents: Bool = true,
-        includeDailyFeatures: Bool = true
+        includeDailyFeatures: Bool = true,
+        includeRawWaveforms: Bool = true
     ) {
         self.typeIdentifiers = typeIdentifiers
         self.start = start
         self.end = end
         self.includeEvents = includeEvents
         self.includeDailyFeatures = includeDailyFeatures
+        self.includeRawWaveforms = includeRawWaveforms
     }
 }
 
@@ -66,8 +69,10 @@ public struct Exporter: Sendable {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let samplesDir = directory.appendingPathComponent("samples", isDirectory: true)
         let seriesDir = directory.appendingPathComponent("series", isDirectory: true)
+        let rawDir = directory.appendingPathComponent("raw", isDirectory: true)
         try FileManager.default.createDirectory(at: samplesDir, withIntermediateDirectories: true)
         try FileManager.default.createDirectory(at: seriesDir, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: rawDir, withIntermediateDirectories: true)
 
         var files: [ExportFile] = []
         let selected = request.typeIdentifiers
@@ -112,6 +117,17 @@ public struct Exporter: Sendable {
             let rows = try database.writeDailyFeaturesCSV(from: request.start, through: request.end, to: url)
             files.append(ExportFile(path: "daily_features.csv", rows: rows))
         }
+        if request.includeRawWaveforms {
+            let sessionsURL = rawDir.appendingPathComponent("sessions.csv")
+            let chunksURL = rawDir.appendingPathComponent("chunks.csv")
+            let samplesURL = rawDir.appendingPathComponent("samples.csv")
+            let sessionRows = try database.writeRawSessionsCSV(from: request.start, through: request.end, to: sessionsURL)
+            let chunkRows = try database.writeRawChunksCSV(from: request.start, through: request.end, to: chunksURL)
+            let sampleRows = try database.writeRawSamplesCSV(from: request.start, through: request.end, to: samplesURL)
+            files.append(ExportFile(path: "raw/sessions.csv", rows: sessionRows))
+            files.append(ExportFile(path: "raw/chunks.csv", rows: chunkRows))
+            files.append(ExportFile(path: "raw/samples.csv", rows: sampleRows))
+        }
         let deletionsURL = directory.appendingPathComponent("deletions.csv")
         let deletionRows = try database.writeDeletionsCSV(
             typeIdentifiers: selected,
@@ -123,16 +139,16 @@ public struct Exporter: Sendable {
 
         let manifest = Manifest(
             app: "PersonalVitalsLab",
-            phase: 1,
+            phase: 2,
             exportedAt: ISO8601Time.string(from: now),
             rangeStart: ISO8601Time.string(from: request.start),
             rangeEnd: ISO8601Time.string(from: request.end),
             timestampTimeZone: "UTC",
-            note: "Sample rows are included when their start instant falls in the range. Percent values are stored on a 0-100 scale. This export is personal research data, not a medical record.",
+            note: "Sample rows are included when their start instant falls in the range. Raw waveform sessions are included when the session start falls in the range. Percent values are stored on a 0-100 scale. This export is personal research data, not a medical record.",
             files: files.map { ManifestFile(path: $0.path, rows: $0.rows) }
         )
         let encoder = JSONEncoder()
-        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
         let manifestData = try encoder.encode(manifest)
         let manifestURL = directory.appendingPathComponent("manifest.json")
         try manifestData.write(to: manifestURL, options: .atomic)

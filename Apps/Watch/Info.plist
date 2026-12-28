@@ -20,6 +20,8 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Personal Vitals Lab records motion, barometer, and related sensor waveforms on Apple Watch during a session you start, so you can keep a personal research copy. It does not diagnose or treat any condition.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Personal Vitals Lab reads heart rate during a workout you start so the watch can show a live value. It does not diagnose or treat any condition.</string>
 	<key>NSHealthUpdateUsageDescription</key>

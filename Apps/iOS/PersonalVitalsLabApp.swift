@@ -13,7 +13,10 @@ struct PersonalVitalsLabApp: App {
                 .task { await model.onLaunch() }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active {
-                        Task { await model.syncIfAuthorized() }
+                        Task {
+                            await model.syncIfAuthorized()
+                            model.reloadRawSessions()
+                        }
                     }
                 }
         }

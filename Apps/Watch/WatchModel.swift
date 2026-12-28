@@ -9,18 +9,39 @@ final class WatchModel: ObservableObject {
     @Published var title = ""
     @Published var includeSeverity = false
     @Published var severity = 3
+    @Published var selection = RawChannelSelection()
+    @Published var pendingTransfers = 0
 
     let workout = WorkoutController()
+    let recorder: RawSensorRecorder
     private let database: VitalsDatabase?
-    private let sender = WatchEventSender()
+    private let connectivity = WatchConnectivityHub()
 
     init() {
         database = try? VitalsDatabase.openApplicationSupport()
+        recorder = RawSensorRecorder(transfer: connectivity)
+        workout.recorder = recorder
+        connectivity.onPendingCountChange = { [weak self] count in
+            Task { @MainActor in
+                self?.pendingTransfers = count
+            }
+        }
     }
 
     func start() {
-        sender.start()
+        connectivity.start()
+        pendingTransfers = connectivity.pendingCount
         reload()
+    }
+
+    func toggleRecording() async {
+        if recorder.isRecording || workout.isRunning {
+            recorder.stop(activity: workout.activity.rawValue)
+            await workout.stop()
+        } else {
+            await workout.start()
+            recorder.start(selection: selection, activity: workout.activity.rawValue)
+        }
     }
 
     func log() {
@@ -49,7 +70,7 @@ final class WatchModel: ObservableObject {
                 severity: event.severity,
                 startedAt: event.startedAt
             )
-            sender.send(envelope)
+            connectivity.send(event: envelope)
             title = ""
             message = "Saved. It will show on iPhone when the phone app is reachable."
             reload()
