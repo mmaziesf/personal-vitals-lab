@@ -16,17 +16,21 @@ jobs:
     name: Signed App Store archive
     runs-on: macos-15
     timeout-minutes: 60
-    env:
-      KEYCHAIN_PATH: ${{ runner.temp }}/app-signing.keychain-db
-      CERT_PATH: ${{ runner.temp }}/apple-distribution.p12
-      AUTH_KEY_PATH: ${{ runner.temp }}/AuthKey.p8
-      IOS_PROFILE_PATH: ${{ runner.temp }}/ios.mobileprovision
-      WATCH_PROFILE_PATH: ${{ runner.temp }}/watch.mobileprovision
-      ARCHIVE_PATH: ${{ runner.temp }}/PersonalVitalsLab.xcarchive
-      EXPORT_PATH: ${{ runner.temp }}/export
-      EXPORT_OPTIONS_PATH: ${{ runner.temp }}/ExportOptions.plist
-      PROFILE_INSTALL_DIR: ${{ runner.temp }}/provisioning-profiles
     steps:
+      - name: Set signing paths
+        run: |
+          {
+            echo "KEYCHAIN_PATH=${RUNNER_TEMP}/app-signing.keychain-db"
+            echo "CERT_PATH=${RUNNER_TEMP}/apple-distribution.p12"
+            echo "AUTH_KEY_PATH=${RUNNER_TEMP}/AuthKey.p8"
+            echo "IOS_PROFILE_PATH=${RUNNER_TEMP}/ios.mobileprovision"
+            echo "WATCH_PROFILE_PATH=${RUNNER_TEMP}/watch.mobileprovision"
+            echo "ARCHIVE_PATH=${RUNNER_TEMP}/PersonalVitalsLab.xcarchive"
+            echo "EXPORT_PATH=${RUNNER_TEMP}/export"
+            echo "EXPORT_OPTIONS_PATH=${RUNNER_TEMP}/ExportOptions.plist"
+            echo "PROFILE_INSTALL_DIR=${RUNNER_TEMP}/provisioning-profiles"
+          } >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
 
       - name: Select newest Xcode
