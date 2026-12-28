@@ -1,2 +1,181 @@
-# personal-vitals-lab
-Personal iOS + watchOS vital-signs time-series lab (HealthKit ingest, local store, export, analysis)
+# Personal Vitals Lab
+
+A personal iPhone and Apple Watch app for collecting your own HealthKit vital signs as a time series, storing them on the device, and exporting them for long-term personal research.
+
+This is not an App Store product and it is not a medical device. It does not diagnose, treat, or interpret results. Nothing here is a substitute for a clinician.
+
+Phase 1 is ingest, local storage, and export. Later phases can compute baselines on device and expand the watch app. Those are not built yet.
+
+## What Phase 1 does
+
+- Requests read access for heart rate, resting heart rate, walking heart rate average, HRV (SDNN), beat-to-beat heartbeat series, respiratory rate, oxygen saturation, perfusion index, sleeping wrist temperature, sleep stages, ECG including voltage samples, AFib burden, VO2 max, walking steadiness and gait metrics, steps, active energy, exercise time, audio exposure, blood pressure, and related types. The full list is `VitalCatalog` in `Sources/VitalsCore/VitalCatalog.swift`.
+- Syncs each type with `HKAnchoredObjectQuery`, stores the anchor, backfills history on the first successful sync, and pulls only new and deleted samples on later launches and when the app returns to the foreground.
+- Stores the archive in SQLite through [GRDB](https://github.com/groue/GRDB.swift) on the iPhone. The watch keeps its own small event database and sends events to the phone.
+- Exports a zip of CSV files plus `manifest.json` through the share sheet, for the types and date range you pick.
+- A watch app that can start an `HKWorkoutSession` (so the watch samples heart rate more often) and log a symptom, illness, medication, lab, or note.
+
+Background delivery, iCloud, and background modes are not in the default signing configuration. The hook to turn HealthKit background delivery on later is in [docs/healthkit-background-delivery.md](docs/healthkit-background-delivery.md).
+
+## What was verified here
+
+This workspace has no Mac, so the iOS and watch targets were not compiled.
+
+Verified on Linux with Swift 6.4.3:
+
+- `swift test` for the `VitalsCore` package: 23 tests covering CSV escaping, RR intervals, sleep and ECG value names, SQLite upserts, deletions, heartbeat and ECG series, event validation, anchors, the ingest coordinator, and zip export (including Python's `zipfile` reading the archive).
+- `python3 -m unittest discover -s analysis -p 'test_*.py'` for the daily-baseline plot.
+
+You still need a Mac to generate the Xcode project, sign it, and install it on a device.
+
+## Set up on a Mac
+
+You need:
+
+- A Mac with Xcode 16.3 or newer. The shared package pins GRDB 7.12.1, which requires Swift 6.1.
+- An Apple Account. A free Personal Team is enough for the default project. Xcode calls this a Personal Team when the account is not in the paid Apple Developer Program.
+- An iPhone on iOS 17 or newer, and optionally a paired Apple Watch on watchOS 10 or newer.
+- [XcodeGen](https://github.com/yonaskolb/XcodeGen), so the project can be regenerated from `project.yml`.
+
+```bash
+brew install xcodegen
+cd /path/to/personal-vitals-lab
+xcodegen generate
+open PersonalVitalsLab.xcodeproj
+```
+
+Signing:
+
+1. Select the `PersonalVitalsLab` target, then Signing & Capabilities.
+2. Check "Automatically manage signing" and choose your Personal Team.
+3. Do the same for `PersonalVitalsLabWatch`.
+4. Bundle IDs in the default project are `dev.personalvitals.lab` and `dev.personalvitals.lab.watchkitapp`. If Xcode says a bundle ID is unavailable, change both `PRODUCT_BUNDLE_IDENTIFIER` values in `project.yml`, set `WKCompanionAppBundleIdentifier` in `Apps/Watch/Info.plist` to the iPhone bundle ID, and run `xcodegen generate` again.
+
+Install:
+
+1. Plug in the iPhone, trust the computer, and select it as the run destination for the `PersonalVitalsLab` scheme.
+2. Press Run. The first build also embeds the watch app.
+3. On the iPhone, if the app will not open, go to Settings → General → VPN & Device Management and trust your developer certificate.
+4. To run the watch app directly, select the `PersonalVitalsLabWatch` scheme and the paired watch. With the phone scheme, the watch app is installed as the companion when the watch is paired and unlocked.
+
+Health access:
+
+1. Open the iPhone app and tap Enable Health access.
+2. Turn on every category you want archived. Categories the watch does not record (for example ECG on a watch without the ECG app, or wrist temperature on an older watch) stay empty. That is expected.
+3. Leave the app in the foreground for the first sync. Years of heart rate can take a while. Status rows show a count and the last sample time when each type finishes. An error on a row is stored and the anchor is kept, so the next sync retries that page.
+
+The watch screen can start a workout. Stop it to save the workout into Health. The iPhone app picks the workout up on the next sync, along with the denser heart-rate samples Health stored for that session. Events saved on the watch are stored on the watch immediately and sent to the phone with Watch Connectivity. The phone is the archive.
+
+### The 7-day re-sign
+
+A free Personal Team provisioning profile expires 7 days after Xcode issues it. When it expires, the installed app stops launching until you plug the phone in and press Run again. Apple documents the free-account limits (10 App IDs, 3 devices, 3 apps on a device, profiles that last 7 days) in [About your developer account](https://developer.apple.com/help/account/basics/about-your-developer-account/).
+
+Reinstalling by running from Xcode over the existing app keeps the on-device SQLite file. Deleting the app deletes the archive. Export a zip before the profile expires if you cannot get back to the Mac that week.
+
+The default entitlements file contains only `com.apple.developer.healthkit`. It does not request iCloud, push, App Groups, or background modes. HealthKit itself is what the app needs in order to read samples. If a future Xcode refuses that entitlement for a Personal Team, a paid Apple Developer Program membership is required to read Health data. There is no way to read HealthKit without the entitlement.
+
+## Repository layout
+
+| Path | Role |
+| --- | --- |
+| `Package.swift` | Shared `VitalsCore` package. `swift test` and `swift build` run here. |
+| `Sources/VitalsCore` | Models, catalog, SQLite, ingest coordinator, CSV/zip export. HealthKit is under `HealthKit/` and compiled only with `#if canImport(HealthKit)`. |
+| `Tests/VitalsCoreTests` | Unit tests that do not need HealthKit. |
+| `Apps/iOS` | SwiftUI iPhone app: onboarding, sync status, event log, export. |
+| `Apps/Watch` | SwiftUI watch app: workout session and quick event log. |
+| `project.yml` | XcodeGen spec for the iOS app, the watch app, and the local package. |
+| `analysis` | Pandas plots of an export. |
+| `docs/healthkit-background-delivery.md` | How to turn background delivery on later. |
+
+## Architecture
+
+`VitalsCore` is the part that can be tested on Linux. It does not import HealthKit.
+
+```
+HealthKit (iPhone)                    VitalsCore                         Export
+HKAnchoredObjectQuery  -->  HealthKitIngestSource  -->  IngestCoordinator  -->  SQLite
+                            maps samples, beats,        pages until the         samples, RR intervals,
+                            ECG voltages, deletions     source is exhausted     ECG voltages, events,
+                            to plain structs            and saves the anchor    daily-feature stub
+                                                                                    |
+                                                                              CSV + manifest.json
+                                                                              inside one zip
+```
+
+The ingest source is a protocol, `HealthIngestSource`. Tests supply pages of structs. On device, `HealthKitIngestSource` archives each `HKQueryAnchor` with `NSKeyedArchiver` and stores the blob next to the type. A page is committed, including its deletions, before the new anchor is saved. Inserts use the HealthKit UUID as the primary key, so a retry of the same page does not duplicate rows. If the anchor does not move and the source says there is more data, the sync stops and records an error instead of looping.
+
+Heartbeat series store one row per series and one row per beat. RR intervals are the gap between consecutive beat times, and they are left empty when HealthKit marks `precededByGap`. ECG voltage samples are stored in volts.
+
+Percent quantities (oxygen saturation, AFib burden, walking steadiness, walking asymmetry, double support, perfusion index) are stored on a 0–100 scale. HealthKit's percent unit is a 0–1 fraction; the conversion happens at ingest and is covered by `QuantityScaling`.
+
+Timestamps are UTC text `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'`, so sorting the text matches time order. A sample is included in an export when its start instant falls in the chosen range.
+
+The iPhone database lives at `Application Support/PersonalVitalsLab/vitals.sqlite` inside the app container. The watch has a separate file in its own container, used for the event log. Health samples are not copied to the watch in this phase; they already live in HealthKit and are read by the phone.
+
+Overlapping syncs (launch plus a foreground event) share one pass. The coordinator is an actor and will not run two backfills at once.
+
+## Schema
+
+`samples` — one row per HealthKit quantity, category, or workout. Columns: `hk_uuid`, `type_identifier`, `start_date`, `end_date`, `value`, `value_text`, `unit`, source and device fields, `metadata_json`, `ingested_at`. Workouts store duration in seconds in `value` and the activity name in `value_text`. Sleep stages store Apple's raw category integer in `value` and a name such as `asleepREM` in `value_text`.
+
+`heartbeat_series` and `heartbeat_beats` — series metadata, then `time_since_start`, `preceded_by_gap`, and `rr_interval` in seconds. Deleting a series cascades to its beats.
+
+`ecg_records` and `ecg_voltages` — classification, average heart rate (count/min), sampling frequency (Hz), symptoms status, and voltage samples in volts.
+
+`user_events` — `symptom`, `illness`, `medication`, `lab`, or `note`, with title, free-text notes, optional severity 0–10, start, and optional end. `client_uuid` deduplicates events forwarded from the watch.
+
+`daily_features` — stub, unique on `(day, feature_name)`. Phase 1 does not compute rows. The analysis script computes baselines from the raw CSVs instead. The table is there so a later phase can fill it without a migration surprise. You can still export it.
+
+`sample_deletions` — tombstones. The original start time is copied off the row before it is deleted, when we had it.
+
+`sync_anchors` — opaque anchor blob, last sync time, and the last error string. An error does not clear the anchor.
+
+## Export
+
+The share sheet sends one zip:
+
+- `manifest.json` — range, UTC note, and a file list with row counts
+- `samples/<HealthKit identifier>.csv` — quantity, category, and workout rows
+- `series/heartbeat_series.csv` and `series/heartbeat_beats.csv`
+- `series/ecg_records.csv` and `series/ecg_voltages.csv`
+- `user_events.csv`, `daily_features.csv`, `deletions.csv`
+
+Parquet is not used. A Parquet writer on iOS means a large native dependency, and these CSVs load in pandas directly. Nested beats and voltages are their own CSVs rather than JSON blobs for the same reason.
+
+## Analysis
+
+```bash
+python3 -m pip install -r analysis/requirements.txt
+python3 analysis/vitals_plots.py /path/to/PersonalVitalsExport.zip --timezone America/Los_Angeles
+```
+
+That writes `analysis/output/daily_vitals.png` with daily means and a trailing 28-day baseline for resting heart rate, HRV SDNN, oxygen saturation, and respiratory rate. The baseline line starts after 7 days of daily means. `analysis/vitals_overview.ipynb` calls the same functions.
+
+Daily step totals are not plotted. Step samples from different sources overlap, and summing them without a dedupe rule would over-count. Phase 1 keeps the raw samples so that choice can be made later.
+
+## Tests
+
+```bash
+# Core package. Works on macOS and on Linux (needs libsqlite3-dev and Swift 6.1+).
+swift test
+
+# Plot helper.
+python3 -m unittest discover -s analysis -p 'test_*.py'
+```
+
+Or `make test` when both toolchains are on `PATH`.
+
+In Xcode, open `Package.swift` and run the `VitalsCore` tests if you want them inside the IDE. The app scheme is for running on a device. The tests never call HealthKit.
+
+## Phase 2 and after
+
+- Turn on HealthKit background delivery with the steps in `docs/healthkit-background-delivery.md`. The observer query and hourly registration are already implemented and stay idle while the plist flag is false.
+- Let a watch workout keep running with the screen off (`WKBackgroundModes` = `workout-processing`). That key is documented next to background delivery and is not in the default plist.
+- Compute daily features on the phone into `daily_features`: resting heart rate, SDNN, RMSSD from the stored RR intervals, SpO2, respiratory rate, sleep-stage minutes, and steps with an explicit overlap rule.
+- Show a personal review of how today's value sits against the trailing 28-day baseline. That review stays on device and is not a diagnostic alert.
+- An ECG viewer that lines symptoms up with the voltage series already stored.
+- Watch capture beyond the workout shell: complications or a richer event log. Beat-level streaming during a session, if HealthKit's saved workout samples are coarser than you want.
+- An encrypted file backup you copy off the phone yourself. iCloud is still not part of the default configuration.
+
+## Privacy
+
+The app reads health data you approve and writes it to a database in the app container. It does not have an account, analytics, or a network API. Exports leave the device only when you share the zip.
