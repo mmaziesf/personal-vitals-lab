@@ -44,7 +44,7 @@ jobs:
 
   apple:
     name: macOS build and simulator tests
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -59,6 +59,19 @@ jobs:
           xcode-select -p
           xcodebuild -version
           swift --version
+
+      - name: Verify minimum iOS SDK (27+)
+        run: |
+          set -euo pipefail
+          IOS_SDK=$(xcrun --sdk iphoneos --show-sdk-version)
+          WATCH_SDK=$(xcrun --sdk watchos --show-sdk-version)
+          echo "iOS SDK: ${IOS_SDK}"
+          echo "watchOS SDK: ${WATCH_SDK}"
+          IOS_MAJOR="${IOS_SDK%%.*}"
+          if [ "${IOS_MAJOR}" -lt 27 ]; then
+            echo "::error::iOS SDK ${IOS_SDK} is below required minimum iOS 27 SDK (ITMS-90725)."
+            exit 1
+          fi
 
       - name: Install XcodeGen
         run: brew install xcodegen

@@ -14,7 +14,7 @@ permissions:
 jobs:
   archive:
     name: Signed App Store archive
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 60
     steps:
       - name: Set signing paths
@@ -42,6 +42,19 @@ jobs:
         run: |
           xcode-select -p
           xcodebuild -version
+
+      - name: Verify minimum iOS SDK (27+)
+        run: |
+          set -euo pipefail
+          IOS_SDK=$(xcrun --sdk iphoneos --show-sdk-version)
+          WATCH_SDK=$(xcrun --sdk watchos --show-sdk-version)
+          echo "iOS SDK: ${IOS_SDK}"
+          echo "watchOS SDK: ${WATCH_SDK}"
+          IOS_MAJOR="${IOS_SDK%%.*}"
+          if [ "${IOS_MAJOR}" -lt 27 ]; then
+            echo "::error::iOS SDK ${IOS_SDK} is below required minimum iOS 27 SDK (ITMS-90725)."
+            exit 1
+          fi
 
       - name: Install XcodeGen
         run: brew install xcodegen
