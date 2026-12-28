@@ -9,4 +9,7 @@ public enum VitalsCopy {
 
     public static let healthUpdateUsage =
         "Personal Vitals Lab saves workout sessions you start on Apple Watch so heart rate is recorded more often during those sessions. It does not diagnose or treat any condition."
+
+    public static let motionUsage =
+        "Personal Vitals Lab records motion, barometer, and related sensor waveforms on Apple Watch during a session you start, so you can keep a personal research copy. It does not diagnose or treat any condition."
 }

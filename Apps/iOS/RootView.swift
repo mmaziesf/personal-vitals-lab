@@ -16,6 +16,8 @@ struct RootView: View {
                         .tabItem { Label("Sync", systemImage: "heart.text.square") }
                     EventLogView()
                         .tabItem { Label("Log", systemImage: "list.bullet.clipboard") }
+                    RawSessionView()
+                        .tabItem { Label("Raw", systemImage: "waveform.path.ecg") }
                     ExportView()
                         .tabItem { Label("Export", systemImage: "square.and.arrow.up") }
                 }

@@ -7,6 +7,7 @@ struct ExportView: View {
     @State private var end = Date()
     @State private var includeEvents = true
     @State private var includeDailyFeatures = true
+    @State private var includeRawWaveforms = true
     @State private var selected: Set<String> = Set(VitalCatalog.all.map(\.identifier))
 
     var body: some View {
@@ -23,6 +24,7 @@ struct ExportView: View {
                 Section("Also include") {
                     Toggle("Event log", isOn: $includeEvents)
                     Toggle("Daily features", isOn: $includeDailyFeatures)
+                    Toggle("Raw waveforms", isOn: $includeRawWaveforms)
                 }
                 Section {
                     Button("Select all") { selected = Set(VitalCatalog.all.map(\.identifier)) }
@@ -52,7 +54,8 @@ struct ExportView: View {
                             start: start,
                             end: end,
                             includeEvents: includeEvents,
-                            includeDailyFeatures: includeDailyFeatures
+                            includeDailyFeatures: includeDailyFeatures,
+                            includeRawWaveforms: includeRawWaveforms
                         )
                     } label: {
                         if model.isExporting {
@@ -61,7 +64,7 @@ struct ExportView: View {
                             Text("Create export")
                         }
                     }
-                    .disabled(model.isExporting || selected.isEmpty)
+                    .disabled(model.isExporting || (selected.isEmpty && !includeRawWaveforms && !includeEvents && !includeDailyFeatures))
                     if let url = model.exportURL {
                         ShareLink(item: url) {
                             Label("Share zip", systemImage: "square.and.arrow.up")

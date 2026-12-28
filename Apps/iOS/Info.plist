@@ -24,6 +24,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSMotionUsageDescription</key>
+	<string>Personal Vitals Lab records motion, barometer, and related sensor waveforms on Apple Watch during a session you start, so you can keep a personal research copy. It does not diagnose or treat any condition.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Personal Vitals Lab reads heart rate, heart rate variability, blood oxygen, respiratory rate, wrist temperature, sleep, ECG, mobility, activity, and audio exposure from Health so you can keep and export a copy on this device for your own research. It does not diagnose or treat any condition.</string>
 	<key>NSHealthUpdateUsageDescription</key>

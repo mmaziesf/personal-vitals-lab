@@ -42,8 +42,26 @@ public final class HealthKitIngestSource: HealthIngestSource, @unchecked Sendabl
         guard healthDataAvailable else { throw VitalsError.healthDataUnavailable }
         let share: Set<HKSampleType> = [HKWorkoutType.workoutType()]
         var read = Set<HKObjectType>([HKWorkoutType.workoutType()])
-        if let heartRate = HKQuantityType.quantityType(forIdentifier: .heartRate) {
-            read.insert(heartRate)
+        let liveIdentifiers: [HKQuantityTypeIdentifier] = [
+            .heartRate,
+            .activeEnergyBurned,
+            .basalEnergyBurned,
+            .distanceWalkingRunning,
+            .runningSpeed,
+            .runningPower,
+            .runningStrideLength,
+            .runningGroundContactTime,
+            .runningVerticalOscillation,
+            .walkingSpeed,
+            .walkingStepLength,
+            .cyclingCadence,
+            .cyclingPower,
+            .cyclingSpeed,
+        ]
+        for identifier in liveIdentifiers {
+            if let type = HKQuantityType.quantityType(forIdentifier: identifier) {
+                read.insert(type)
+            }
         }
         try await store.requestAuthorization(toShare: share, read: read)
     }

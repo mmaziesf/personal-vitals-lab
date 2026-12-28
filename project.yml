@@ -39,6 +39,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: dev.personalvitals.lab
         PRODUCT_NAME: PersonalVitalsLab
         INFOPLIST_FILE: Apps/iOS/Info.plist
+        INFOPLIST_KEY_NSMotionUsageDescription: "Personal Vitals Lab records motion, barometer, and related sensor waveforms on Apple Watch during a session you start, so you can keep a personal research copy. It does not diagnose or treat any condition."
         CODE_SIGN_ENTITLEMENTS: Apps/iOS/PersonalVitalsLab.entitlements
         TARGETED_DEVICE_FAMILY: "1"
         SUPPORTS_MACCATALYST: NO
@@ -63,6 +64,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: dev.personalvitals.lab.watchkitapp
         PRODUCT_NAME: PersonalVitalsLabWatch
         INFOPLIST_FILE: Apps/Watch/Info.plist
+        INFOPLIST_KEY_NSMotionUsageDescription: "Personal Vitals Lab records motion, barometer, and related sensor waveforms on Apple Watch during a session you start, so you can keep a personal research copy. It does not diagnose or treat any condition."
         CODE_SIGN_ENTITLEMENTS: Apps/Watch/PersonalVitalsLabWatch.entitlements
         TARGETED_DEVICE_FAMILY: "4"
         WATCHOS_DEPLOYMENT_TARGET: "10.0"
@@ -77,6 +79,7 @@ targets:
     platform: iOS
     sources:
       - path: Tests/VitalsCoreTests
+      - path: Tests/PersonalVitalsLabTests
     dependencies:
       - package: VitalsCore
         product: VitalsCore
