@@ -147,6 +147,20 @@ jobs:
             DEVELOPMENT_TEAM="${APPLE_TEAM_ID}" \
             archive
 
+      - name: Verify HealthKit entitlement in signed archive
+        run: |
+          set -euo pipefail
+          IOS_APP="$ARCHIVE_PATH/Products/Applications/PersonalVitalsLab.app"
+          WATCH_APP="$IOS_APP/Watch/PersonalVitalsLabWatch.app"
+          for app in "$IOS_APP" "$WATCH_APP"; do
+            echo "Checking $app"
+            codesign -d --entitlements :- "$app" > /tmp/ent.plist 2>/dev/null
+            if ! /usr/libexec/PlistBuddy -c "Print :com.apple.developer.healthkit" /tmp/ent.plist | grep -q true; then
+              echo "::error::com.apple.developer.healthkit missing from $app"; cat /tmp/ent.plist; exit 1
+            fi
+          done
+          echo "HealthKit entitlement present in iOS and Watch apps."
+
       - name: Write ExportOptions.plist
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}

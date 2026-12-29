@@ -53,6 +53,9 @@ targets:
           PROVISIONING_PROFILE_SPECIFIER: PersonalVitalsLab AppStore
     entitlements:
       path: Apps/iOS/PersonalVitalsLab.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
 
   PersonalVitalsLabWatch:
     type: application
@@ -83,6 +86,9 @@ targets:
           PROVISIONING_PROFILE_SPECIFIER: PersonalVitalsLab Watch AppStore
     entitlements:
       path: Apps/Watch/PersonalVitalsLabWatch.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
 
   # Logic tests for the simulator. They compile the same suite as `swift test`
   # so `xcodebuild test` exercises VitalsCore against the iOS SDK, including HealthKit.
