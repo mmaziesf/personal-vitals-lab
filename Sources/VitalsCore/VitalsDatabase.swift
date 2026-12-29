@@ -600,18 +600,36 @@ public final class VitalsDatabase: Sendable {
         arguments: StatementArguments,
         fields: @escaping (Row) -> [String]
     ) throws -> Int {
-        try queue.read { db in
+        let control = ExportControl.current
+        try control?.checkCancellation()
+        return try queue.read { db in
             let writer = try LineWriter(url: url, header: header)
             let cursor = try Row.fetchCursor(db, sql: sql, arguments: arguments)
             var count = 0
-            while let row = try cursor.next() {
-                try writer.write(fields(row))
-                count += 1
+            // Stream the cursor in bounded batches; each batch drains its autoreleased
+            // SQLite/Foundation objects so memory does not grow with the table size.
+            while true {
+                var exhausted = false
+                try exportAutoreleasePool {
+                    for _ in 0..<Self.exportBatchSize {
+                        guard let row = try cursor.next() else {
+                            exhausted = true
+                            break
+                        }
+                        try writer.write(fields(row))
+                        count += 1
+                    }
+                }
+                try control?.checkCancellation()
+                control?.report(rows: count)
+                if exhausted { break }
             }
             try writer.close()
             return count
         }
     }
+
+    static let exportBatchSize = 2_000
 
     private static func upsertSample(_ db: Database, sample: SampleDraft, ingestedAt: Date) throws {
         guard !sample.hkUUID.isEmpty, !sample.typeIdentifier.isEmpty else {
@@ -1062,20 +1080,34 @@ private enum Schema {
     """
 }
 
-private final class LineWriter {
+final class LineWriter {
     private let handle: FileHandle
+    private var buffer = Data()
+    private static let flushThreshold = 256 * 1024
 
     init(url: URL, header: [String]) throws {
         _ = FileManager.default.createFile(atPath: url.path, contents: nil)
         handle = try FileHandle(forWritingTo: url)
+        buffer.reserveCapacity(Self.flushThreshold + 4096)
         try write(header)
     }
 
     func write(_ fields: [String]) throws {
-        try handle.write(contentsOf: Data((CSV.line(fields) + "\n").utf8))
+        buffer.append(contentsOf: (CSV.line(fields) + "\n").utf8)
+        if buffer.count >= Self.flushThreshold {
+            try flush()
+        }
+    }
+
+    private func flush() throws {
+        guard !buffer.isEmpty else { return }
+        try handle.write(contentsOf: buffer)
+        buffer.removeAll(keepingCapacity: true)
     }
 
     func close() throws {
+        try flush()
         try handle.close()
     }
 }
+

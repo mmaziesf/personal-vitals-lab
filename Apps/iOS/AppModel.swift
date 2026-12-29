@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import VitalsCore
 
 @MainActor
@@ -12,6 +13,8 @@ final class AppModel: ObservableObject {
     @Published var rawSessions: [RawSensorSessionRecord] = []
     @Published var exportURL: URL?
     @Published var isExporting = false
+    @Published var exportProgress: ExportProgress?
+    @Published var isCancellingExport = false
     @Published var banner: String?
     @Published var loadError: String?
 
@@ -21,6 +24,9 @@ final class AppModel: ObservableObject {
     private let receiver = PhoneEventReceiver()
     private let defaultsKey = "didRequestHealthAuthorization"
     private var lastProgressPublish = Date.distantPast
+    private var exportCancellation: ExportCancellation?
+    private var exportBackgroundTask: UIBackgroundTaskIdentifier = .invalid
+    private var exportGeneration = 0
 
     init() {
         authorizationRequested = UserDefaults.standard.bool(forKey: "didRequestHealthAuthorization")
@@ -130,26 +136,97 @@ final class AppModel: ObservableObject {
         includeDailyFeatures: Bool,
         includeRawWaveforms: Bool
     ) {
-        guard let database else { return }
-        isExporting = true
-        exportURL = nil
-        defer { isExporting = false }
-        do {
-            let result = try Exporter(database: database).export(
-                ExportRequest(
-                    typeIdentifiers: types,
-                    start: start,
-                    end: end,
-                    includeEvents: includeEvents,
-                    includeDailyFeatures: includeDailyFeatures,
-                    includeRawWaveforms: includeRawWaveforms
-                ),
-                into: FileManager.default.temporaryDirectory
-            )
-            exportURL = result.zipURL
-        } catch {
-            banner = error.localizedDescription
+        guard let database else {
+            banner = loadError ?? "The local database is not open."
+            return
         }
+        guard !isExporting else { return }
+        isExporting = true
+        isCancellingExport = false
+        exportURL = nil
+        exportProgress = nil
+        exportGeneration += 1
+        let generation = exportGeneration
+        let cancellation = ExportCancellation()
+        exportCancellation = cancellation
+        beginExportBackgroundTask(cancellation)
+        let request = ExportRequest(
+            typeIdentifiers: types,
+            start: start,
+            end: end,
+            includeEvents: includeEvents,
+            includeDailyFeatures: includeDailyFeatures,
+            includeRawWaveforms: includeRawWaveforms
+        )
+        let parent = FileManager.default.temporaryDirectory
+        // Run the export off the main actor so the UI stays responsive and the watchdog
+        // does not kill the app during a full-history export.
+        Task.detached(priority: .userInitiated) { [weak self] in
+            let outcome: Result<ExportResult, Error>
+            do {
+                let result = try Exporter(database: database).export(
+                    request,
+                    into: parent,
+                    cancellation: cancellation,
+                    progress: { progress in
+                        Task { @MainActor [weak self] in
+                            self?.applyExportProgress(progress, generation: generation)
+                        }
+                    }
+                )
+                outcome = .success(result)
+            } catch {
+                outcome = .failure(error)
+            }
+            await self?.finishExport(outcome, generation: generation)
+        }
+    }
+
+    func cancelExport() {
+        guard isExporting, let exportCancellation else { return }
+        isCancellingExport = true
+        exportCancellation.cancel()
+    }
+
+    private func applyExportProgress(_ progress: ExportProgress, generation: Int) {
+        guard isExporting, generation == exportGeneration else { return }
+        exportProgress = progress
+    }
+
+    private func finishExport(_ outcome: Result<ExportResult, Error>, generation: Int) {
+        guard generation == exportGeneration else { return }
+        isExporting = false
+        isCancellingExport = false
+        exportProgress = nil
+        exportCancellation = nil
+        endExportBackgroundTask()
+        switch outcome {
+        case .success(let result):
+            exportURL = result.zipURL
+        case .failure(let error):
+            exportURL = nil
+            if let exportError = error as? ExportError, exportError == .cancelled {
+                banner = "Export cancelled."
+            } else {
+                banner = "Export failed: \(error.localizedDescription)"
+            }
+        }
+    }
+
+    /// Asks iOS for extra time if the app is backgrounded mid-export. If that time runs out,
+    /// cancel cleanly instead of being suspended partway through a write.
+    private func beginExportBackgroundTask(_ cancellation: ExportCancellation) {
+        endExportBackgroundTask()
+        exportBackgroundTask = UIApplication.shared.beginBackgroundTask(withName: "PersonalVitalsLab.export") { [weak self] in
+            cancellation.cancel()
+            self?.endExportBackgroundTask()
+        }
+    }
+
+    private func endExportBackgroundTask() {
+        guard exportBackgroundTask != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(exportBackgroundTask)
+        exportBackgroundTask = .invalid
     }
 
     private func receiveWatchPayload(_ data: Data) {

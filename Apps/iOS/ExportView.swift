@@ -59,12 +59,39 @@ struct ExportView: View {
                         )
                     } label: {
                         if model.isExporting {
-                            ProgressView()
+                            HStack {
+                                ProgressView()
+                                Text(model.isCancellingExport ? "Cancelling…" : "Exporting…")
+                            }
                         } else {
                             Text("Create export")
                         }
                     }
                     .disabled(model.isExporting || (selected.isEmpty && !includeRawWaveforms && !includeEvents && !includeDailyFeatures))
+                    if model.isExporting {
+                        if let progress = model.exportProgress {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(progress.currentFile == "zip" ? "Building zip…" : "Writing \(progress.currentFile)")
+                                    .font(.subheadline)
+                                Text("\(progress.rowsWritten) rows in this file · \(progress.totalRows) rows total · file \(min(progress.filesCompleted + 1, max(progress.filesTotal, 1))) of \(progress.filesTotal)")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                if progress.filesTotal > 0 {
+                                    ProgressView(value: Double(progress.filesCompleted), total: Double(progress.filesTotal))
+                                }
+                            }
+                        } else {
+                            Text("Preparing export…")
+                                .font(.subheadline)
+                        }
+                        Button("Cancel export", role: .cancel) {
+                            model.cancelExport()
+                        }
+                        .disabled(model.isCancellingExport)
+                        Text("A full-history export can take several minutes. Keep the app open if you can.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                     if let url = model.exportURL {
                         ShareLink(item: url) {
                             Label("Share zip", systemImage: "square.and.arrow.up")
