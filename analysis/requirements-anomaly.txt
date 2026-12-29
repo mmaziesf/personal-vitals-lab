@@ -5,6 +5,7 @@ scikit-learn>=1.3
 matplotlib>=3.7
 # Optional (pipeline skips the detector if missing):
 # ruptures>=1.1
-# torch  (on Jetson use NVIDIA's JetPack wheel or the dustynv container, not plain pip)
+# torch  (on Jetson use analysis/anomaly/jetson/setup_torch_venv.sh: JetPack wheel + numpy 1.26.4)
+# chronos-forecasting>=1.5,<3  (Chronos-Bolt challenger; skipped if missing)
 # pyod
 # stumpy

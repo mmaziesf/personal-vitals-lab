@@ -106,3 +106,42 @@ Subclass `analysis.anomaly.detectors.Detector`, implement `score(daily, context)
   forecast's calibration on the same walk-forward protocol.
 - OpenMHC WBM reimplementation (CC-BY-4.0, https://huggingface.co/MyHeartCounts/openmhc-wbm-dp)
   as a frozen weekly encoder, pending a check that its input channels map onto this export.
+
+
+## v2: percentile scoring and injection-based model selection
+
+`python -m analysis.anomaly v2 --export <zip> --out <dir> [--episodes recalled.csv] [--injections 400] [--jobs 11] [--chronos tiny,small|none] [--no-stability] [--era-b-start YYYY-MM-DD]`
+
+Personal research only. Deviation from personal baseline; possible early-warning flags for personal review. Not a medical device.
+
+What v2 changes:
+
+- **Era split.** Era B starts at the first stretch with >= 3 core night signals (resting HR, night HR, HRV, respiratory rate, wrist temperature). Night detectors use Era B only; Era A feeds only a steps/activity baseline (diagnostic). A night with fewer than 3 core signals is marked *insufficient* and gets no score.
+- **Observed-night windows** (`scoring.window_index`): each feature's baseline is its last 30 OBSERVED nights (minimum 14), skipping the 3 most recent, so gaps never shrink a baseline.
+- **Empirical tail probabilities** (`scoring.tail_p`): each night's percentile within its window (mid-rank for ties) turned into a one-sided tail p in the direction of interest (resting/night HR up, HRV down, respiratory rate up, wrist temp up, sleep worse, SpO2 down). A value tied with a ceiling gets p >= 0.5, never an extreme.
+- **Floored z** (`scoring.floored_scale`): any remaining z uses scale = max(1.4826*MAD, Sn, feature resolution, 0.25*long-run SD). Used only to break ties and to size injections.
+- **Ceilings** (`scoring.ceiling_check`): a feature whose mode holds > 30% of nights is a ceiling; only movement beyond it in the direction of interest is scored. Sleep efficiency is always modelled as `sleep_drop` = drop below the personal ceiling (0 at the ceiling) plus a below-ceiling indicator.
+
+Detectors (`v2detectors.py`):
+
+| name | role |
+|---|---|
+| robust_pct | primary: mean of the top-3 directional -log10(tail p), two-night mean |
+| iforest_pct | primary: walk-forward Isolation Forest on tail scores + 3-day deltas + missingness count, 10 seeds averaged |
+| ensemble | primary: robust AND iForest (min of their real-data ECDF ranks) |
+| cusum_drift | separate slow-drift channel: two-sided CuSum on resting HR and wrist temp |
+| kofn_k2/k3/k4 | challenger: k of n features with tail p <= 0.10; k picked by the injection test |
+| rollmed_resid | challenger baseline: distance outside a rolling-median 10-90% band (RHR, HRV, temp) |
+| chronos_tiny / chronos_small | challenger (needs torch): Chronos-Bolt one-night-ahead 10-90% band residual; kept only if its interval calibration beats the rolling median |
+
+ECOD/COPOD, matrix profile, NightSignal and CuSum-RHR-only are computed as diagnostics, not alerters. BOCPD (`bocpd.py`) on the multivariate percentile series is reported as regime context only.
+
+Model selection (`injection.py`): illness-like bumps (ramp 1-3, peak 2-4, recovery 3-5 nights) are injected one at a time into the REAL Era B nights, only on observed nights, sized in the person's own trailing robust SD: RHR +k, night HR +k, HRV -k, temp +0.8k, resp +0.5k, sleep efficiency -0.5k, plus single-feature variants, k in {0.5, 1, 1.5, 2, 3}. Thresholds are fixed on the real data at 2 alert onsets per 30 scored nights. A hit is a new alert from start-1 to peak end+1; injections mostly in gaps count as undetectable. Winner = lowest minimum detectable effect (smallest k with >= 80% hits), ties broken by earlier median lead.
+
+Stability (`stability.py`): reruns with 10 iForest seed sets, start offsets of 30/60/90 days and windows of 21/30/45 nights; Jaccard overlap of real-data alert days vs the base run; mean below 0.5 rejects a detector.
+
+Labels later (`labels.py`): with 5-20 recalled episodes, leave-one-event-out tuning of the alert budget. With fewer, episodes are only used to check hits. Nothing is tuned on labels yet.
+
+Outputs (local folder, 0700): `summary_v2.md`, `run_v2.json`, `detector_table.csv`, `injection_summary.csv`, `chronos_calibration.csv`, `ceilings.csv`, `daily_scores_v2.csv`. Never copy these off the machine that ran them.
+
+Jetson: `analysis/anomaly/jetson/setup_torch_venv.sh` builds `.venv-torch` (numpy 1.26.4 + JetPack torch wheel + chronos-forecasting, weights downloaded on the Jetson); `analysis/anomaly/jetson/run_v2.sh` runs the tests and the full v2 report and prints one PASS/FAIL line with the report path.

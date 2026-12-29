@@ -1,8 +1,9 @@
-"""CLI: python -m analysis.anomaly run --export <zip or dir> --out <dir>"""
+"""CLI: python -m analysis.anomaly run|v2 --export <zip or dir> --out <dir>"""
 
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -23,7 +24,37 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-autoencoder", action="store_true", help="Skip the torch autoencoder")
     p.add_argument("--permutations", type=int, default=300)
     p.add_argument("--quiet", action="store_true", help="Print only the summary path")
+    q = sub.add_parser("v2", help="v2: percentile scoring, injection model selection, stability, Chronos, report")
+    q.add_argument("--export", required=True, type=Path)
+    q.add_argument("--out", required=True, type=Path)
+    q.add_argument("--timezone", default="America/Los_Angeles")
+    q.add_argument("--episodes", type=Path, default=None,
+                   help="Optional CSV start_date,end_date,type,note of recalled episodes (check only until 5+)")
+    q.add_argument("--budget", type=float, default=2.0, help="Alert onsets per 30 scored nights (default 2)")
+    q.add_argument("--injections", type=int, default=400, help="Injections per k and variant (default 400)")
+    q.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    q.add_argument("--chronos", default="tiny,small", help="Chronos-Bolt sizes, comma separated, or 'none'")
+    q.add_argument("--no-stability", action="store_true")
+    q.add_argument("--era-b-start", default=None, help="Override the detected Era B start (YYYY-MM-DD)")
+    q.add_argument("--quiet", action="store_true")
     args = parser.parse_args(argv)
+    if args.command == "v2":
+        from .pipeline_v2 import run_v2
+
+        sizes = [] if args.chronos.strip().lower() == "none" else [s.strip() for s in args.chronos.split(",") if s.strip()]
+        res = run_v2(args.export, args.out, tz=args.timezone, episodes=args.episodes, budget=args.budget,
+                     n_inj=args.injections, jobs=args.jobs, chronos_sizes=sizes, stability=not args.no_stability,
+                     era_b=args.era_b_start)
+        if not args.quiet:
+            for d, t in res["detectors"].items():
+                print(f"{d}: MDE {t['mde']} hit@k2 {t['hit_k2']:.2f} alerts/30 {t['real_alerts_per_30']:.2f} "
+                      f"jaccard {t['jaccard']:.2f} rejected {t['rejected']}")
+            print(f"winner: {res['winner']} ({res['winner_why']})")
+            print(f"timings: {res['timings']}")
+            for n in res["notes"]:
+                print(f"note: {n}")
+        print(f"PASS v2 summary: {res['summary']}")
+        return 0
     result = run(args.export, args.out, tz=args.timezone, episodes=args.episodes, budget=args.budget,
                  autoencoder=not args.no_autoencoder, n_perm=args.permutations)
     if args.quiet:
