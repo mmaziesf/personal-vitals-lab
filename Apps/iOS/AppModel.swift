@@ -7,6 +7,7 @@ final class AppModel: ObservableObject {
     @Published var healthAvailable = false
     @Published var statuses: [TypeSyncReport] = []
     @Published var isSyncing = false
+    @Published var syncProgress: SyncProgress?
     @Published var events: [UserEvent] = []
     @Published var rawSessions: [RawSensorSessionRecord] = []
     @Published var exportURL: URL?
@@ -19,13 +20,16 @@ final class AppModel: ObservableObject {
     private let health: HealthKitIngestSource?
     private let receiver = PhoneEventReceiver()
     private let defaultsKey = "didRequestHealthAuthorization"
+    private var lastProgressPublish = Date.distantPast
 
     init() {
         authorizationRequested = UserDefaults.standard.bool(forKey: "didRequestHealthAuthorization")
         do {
             let opened = try VitalsDatabase.openApplicationSupport()
             let source = HealthKitIngestSource()
-            let coordinator = IngestCoordinator(database: opened, source: source)
+            let coordinator = IngestCoordinator(database: opened, source: source, onProgress: { progress in
+                await AppModel.deliver(progress)
+            })
             database = opened
             health = source
             self.coordinator = coordinator
@@ -87,7 +91,14 @@ final class AppModel: ObservableObject {
         }
         guard !isSyncing else { return }
         isSyncing = true
-        defer { isSyncing = false }
+        syncProgress = nil
+        lastProgressPublish = .distantPast
+        AppModel.active = self
+        defer {
+            isSyncing = false
+            syncProgress = nil
+            if AppModel.active === self { AppModel.active = nil }
+        }
         statuses = await coordinator.sync(types: VitalCatalog.all)
     }
 
@@ -174,6 +185,37 @@ final class AppModel: ObservableObject {
 
     func reloadRawSessions() {
         rawSessions = (try? database?.rawSensorSessions()) ?? []
+    }
+
+    /// Weak handle so the coordinator's progress callback can reach the model without capturing it in init.
+    private static weak var active: AppModel?
+
+    private static func deliver(_ progress: SyncProgress) async {
+        await MainActor.run {
+            active?.applyProgress(progress)
+        }
+    }
+
+    /// Publishes progress at most about once per second and refreshes the per-type counts.
+    private func applyProgress(_ progress: SyncProgress) {
+        guard isSyncing else { return }
+        let now = Date()
+        let typeChanged = syncProgress?.typeIdentifier != progress.typeIdentifier
+        guard typeChanged || now.timeIntervalSince(lastProgressPublish) >= 1 else { return }
+        lastProgressPublish = now
+        syncProgress = progress
+        reloadStatus()
+    }
+
+    var syncProgressTitle: String {
+        guard let progress = syncProgress else { return "Syncing Health data…" }
+        let name = VitalCatalog.descriptor(for: progress.typeIdentifier)?.displayName ?? progress.typeIdentifier
+        return "Syncing \(name)… \(progress.rowsStoredSoFar) new rows"
+    }
+
+    var syncProgressDetail: String? {
+        guard let progress = syncProgress else { return nil }
+        return "Type \(progress.typeIndex) of \(progress.typeCount)"
     }
 
     private func reloadStatus() {

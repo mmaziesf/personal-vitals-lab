@@ -84,6 +84,48 @@ final class IngestCoordinatorTests: XCTestCase {
     }
 }
 
+    func testProgressCallbackFiresAfterEachAppliedPage() async throws {
+        let database = try VitalsDatabase.inMemory()
+        let oxygen = VitalCatalog.descriptor(for: "HKQuantityTypeIdentifierOxygenSaturation")!
+        let series = VitalCatalog.descriptor(for: VitalCatalog.heartbeatSeriesIdentifier)!
+        let start = ISO8601Time.date(from: "2024-04-01T00:00:00.000Z")!
+        func sample(_ uuid: String) -> SampleDraft {
+            SampleDraft(hkUUID: uuid, typeIdentifier: oxygen.identifier, start: start, end: start, value: 97, unit: "%")
+        }
+        let source = FakeSource(pages: [
+            oxygen.identifier: [
+                IngestBatch(samples: [sample("o2-1"), sample("o2-2")], newAnchor: Data("a".utf8), exhausted: false),
+                IngestBatch(samples: [sample("o2-3")], newAnchor: Data("b".utf8), exhausted: true),
+            ],
+            series.identifier: [
+                IngestBatch(
+                    heartbeatSeries: [
+                        HeartbeatSeriesDraft(
+                            hkUUID: "s",
+                            start: start,
+                            end: start,
+                            beats: [HeartbeatBeatDraft(timeSinceStart: 0, precededByGap: false)]
+                        ),
+                    ],
+                    newAnchor: Data("series".utf8),
+                    exhausted: true
+                ),
+            ],
+        ])
+        let recorder = ProgressRecorder()
+        let coordinator = IngestCoordinator(
+            database: database,
+            source: source,
+            onProgress: { progress in recorder.record(progress) }
+        )
+        _ = await coordinator.sync(types: [oxygen, series])
+        XCTAssertEqual(recorder.events, [
+            SyncProgress(typeIdentifier: oxygen.identifier, typeIndex: 1, typeCount: 2, pagesDone: 1, rowsStoredSoFar: 2),
+            SyncProgress(typeIdentifier: oxygen.identifier, typeIndex: 1, typeCount: 2, pagesDone: 2, rowsStoredSoFar: 3),
+            SyncProgress(typeIdentifier: series.identifier, typeIndex: 2, typeCount: 2, pagesDone: 1, rowsStoredSoFar: 4),
+        ])
+    }
+
 final class StuckAnchorSource: HealthIngestSource, @unchecked Sendable {
     private let batch: IngestBatch
 
@@ -119,5 +161,22 @@ final class FakeSource: HealthIngestSource, @unchecked Sendable {
         let next = remaining.removeFirst()
         pages[typeIdentifier] = remaining
         return next
+    }
+}
+
+final class ProgressRecorder: @unchecked Sendable {
+    private let lock = NSLock()
+    private var stored: [SyncProgress] = []
+
+    var events: [SyncProgress] {
+        lock.lock()
+        defer { lock.unlock() }
+        return stored
+    }
+
+    func record(_ progress: SyncProgress) {
+        lock.lock()
+        stored.append(progress)
+        lock.unlock()
     }
 }

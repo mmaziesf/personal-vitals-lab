@@ -9,10 +9,20 @@ struct SyncStatusView: View {
             List {
                 Section {
                     if model.isSyncing {
-                        HStack {
+                        HStack(alignment: .top) {
                             ProgressView()
-                            Text("Syncing Health data…")
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(model.syncProgressTitle)
+                                if let detail = model.syncProgressDetail {
+                                    Text(detail)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
                         }
+                        Text("Keep the app open while syncing. Sync pauses when the iPhone locks or the app goes to the background, and continues when you reopen it.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
                     } else {
                         Button("Sync now") {
                             Task { await model.syncNow() }
