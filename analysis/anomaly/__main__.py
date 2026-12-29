@@ -37,7 +37,28 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--no-stability", action="store_true")
     q.add_argument("--era-b-start", default=None, help="Override the detected Era B start (YYYY-MM-DD)")
     q.add_argument("--quiet", action="store_true")
+    w = sub.add_parser("v3", help="v3: alert shaping grid (hysteresis, baseline freeze, max length, merge) and re-selection")
+    w.add_argument("--export", required=True, type=Path)
+    w.add_argument("--out", required=True, type=Path)
+    w.add_argument("--timezone", default="America/Los_Angeles")
+    w.add_argument("--episodes", type=Path, default=None)
+    w.add_argument("--injections", type=int, default=300)
+    w.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    w.add_argument("--no-stability", action="store_true")
+    w.add_argument("--no-refit", action="store_true", help="Reuse real-data iForest models for injections")
+    w.add_argument("--refit-check", type=int, default=50)
+    w.add_argument("--era-b-start", default=None)
     args = parser.parse_args(argv)
+    if args.command == "v3":
+        from .pipeline_v3 import run_v3
+
+        res = run_v3(args.export, args.out, tz=args.timezone, episodes_csv=args.episodes, n_inj=args.injections,
+                     jobs=args.jobs, stability=not args.no_stability, refit=not args.no_refit,
+                     refit_check=args.refit_check, era_b=args.era_b_start)
+        print(f"winner: {res['winner']}  meeting constraints: {res['n_meeting_constraints']}/{res['n_settings']}")
+        print(f"timings: {res['timings']}")
+        print(f"PASS v3 summary: {res['summary']}")
+        return 0
     if args.command == "v2":
         from .pipeline_v2 import run_v2
 
