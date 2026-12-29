@@ -48,7 +48,32 @@ def main(argv: list[str] | None = None) -> int:
     w.add_argument("--no-refit", action="store_true", help="Reuse real-data iForest models for injections")
     w.add_argument("--refit-check", type=int, default=50)
     w.add_argument("--era-b-start", default=None)
+    iv = sub.add_parser("inventory", help="Aggregate data inventory and rhythm-channel coverage (no raw rows)")
+    iv.add_argument("--export", required=True, type=Path)
+    iv.add_argument("--out", required=True, type=Path)
+    iv.add_argument("--timezone", default="America/Los_Angeles")
     args = parser.parse_args(argv)
+    if args.command == "inventory":
+        import json
+
+        from .features import build_features
+        from .inventory import inventory
+        from .loader import load_export
+        from .rhythm import build_rhythm
+        from .scoring import era_b_start
+
+        res = inventory(args.export, args.timezone)
+        ex = load_export(args.export)
+        daily = build_features(ex, args.timezone)
+        rh = build_rhythm(ex, daily, args.timezone)
+        b = era_b_start(daily)
+        res["rhythm_coverage"] = {c: {"era_a": float(rh.loc[rh.index < b, c].notna().mean()),
+                                      "era_b": float(rh.loc[rh.index >= b, c].notna().mean())} for c in rh.columns}
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(res, indent=2, default=str))
+        print(json.dumps({k: v for k, v in res.items() if k != "types"}, default=str))
+        print("TYPES " + json.dumps({k: [v.get("n"), v.get("days"), v.get("first"), v.get("last")] for k, v in res["types"].items()}))
+        return 0
     if args.command == "v3":
         from .pipeline_v3 import run_v3
 
