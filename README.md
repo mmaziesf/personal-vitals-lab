@@ -182,6 +182,42 @@ Or `make test` when both toolchains are on `PATH`.
 
 In Xcode, open `Package.swift` and run the `VitalsCore` tests if you want them inside the IDE. The app scheme is for running on a device. The tests never call HealthKit.
 
+## Evidence layer (research pattern match)
+
+Personal experiment, not a medical device and not medical advice. This layer never says what a
+person has. It only says which published, group-level pattern a flagged stretch looks like, in the
+form "Resembles the pre-symptom pattern reported in <study> (<population>, n=<n>; <effect>)".
+
+- `analysis/evidence/evidence.yaml`: verified, graded findings (citation with DOI/PMID, population and n,
+  device, condition class, signals mapped to our feature names with direction, magnitude and timing,
+  reported performance, grade A/B/C, Apple Watch applicability, notes). Numbers are copied only from the
+  abstract or open full text; anything not reported is `null`. `evidence.json` is a generated mirror
+  (`python -m analysis.evidence.schema --export-json`) so machines without PyYAML can load it.
+- `python -m analysis.evidence.schema` validates the table. `python -m analysis.evidence.research_watch --verify`
+  re-checks every PMID, DOI, title, year and first author against PubMed.
+- `python -m analysis.evidence.research_watch --days 7 [--europepmc]` queries PubMed E-utilities (public, no key,
+  rate-limited to under 3 requests/s) for new wearable + resting HR/HRV/respiratory rate/temperature/sleep +
+  infection/illness/flare papers, drops ones already in the table, and writes
+  `analysis/evidence/candidates/<date>.md` for review. Candidates are never merged automatically. To promote
+  one, read the abstract or full text, confirm the identifiers, copy only numbers you read, grade it and add
+  an entry, then re-export the JSON and run the tests. Menstrual-cycle papers are out of scope.
+- `python -m analysis.anomaly evidence-match --export <zip> --report <v4 report> --gym gym.csv --travel travel.csv --out-root <dir>`
+  runs on the machine that holds the data. For every alert stretch and internal watch-tier start it computes
+  robust z-scores and native deltas against the last 30 observed nights (ending 3 nights before the start),
+  for the 3 nights before, the start, the peak and the 3 nights after. Each episodic entry is scored by
+  direction agreement of its signals read from one common phase, weighted by evidence grade, signal
+  coverage, magnitude plausibility and a per-class episode length. One- and two-signal entries cannot carry
+  a match on their own. The threshold is the larger of 0.50 and the 95th percentile of the best score on
+  200 random non-flagged windows with matched lengths, and the false-match rate on those windows is
+  reported. Gym in the last 2 days, travel day and away status are listed next to each match. Output:
+  `<out-root>/evidence-match-<ts>/summary.md` (aggregates and citations) and `matches.json`.
+
+Limits: the studies are mostly COVID-19 cohorts on Fitbit, Oura or WHOOP, with group averages that are
+small next to one person's night-to-night noise. Apple Watch respiratory rate and wrist temperature are not
+clinically validated. Matching is by direction, so alcohol, travel, hard training and stress can look like
+an infection pattern (Alavi 2022 reports exactly this). A resemblance is a prompt to look at context, not
+a finding.
+
 ## Phase 2 and after
 
 - Turn on HealthKit background delivery with the steps in `docs/healthkit-background-delivery.md`. The observer query and hourly registration are already implemented and stay idle while the plist flag is false.

@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<!-- Canned efetch fixture for offline tests. Article 1 is invented (PMID 99999901); article 2 reuses a
+     real evidence.yaml reference so the dedupe path is exercised. No network is used. -->
+<PubmedArticleSet>
+<PubmedArticle>
+  <MedlineCitation Status="MEDLINE" Owner="NLM">
+    <PMID Version="1">99999901</PMID>
+    <Article PubModel="Print">
+      <Journal><JournalIssue><PubDate><Year>2026</Year></PubDate></JournalIssue><Title>Test Journal</Title><ISOAbbreviation>Test J</ISOAbbreviation></Journal>
+      <ArticleTitle>Synthetic fixture: smartwatch resting heart rate and respiratory rate before respiratory infection.</ArticleTitle>
+      <Abstract>
+        <AbstractText Label="METHODS">We followed 1234 participants wearing a smartwatch.</AbstractText>
+        <AbstractText Label="RESULTS">Resting heart rate rose by 3.1 bpm and respiratory rate by 0.8 breaths/min 2 days before symptom onset; the model reached an AUC of 0.81. Sleep was longer.</AbstractText>
+      </Abstract>
+      <AuthorList><Author><LastName>Fixture</LastName><Initials>A</Initials></Author><Author><LastName>Example</LastName><Initials>B</Initials></Author></AuthorList>
+      <ELocationID EIdType="doi">10.0000/fixture.001</ELocationID>
+      <PublicationTypeList><PublicationType>Journal Article</PublicationType></PublicationTypeList>
+    </Article>
+  </MedlineCitation>
+  <PubmedData><ArticleIdList><ArticleId IdType="pubmed">99999901</ArticleId></ArticleIdList></PubmedData>
+</PubmedArticle>
+<PubmedArticle>
+  <MedlineCitation Status="MEDLINE" Owner="NLM">
+    <PMID Version="1">35236896</PMID>
+    <Article PubModel="Print">
+      <Journal><JournalIssue><PubDate><Year>2022</Year></PubDate></JournalIssue><ISOAbbreviation>Sci Rep</ISOAbbreviation></Journal>
+      <ArticleTitle>Detection of COVID-19 using multimodal data from a wearable device: results from the first TemPredict Study.</ArticleTitle>
+      <Abstract><AbstractText>Short fixture abstract with temperature.</AbstractText></Abstract>
+      <AuthorList><Author><LastName>Mason</LastName><Initials>AE</Initials></Author></AuthorList>
+    </Article>
+  </MedlineCitation>
+  <PubmedData><ArticleIdList><ArticleId IdType="pubmed">35236896</ArticleId><ArticleId IdType="doi">10.1038/s41598-022-07314-0</ArticleId></ArticleIdList></PubmedData>
+</PubmedArticle>
+</PubmedArticleSet>

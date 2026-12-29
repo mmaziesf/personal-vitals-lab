@@ -81,7 +81,26 @@ def main(argv: list[str] | None = None) -> int:
     cf.add_argument("--out", required=True, type=Path)
     cf.add_argument("--permutations", type=int, default=1000)
     cf.add_argument("--timezone", default="America/Los_Angeles")
+    em = sub.add_parser("evidence-match", help="Research pattern match: flagged stretches vs evidence.yaml (resemblance, not diagnosis)")
+    em.add_argument("--export", required=True, type=Path)
+    em.add_argument("--report", required=True, type=Path, help="v4 report folder (run_v4.json, daily_scores_v4.csv)")
+    em.add_argument("--gym", type=Path, default=None, help="Optional CSV date,time,type,status")
+    em.add_argument("--travel", type=Path, default=None, help="Optional CSV departure,return,destination,...")
+    em.add_argument("--out-root", required=True, type=Path, help="Folder that gets evidence-match-<ts>/")
+    em.add_argument("--random-windows", type=int, default=200)
+    em.add_argument("--watch-pct", type=float, default=None)
+    em.add_argument("--timezone", default="America/Los_Angeles")
     args = parser.parse_args(argv)
+    if args.command == "evidence-match":
+        from analysis.evidence.matcher import run_evidence_match
+
+        res = run_evidence_match(args.export, args.report, args.out_root, gym_csv=args.gym, travel_csv=args.travel,
+                                 tz=args.timezone, n_random=args.random_windows, watch_pct=args.watch_pct)
+        cal = res["calibration"]
+        print(f"evidence-match: {len(res['stretches'])} stretches, "
+              f"{sum(1 for r in res['stretches'] if r['matches'])} matched; threshold {cal['threshold']}; "
+              f"false-match {cal['false_match_rate']} on {cal['n']} random windows; out {res['out_dir']}")
+        return 0
     if args.command == "confounders":
         from .confounders import run_confounders, summarize
 
