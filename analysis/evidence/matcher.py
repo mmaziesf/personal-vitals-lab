@@ -368,7 +368,7 @@ def run_evidence_match(export_path: Path, report_dir: Path, out_root: Path, gym_
     full.index = pd.DatetimeIndex(pd.to_datetime(full.index)).normalize()
     full = full.reindex(base_daily.index.union(full.index))
     score = base_daily["score"].reindex(full.index)
-    scored = base_daily["scored"].reindex(full.index).fillna(False)
+    scored = base_daily["scored"].reindex(full.index).astype("boolean").fillna(False).astype(bool)
 
     base, extra = stretches_from_report(report_dir)
     wins = [Window(pd.Timestamp(a), pd.Timestamp(b), "base") for a, b in base]

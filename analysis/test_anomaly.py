@@ -18,7 +18,21 @@ from analysis.anomaly.loader import load_export  # noqa: E402
 from analysis.anomaly.pipeline import run  # noqa: E402
 from analysis.anomaly.synthetic import write_export  # noqa: E402
 
-HAS_TORCH = importlib.util.find_spec("torch") is not None
+def _torch_usable() -> bool:
+    """torch installed AND able to share arrays with this numpy (a JetPack torch built for numpy 1.x fails here)."""
+    if importlib.util.find_spec("torch") is None:
+        return False
+    try:
+        import numpy as _np
+        import torch as _torch
+
+        _torch.from_numpy(_np.zeros(2, dtype=_np.float32))
+        return True
+    except Exception:
+        return False
+
+
+HAS_TORCH = _torch_usable()
 
 
 class FeatureTests(unittest.TestCase):
