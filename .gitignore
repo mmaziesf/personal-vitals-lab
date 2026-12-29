@@ -15,3 +15,5 @@ __pycache__/
 *.sqlite-wal
 *.sqlite-shm
 .venv-*/
+*.csv
+vitals-data/

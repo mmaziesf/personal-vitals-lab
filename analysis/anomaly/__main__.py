@@ -73,7 +73,22 @@ def main(argv: list[str] | None = None) -> int:
     iv.add_argument("--export", required=True, type=Path)
     iv.add_argument("--out", required=True, type=Path)
     iv.add_argument("--timezone", default="America/Los_Angeles")
+    cf = sub.add_parser("confounders", help="Gym/travel events vs anomaly flags: stretch overlap, event-aligned effects, flag rates")
+    cf.add_argument("--export", required=True, type=Path)
+    cf.add_argument("--report", required=True, type=Path, help="v4 report folder with daily_scores_v4.csv")
+    cf.add_argument("--gym", required=True, type=Path, help="CSV date,time,type,status")
+    cf.add_argument("--travel", type=Path, default=None, help="Optional CSV departure,return,destination,days_away,tz_shift_h")
+    cf.add_argument("--out", required=True, type=Path)
+    cf.add_argument("--permutations", type=int, default=1000)
+    cf.add_argument("--timezone", default="America/Los_Angeles")
     args = parser.parse_args(argv)
+    if args.command == "confounders":
+        from .confounders import run_confounders, summarize
+
+        res = run_confounders(args.export, args.report, args.gym, args.out, travel_csv=args.travel,
+                              n_perm=args.permutations, tz=args.timezone)
+        print(summarize(res))
+        return 0
     if args.command == "inventory":
         import json
 
