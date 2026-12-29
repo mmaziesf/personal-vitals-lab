@@ -28,7 +28,7 @@ from .events import day_mask, load_events
 from .features import build_features
 from .injection import KS, MULTI, detectable, inject, plan, sd_table
 from .loader import load_export
-from .scoring import DIRECTION_V2, SCORED, build_frame, derive, era_b_start
+from .scoring import DIRECTION_V2, build_frame, derive, era_b_start
 from .shaping import (Shape, episodes, grid, local_run, meets_constraints, real_run, refit_bank, thresholds)
 from .stability import OFFSETS, SEED_BASES, WINDOWS, jaccard
 from .v2detectors import alert_flags, calibrate, full_scores
@@ -292,7 +292,7 @@ def run_v3(export_path: Path, out_dir: Path, tz: str = "America/Los_Angeles", ep
     for a, b in eps:
         span = np.arange(a, b + 1)
         sig = {}
-        for fi, fname in enumerate(SCORED):
+        for fi, fname in enumerate(frame.channels):
             u, p = wr["U"][span, fi], wr["P"][span, fi]
             ok = np.isfinite(p)
             if ok.any():
@@ -320,7 +320,7 @@ def run_v3(export_path: Path, out_dir: Path, tz: str = "America/Los_Angeles", ep
     daily_out["score"] = np.round(wr["score"], 4)
     daily_out["watch"] = wr["flag"].astype(int)
     daily_out["alert"] = wr["alert"].astype(int)
-    for fi, fname in enumerate(SCORED):
+    for fi, fname in enumerate(frame.channels):
         daily_out[f"tailp_{fname}"] = np.round(wr["P"][:, fi], 4)
     daily_out.to_csv(out_dir / "daily_scores_v3.csv")
     pd.DataFrame(rows).to_csv(out_dir / "grid_v3.csv", index=False)

@@ -48,6 +48,27 @@ def main(argv: list[str] | None = None) -> int:
     w.add_argument("--no-refit", action="store_true", help="Reuse real-data iForest models for injections")
     w.add_argument("--refit-check", type=int, default=50)
     w.add_argument("--era-b-start", default=None)
+    v4 = sub.add_parser("v4", help="v4: rhythm channels (HRV cosinor, dipping, SRI, rest-activity) at a matched flag budget")
+    v4.add_argument("--export", type=Path, required=True)
+    v4.add_argument("--out", type=Path, required=True)
+    v4.add_argument("--timezone", default="America/Los_Angeles")
+    v4.add_argument("--episodes", type=Path, default=None)
+    v4.add_argument("--injections", type=int, default=300)
+    v4.add_argument("--slow-injections", type=int, default=200)
+    v4.add_argument("--jobs", type=int, default=1)
+    v4.add_argument("--no-iforest", action="store_true")
+    v4.add_argument("--no-stability", action="store_true")
+    v4.add_argument("--era-b-start", default=None)
+    v5 = sub.add_parser("v5", help="v5: lead-time pass (observed-night 5-day window, fast path, early watch)")
+    v5.add_argument("--export", type=Path, required=True)
+    v5.add_argument("--out", type=Path, required=True)
+    v5.add_argument("--timezone", default="America/Los_Angeles")
+    v5.add_argument("--episodes", type=Path, default=None)
+    v5.add_argument("--injections", type=int, default=300)
+    v5.add_argument("--slow-injections", type=int, default=200)
+    v5.add_argument("--jobs", type=int, default=1)
+    v5.add_argument("--no-stability", action="store_true")
+    v5.add_argument("--era-b-start", default=None)
     iv = sub.add_parser("inventory", help="Aggregate data inventory and rhythm-channel coverage (no raw rows)")
     iv.add_argument("--export", required=True, type=Path)
     iv.add_argument("--out", required=True, type=Path)
@@ -73,6 +94,25 @@ def main(argv: list[str] | None = None) -> int:
         args.out.write_text(json.dumps(res, indent=2, default=str))
         print(json.dumps({k: v for k, v in res.items() if k != "types"}, default=str))
         print("TYPES " + json.dumps({k: [v.get("n"), v.get("days"), v.get("first"), v.get("last")] for k, v in res["types"].items()}))
+        return 0
+    if args.command == "v5":
+        from .pipeline_v5 import run_v5
+
+        res = run_v5(args.export, args.out, tz=args.timezone, episodes_csv=args.episodes, n_inj=args.injections,
+                     n_slow=args.slow_injections, jobs=args.jobs, stability=not args.no_stability, era_b=args.era_b_start)
+        print(f"recommended: {res['recommended_shape']}  watch pct: {res['watch_pct']}")
+        print(f"timings: {res['timings']}")
+        print(f"PASS v5 summary: {res['summary']}")
+        return 0
+    if args.command == "v4":
+        from .pipeline_v4 import run_v4
+
+        res = run_v4(args.export, args.out, tz=args.timezone, episodes_csv=args.episodes, n_inj=args.injections,
+                     n_slow=args.slow_injections, jobs=args.jobs, iforest=not args.no_iforest,
+                     stability=not args.no_stability, era_b=args.era_b_start)
+        print(f"selected: {res['selected']}  target flag share: {res['target_flag_share']:.3f}")
+        print(f"timings: {res['timings']}")
+        print(f"PASS v4 summary: {res['summary']}")
         return 0
     if args.command == "v3":
         from .pipeline_v3 import run_v3

@@ -29,6 +29,16 @@ CORE_GROUPS = {"rhr": ["resting_hr"], "night_hr": ["night_hr"], "hrv": ["hrv_sdn
 BASE = ["resting_hr", "night_hr", "hrv_sdnn_night", "rmssd_night", "resp_rate_night", "wrist_temp",
         "spo2_night_median", "sleep_efficiency", "steps"]
 CEILING_SHARE = 0.30
+EXTRAS_KEY = "__extras__"
+
+
+def _extra_directions():
+    from .rhythm import DIRECTION_EXTRA
+
+    DIRECTION_V2.update({k: v for k, v in DIRECTION_EXTRA.items() if k not in DIRECTION_V2})
+
+
+_extra_directions()
 
 
 def resolution(values) -> float:
@@ -177,6 +187,7 @@ class Frame:
     exclude_recent: int
     min_obs: int
     extra: dict = field(default_factory=dict)
+    channels: list = field(default_factory=lambda: list(SCORED))
 
     @property
     def n(self) -> int:
@@ -195,17 +206,29 @@ def derive(base: dict, transforms: dict) -> dict:
     with np.errstate(invalid="ignore", divide="ignore"):
         out["hr_steps_ratio"] = np.where(np.isfinite(steps), hr / np.log10(np.fmax(steps, 0) + 10.0), np.nan)
     out["sleep_drop"] = one_sided_excess(base["sleep_efficiency"], transforms["sleep_efficiency"], -1)
+    for c in transforms.get(EXTRAS_KEY, ()):
+        if c == "dipping":
+            from .rhythm import dipping_from
+
+            out[c] = dipping_from(base["day_hr"], base["night_hr"])
+        else:
+            out[c] = np.asarray(base[c], dtype=float)
     return out
 
 
 def build_frame(daily: pd.DataFrame, start=None, window: int = 30, exclude_recent: int = 3,
-                min_obs: int = 14, ctx_len: int = 30) -> Frame:
+                min_obs: int = 14, ctx_len: int = 30, extra=(), carry=()) -> Frame:
+    """extra: optional extra scored channels (columns of daily, e.g. from rhythm.build_rhythm).
+    carry: unscored columns kept in frame.base (e.g. for injections into rhythm channels)."""
     if start is None:
         start = era_b_start(daily)
     if start is None:
         raise ValueError("No Era B: no stretch with >= 3 core night signals.")
     d = daily.loc[daily.index >= pd.Timestamp(start)]
-    base = {f: (d[f].to_numpy(dtype=float) if f in d else np.full(len(d), np.nan)) for f in BASE}
+    extra = list(extra)
+    need = (set(BASE) | {c for c in extra if c != "dipping"} | ({"day_hr"} if "dipping" in extra else set())
+            | set(carry))
+    base = {f: (d[f].to_numpy(dtype=float) if f in d else np.full(len(d), np.nan)) for f in need}
     ceilings = {f: ceiling_check(base[f]) for f in BASE if f != "steps"}
     transforms = {}
     for f, c in ceilings.items():
@@ -219,10 +242,12 @@ def build_frame(daily: pd.DataFrame, start=None, window: int = 30, exclude_recen
     fin = base["sleep_efficiency"][np.isfinite(base["sleep_efficiency"])]
     transforms["sleep_efficiency"] = se["mode"] if (se["ceiling"] and se["at_max"]) else (
         float(fin.max()) if len(fin) else 1.0)
+    transforms[EXTRAS_KEY] = tuple(extra)
+    channels = list(SCORED) + [c for c in extra if c not in SCORED]
     scored = derive(base, transforms)
-    observed = {f: np.isfinite(scored[f]) for f in SCORED}
+    observed = {f: np.isfinite(scored[f]) for f in channels}
     idx, valid, ctx_idx, ctx_valid, res, sd = {}, {}, {}, {}, {}, {}
-    for f in SCORED:
+    for f in channels:
         idx[f], valid[f] = window_index(observed[f], window, exclude_recent, min(min_obs, window))
         ctx_idx[f], ctx_valid[f] = window_index(observed[f], ctx_len, 0, min(min_obs, ctx_len))
         v = scored[f][observed[f]]
@@ -232,14 +257,14 @@ def build_frame(daily: pd.DataFrame, start=None, window: int = 30, exclude_recen
     return Frame(days=d.index, base=base, scored=scored, observed=observed, idx=idx, valid=valid,
                  ctx_idx=ctx_idx, ctx_valid=ctx_valid, res=res, longrun_sd=sd, ceilings=ceilings,
                  transforms=transforms, core_n=cn, scored_mask=cn >= 3, window=window,
-                 exclude_recent=exclude_recent, min_obs=min_obs)
+                 exclude_recent=exclude_recent, min_obs=min_obs, channels=channels)
 
 
 def feature_stats(frame: Frame, scored: dict, rows=None) -> dict:
     """Per feature for the given rows: percentile u, directional tail p, directional floored z."""
     rows = np.arange(frame.n) if rows is None else np.asarray(rows)
     out = {}
-    for f in SCORED:
+    for f in frame.channels:
         x = scored[f][rows]
         w = gather(scored[f], frame.idx[f][rows])
         u, p = tail_p(x, w, DIRECTION_V2[f])

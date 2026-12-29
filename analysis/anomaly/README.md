@@ -145,3 +145,35 @@ Labels later (`labels.py`): with 5-20 recalled episodes, leave-one-event-out tun
 Outputs (local folder, 0700): `summary_v2.md`, `run_v2.json`, `detector_table.csv`, `injection_summary.csv`, `chronos_calibration.csv`, `ceilings.csv`, `daily_scores_v2.csv`. Never copy these off the machine that ran them.
 
 Jetson: `analysis/anomaly/jetson/setup_torch_venv.sh` builds `.venv-torch` (numpy 1.26.4 + JetPack torch wheel + chronos-forecasting, weights downloaded on the Jetson); `analysis/anomaly/jetson/run_v2.sh` runs the tests and the full v2 report and prints one PASS/FAIL line with the report path.
+
+## v4: research-backed rhythm channels (optional k-of-n inputs)
+
+`python -m analysis.anomaly inventory` prints an aggregate-only data inventory (HealthKit types,
+SDNN samples per day and time of day, daytime HR density, heartbeat series, ECG count, sleep stages,
+walking/VO2max/AF presence) plus each rhythm channel's coverage. `python -m analysis.anomaly v4`
+adds these daily channels (`rhythm.py`), each directional, and compares channel sets at the same
+flag budget on the locked operating point `kofn_k2|p91|x0.5|L10` with the window fixed at 30
+observed nights (v3 window Jaccard 0.68 < 0.8). iForest is a severity tag only.
+
+| channel | definition | risk direction | source |
+|---|---|---|---|
+| hrv_mesor / hrv_amplitude | 5-day trailing 24 h cosinor on SDNN (>= 3 of 4 six-hour bins) | lower | Hirten 2021/2025 (IBD/RA flares); RECOVER 2026 |
+| dipping | (previous-day daytime HR - night HR) / daytime HR | blunted (lower) | Ben-Dov 2007 [C3] |
+| sri, midsleep_shift, onset/offset SD | 7-day Sleep Regularity Index on 5-min epochs; midsleep vs 28-night median | irregular | Windred 2024; Phillips 2017 [M1] |
+| ra, is_, iv, act_amp | 7-day L5/M10 relative amplitude, interdaily stability, intradaily variability, cosinor amplitude | flatter | Feng 2023 [M2] |
+| steps | daily steps | lower | Radin 2021; RECOVER 2026 |
+
+Recovery: nights after a stretch until resting HR (fallback night HR) tail p >= 0.25 on two
+consecutive observed nights (Radin 2021 return-to-baseline). Literature-sized injections: RHR/night HR
++5 bpm, HRV -4 ms, steps -1,000 to -3,000/day, acute (1-3 night ramp) and slow (14-49 day ramp).
+Sources: `/workspace/research/2026-12-29-wearable-clinical-timeseries-brief.md`,
+`/workspace/research/2026-12-29-wearable-prognosis-broad-sweep.md`,
+`/workspace/health-specialist/wearable-signal-brief.md`.
+
+## v5: lead-time pass
+
+`python -m analysis.anomaly v5` tests, on the locked base alerter: (a) 2-of-3 over observed nights
+within 5 calendar days, (b) a one-night fast path (kofn at p98, or RHR / wrist-temp robust z at p99),
+(c) an internal early-watch tier capped at 4 starts per 30 nights. A change is kept only if it
+improves onset lead (or onset hit with no lead loss) and alert starts stay <= 1 per 30 scored nights.
+Jetson: `bash analysis/anomaly/jetson/run_v4.sh` runs tests, v4, then v5 (one PASS/FAIL line).

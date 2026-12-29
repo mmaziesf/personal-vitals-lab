@@ -31,9 +31,9 @@ def neglog(p):
 
 
 def matrices(stats: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    S = np.column_stack([neglog(stats[f]["p"]) for f in SCORED])
-    P = np.column_stack([stats[f]["p"] for f in SCORED])
-    Z = np.column_stack([stats[f]["z"] for f in SCORED])
+    S = np.column_stack([neglog(stats[f]["p"]) for f in stats])
+    P = np.column_stack([stats[f]["p"] for f in stats])
+    Z = np.column_stack([stats[f]["z"] for f in stats])
     return S, P, Z
 
 

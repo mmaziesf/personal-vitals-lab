@@ -26,6 +26,7 @@ from .v2detectors import KOFN_ALPHA, IForestBank, iforest_matrix, matrices, negl
 
 CANDIDATES = ("kofn_k2", "robust_pct", "two_tier")
 IF_PCT = 80.0
+FAST_CHANNELS = ("resting_hr", "wrist_temp")
 
 
 @dataclass(frozen=True)
@@ -39,10 +40,22 @@ class Shape:
     enter_m: int = 3
     exit_n: int = 2
     reset_obs: int = 14
+    # v5 lead-time options (defaults reproduce v3/v4 exactly).
+    win_days: int = 0          # >0: count 2-of-3 over observed nights within this many calendar days
+    fast_pct: float = 0.0      # >0: one-night entry when the kofn score >= this percentile ...
+    fast_ch_pct: float = 0.0   # ... or resting HR / wrist temp robust z >= this percentile
+    watch_pct: float = 0.0     # >0: internal early-watch tier on one night above this percentile
 
     @property
     def key(self) -> str:
-        return f"{self.candidate}|p{self.entry_pct:g}|x{self.exit_sd:g}|L{self.max_len}"
+        k = f"{self.candidate}|p{self.entry_pct:g}|x{self.exit_sd:g}|L{self.max_len}"
+        if self.win_days:
+            k += f"|w{self.win_days}d"
+        if self.fast_pct or self.fast_ch_pct:
+            k += f"|fast{self.fast_pct:g}/{self.fast_ch_pct:g}"
+        if self.watch_pct:
+            k += f"|watch{self.watch_pct:g}"
+        return k
 
 
 def grid(pcts=(85, 88, 91, 94, 97), exits=(0.5, 1.0), lens=(10, 14), candidates=CANDIDATES) -> list:
@@ -63,13 +76,25 @@ def thresholds(frame: Frame, scores: dict, cache: dict, shape: Shape) -> dict:
     sd = float(np.std(v)) if len(v) > 1 else 1.0
     ifs = scores.get("iforest_pct", np.array([]))
     ifs = ifs[np.isfinite(ifs)]
-    return {"hi": hi, "lo": hi - shape.exit_sd * sd, "esc": hi + sd, "sd": sd,
-            "if_thr": float(np.percentile(ifs, IF_PCT)) if len(ifs) else float("inf")}
+    out = {"hi": hi, "lo": hi - shape.exit_sd * sd, "esc": hi + sd, "sd": sd,
+           "if_thr": float(np.percentile(ifs, IF_PCT)) if len(ifs) else float("inf")}
+    pct = lambda q: float(np.percentile(v, q)) if len(v) else float("inf")  # noqa: E731
+    out["fast"] = pct(shape.fast_pct) if shape.fast_pct else float("inf")
+    out["watch"] = pct(shape.watch_pct) if shape.watch_pct else float("inf")
+    out["fast_z"] = {}
+    if shape.fast_ch_pct:
+        for f in FAST_CHANNELS:
+            if f in cache["stats"]:
+                z = np.asarray(cache["stats"][f]["z"], dtype=float) * DIRECTION_V2[f]
+                z = z[frame.scored_mask & np.isfinite(z)]
+                if len(z):
+                    out["fast_z"][f] = float(np.percentile(z, shape.fast_ch_pct))
+    return out
 
 
 def init_state() -> dict:
     return {"in_alert": False, "alen": 0, "below": 0, "hist": (), "last_end": -10 ** 6,
-            "tier_last": -10 ** 6, "tier_prev": False, "reset_from": None}
+            "tier_last": -10 ** 6, "tier_prev": False, "reset_from": None, "w_last": -10 ** 6, "w_prev": False}
 
 
 class Runner:
@@ -77,15 +102,17 @@ class Runner:
 
     def __init__(self, frame: Frame, shape: Shape, thr: dict, bank: IForestBank | None = None):
         self.f, self.shape, self.thr, self.bank = frame, shape, thr, bank
-        self.op = {f: np.flatnonzero(frame.observed[f]) for f in SCORED}
+        self.ch = list(frame.channels)
+        self.op = {f: np.flatnonzero(frame.observed[f]) for f in self.ch}
         self.W, self.excl = frame.window, frame.exclude_recent
         self.min_obs = min(frame.min_obs, frame.window)
         self.two_tier = shape.candidate == "two_tier"
+        self.fz = {f: (self.ch.index(f), z) for f, z in thr.get("fast_z", {}).items() if f in self.ch}
 
     def _stats(self, vals: dict, t: int, frz: np.ndarray, reset_from: dict):
-        k = len(SCORED)
+        k = len(self.ch)
         U, P, Z = np.full(k, np.nan), np.full(k, np.nan), np.full(k, np.nan)
-        for j, f in enumerate(SCORED):
+        for j, f in enumerate(self.ch):
             x = vals[f][t]
             if not np.isfinite(x):
                 continue
@@ -108,16 +135,18 @@ class Runner:
         f, sh, thr = self.f, self.shape, self.thr
         n = f.n
         st = dict(state)
-        st["reset_from"] = dict(st["reset_from"] or {g: 0 for g in SCORED})
+        st["reset_from"] = dict(st["reset_from"] or {g: 0 for g in self.ch})
         flag = np.zeros(n, dtype=bool)
         tier = np.zeros(n, dtype=bool)
+        watch = np.zeros(n, dtype=bool)
+        watch_entries, fast_entries = [], []
         score = np.full(n, np.nan)
         entries, tier_entries, resets = [], [], []
         froze = np.zeros(n, dtype=bool)
         unfrozen_at = np.full(n, 10 ** 9)
         snaps = [None] * n if record else None
-        U_all = np.full((n, len(SCORED)), np.nan) if record else None
-        P_all = np.full((n, len(SCORED)), np.nan) if record else None
+        U_all = np.full((n, len(self.ch)), np.nan) if record else None
+        P_all = np.full((n, len(self.ch)), np.nan) if record else None
         for t in range(t0, t1 + 1):
             U, P, S, Z = self._stats(vals, t, frz, st["reset_from"])
             S_hist[t] = S
@@ -138,11 +167,24 @@ class Runner:
             flagged, reset_now = False, False
             if scored and np.isfinite(sc):
                 above = bool(ok and sc > thr["hi"])
-                st["hist"] = (st["hist"] + (above,))[-sh.enter_m:]
-                if not st["in_alert"] and above and sum(st["hist"]) >= sh.enter_k:
+                st["hist"] = (tuple(st["hist"]) + ((t, above),))[-sh.enter_m:]
+                recent = [a for d, a in st["hist"] if not sh.win_days or d >= t - (sh.win_days - 1)]
+                fast = bool(ok and sc >= thr.get("fast", float("inf")))
+                for _f, (j, zt) in self.fz.items():
+                    fast = fast or bool(np.isfinite(Z[j]) and Z[j] >= zt)
+                if not st["in_alert"] and ((above and sum(recent) >= sh.enter_k) or fast):
                     st.update(in_alert=True, alen=0, below=0)
                     if t - st["last_end"] > sh.merge:
                         entries.append(t)
+                        if fast and not (above and sum(recent) >= sh.enter_k):
+                            fast_entries.append(t)
+                w_on = bool(sh.watch_pct and ok and sc > thr.get("watch", float("inf")) and not st["in_alert"])
+                watch[t] = w_on
+                if w_on and not st["w_prev"] and t - st["w_last"] > sh.merge:
+                    watch_entries.append(t)
+                if w_on:
+                    st["w_last"] = t
+                st["w_prev"] = w_on
                 if st["in_alert"]:
                     st["alen"] += 1
                     st["below"] = st["below"] + 1 if sc < thr["lo"] else 0
@@ -154,7 +196,7 @@ class Runner:
                         st["in_alert"] = False
                         st["last_end"] = t
                         resets.append(t)
-                        for g in SCORED:
+                        for g in self.ch:
                             op = self.op[g]
                             rr = int(np.searchsorted(op, t, side="right"))
                             st["reset_from"][g] = int(op[max(0, rr - (sh.reset_obs + self.excl))]) if rr > 0 else 0
@@ -170,7 +212,7 @@ class Runner:
             if self.two_tier:
                 on = False
                 if flagged and self.bank is not None and np.isfinite(raw):
-                    lag = S_hist[t - 3][None, :] if t >= 3 else np.full((1, len(SCORED)), np.nan)
+                    lag = S_hist[t - 3][None, :] if t >= 3 else np.full((1, len(self.ch)), np.nan)
                     below = np.array([np.nan_to_num(vals["sleep_drop"][t]) > 0])
                     X = iforest_matrix(S[None, :], lag, below)
                     ifs = self.bank.predict(X, np.array([t]), np.array([True]))[0]
@@ -185,7 +227,8 @@ class Runner:
                 snaps[t] = {**st, "reset_from": dict(st["reset_from"])}
         alert = tier if self.two_tier else flag
         alert_entries = tier_entries if self.two_tier else entries
-        return {"flag": flag, "tier": tier, "alert": alert, "entries": entries, "alert_entries": alert_entries,
+        return {"flag": flag, "tier": tier, "watch": watch, "watch_entries": watch_entries,
+                "fast_entries": fast_entries, "alert": alert, "entries": entries, "alert_entries": alert_entries,
                 "score": score, "resets": resets, "froze": froze, "unfrozen_at": unfrozen_at, "snaps": snaps,
                 "S": S_hist, "raw": raw_hist, "U": U_all, "P": P_all, "state": st}
 
@@ -194,7 +237,7 @@ def real_run(frame: Frame, shape: Shape, thr: dict, bank=None) -> dict:
     n = frame.n
     r = Runner(frame, shape, thr, bank)
     out = r.run(frame.scored, 0, n - 1, init_state(), np.zeros(n, dtype=bool),
-                np.full((n, len(SCORED)), np.nan), np.full(n, np.nan), record=True)
+                np.full((n, len(frame.channels)), np.nan), np.full(n, np.nan), record=True)
     out.update(summary(frame, out))
     return out
 

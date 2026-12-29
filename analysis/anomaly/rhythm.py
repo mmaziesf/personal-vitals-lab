@@ -171,7 +171,7 @@ def hourly_steps(export: Export, tz: str, index: pd.DatetimeIndex) -> pd.DataFra
 
 
 def rest_activity(H: pd.DataFrame, min_steps: float = 500.0, window: int = 7, need: int = 5) -> pd.DataFrame:
-    out = pd.DataFrame(np.nan, index=H.index, columns=["ra", "is_", "iv", "act_amp"])
+    out = pd.DataFrame(np.nan, index=H.index, columns=["ra", "is_", "iv", "act_amp", "m10", "l5"])
     X = H.to_numpy(dtype=float)
     worn = X.sum(axis=1) >= min_steps
     hrs = np.arange(24) + 0.5
@@ -195,7 +195,7 @@ def rest_activity(H: pd.DataFrame, min_steps: float = 500.0, window: int = 7, ne
         l5 = min(ext[k: k + 5].mean() for k in range(24))
         ra = (m10 - l5) / (m10 + l5) if (m10 + l5) > 0 else np.nan
         m, amp, _ = cosinor(hrs, prof)
-        out.iloc[i] = [ra, is_, iv, amp / m if m > 0 else np.nan]
+        out.iloc[i] = [ra, is_, iv, amp / m if m > 0 else np.nan, m10, l5]
     return out
 
 
