@@ -82,7 +82,6 @@ final class IngestCoordinatorTests: XCTestCase {
         _ = await coordinator.sync(types: [type])
         XCTAssertEqual(try database.beats(seriesUUID: "s").map(\.rrInterval), [nil, 1])
     }
-}
 
     func testProgressCallbackFiresAfterEachAppliedPage() async throws {
         let database = try VitalsDatabase.inMemory()
@@ -125,6 +124,7 @@ final class IngestCoordinatorTests: XCTestCase {
             SyncProgress(typeIdentifier: series.identifier, typeIndex: 2, typeCount: 2, pagesDone: 1, rowsStoredSoFar: 4),
         ])
     }
+}
 
 final class StuckAnchorSource: HealthIngestSource, @unchecked Sendable {
     private let batch: IngestBatch
