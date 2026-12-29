@@ -1,0 +1,40 @@
+"""CLI for the evidence layer: python -m analysis.evidence <command>.
+
+Commands:
+  app-report   compact JSON for the iPhone Insights screen (no daily values or raw samples)
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m analysis.evidence", description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    ar = sub.add_parser("app-report", help="Write the Insights JSON for the iPhone app (0600, stays on your devices)")
+    ar.add_argument("--match-dir", required=True, type=Path, help="evidence-match-<ts>/ folder with matches.json")
+    ar.add_argument("--out", required=True, type=Path, help="Output .json (written with mode 0600)")
+    ar.add_argument("--detector-report", type=Path, default=None,
+                    help="Optional v4 report folder (run_v4.json) for the detector settings")
+    args = parser.parse_args(argv)
+    if args.command == "app-report":
+        from .app_report import validate, write_app_report
+
+        rep = write_app_report(args.match_dir, args.out, args.detector_report)
+        errs = validate(rep)
+        if errs:
+            print("app-report: schema errors: " + "; ".join(errs[:5]), file=sys.stderr)
+            return 1
+        matched = sum(1 for s in rep["stretches"] if s["top_match"])
+        print(f"app-report: {len(rep['stretches'])} stretches, {matched} with a research resemblance; "
+              f"threshold {rep['matching']['threshold']}; out {args.out} (0600)")
+        return 0
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

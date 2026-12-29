@@ -300,6 +300,25 @@ public final class VitalsDatabase: Sendable {
         }
     }
 
+    /// Samples of one type whose start falls in [start, end]. Uses idx_samples_type_start.
+    public func samples(typeIdentifier: String, from start: Date, to end: Date) throws -> [SampleDraft] {
+        try queue.read { db in
+            let rows = try Row.fetchAll(
+                db,
+                sql: """
+                SELECT hk_uuid, type_identifier, start_date, end_date, value, value_text, unit,
+                       source_name, source_bundle_id, device_name, device_manufacturer, device_model,
+                       device_hardware_version, device_software_version, metadata_json
+                FROM samples
+                WHERE type_identifier = ? AND start_date >= ? AND start_date <= ?
+                ORDER BY start_date, hk_uuid
+                """,
+                arguments: [typeIdentifier, ISO8601Time.string(from: start), ISO8601Time.string(from: end)]
+            )
+            return try rows.map { try Self.sample(from: $0) }
+        }
+    }
+
     public func beats(seriesUUID: String) throws -> [HeartbeatBeatDraft] {
         try queue.read { db in
             let rows = try Row.fetchAll(

@@ -20,6 +20,8 @@ struct RootView: View {
                         .tabItem { Label("Raw", systemImage: "waveform.path.ecg") }
                     ExportView()
                         .tabItem { Label("Export", systemImage: "square.and.arrow.up") }
+                    InsightsView()
+                        .tabItem { Label("Insights", systemImage: "lightbulb") }
                 }
             }
         }

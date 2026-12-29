@@ -1,0 +1,471 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mmaziesf/personal-vitals-lab/analysis/evidence/app_report.schema.json",
+  "title": "Personal Vitals Lab - Insights lab report",
+  "description": "Compact report imported by the iPhone Insights screen. Research resemblance only, for personal experiments. Not a diagnosis or medical advice. Holds no daily values or raw samples.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "disclaimer",
+    "detector",
+    "matching",
+    "watch_tier",
+    "stretches"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "description": "UTC, ISO 8601 with Z"
+    },
+    "source_generated": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "disclaimer": {
+      "type": "string"
+    },
+    "detector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operating_point",
+        "baseline_nights",
+        "plain"
+      ],
+      "properties": {
+        "operating_point": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "baseline_nights": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "entry_percentile": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "exit_sd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_nights": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "signals_needed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "scored_nights": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "plain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "matching": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "threshold",
+        "false_match_rate",
+        "random_windows",
+        "plain"
+      ],
+      "properties": {
+        "threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "false_match_rate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "random_windows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "floor": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "evidence_entries": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "matchable_entries": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "plain": {
+          "type": "string"
+        }
+      }
+    },
+    "watch_tier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "starts",
+        "with_match",
+        "classes",
+        "plain"
+      ],
+      "properties": {
+        "percentile": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "starts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "with_match": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "classes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "plain": {
+          "type": "string"
+        }
+      }
+    },
+    "stretches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stretch"
+      }
+    }
+  },
+  "$defs": {
+    "stretch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "nights",
+        "kind",
+        "result",
+        "top_match",
+        "confounders"
+      ],
+      "properties": {
+        "start": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "end": {
+          "type": "string"
+        },
+        "nights": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "type": "string"
+        },
+        "kind_plain": {
+          "type": "string"
+        },
+        "result": {
+          "enum": [
+            "match",
+            "no_strong_match"
+          ]
+        },
+        "best_similarity": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "top_match": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "$comment": "null when no strong match",
+          "additionalProperties": false,
+          "required": [
+            "evidence_id",
+            "label_plain",
+            "condition_class",
+            "similarity",
+            "agreeing",
+            "disagreeing",
+            "citation"
+          ],
+          "properties": {
+            "evidence_id": {
+              "type": "string"
+            },
+            "condition_class": {
+              "type": "string"
+            },
+            "label_plain": {
+              "type": "string"
+            },
+            "similarity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "phase": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "agreeing": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signal"
+              }
+            },
+            "disagreeing": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signal"
+              }
+            },
+            "missing": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "signal",
+                  "label"
+                ],
+                "properties": {
+                  "signal": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "citation": {
+              "$ref": "#/$defs/citation"
+            }
+          }
+        },
+        "confounders": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "gym_last_2d",
+            "travel_day",
+            "away"
+          ],
+          "properties": {
+            "gym_last_2d": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "travel_day": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "away": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "signals_missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "watch_tier_before": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "starts_7d_before",
+            "matched_classes"
+          ],
+          "properties": {
+            "starts_7d_before": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "matched_classes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "signal",
+        "label",
+        "expected",
+        "observed"
+      ],
+      "properties": {
+        "signal": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "expected": {
+          "enum": [
+            "up",
+            "down",
+            "either"
+          ]
+        },
+        "observed": {
+          "enum": [
+            "up",
+            "down",
+            "flat",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authors",
+        "first_author",
+        "year",
+        "venue",
+        "doi",
+        "url",
+        "n",
+        "population"
+      ],
+      "properties": {
+        "authors": {
+          "type": "string"
+        },
+        "first_author": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "venue": {
+          "type": "string"
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "n": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "population": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "device": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "applies_to_apple_watch": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "grade": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

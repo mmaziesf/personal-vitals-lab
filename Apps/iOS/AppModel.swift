@@ -60,6 +60,9 @@ final class AppModel: ObservableObject {
         receiver.start()
     }
 
+    /// Read-only handle for the Insights tab's on-device trends.
+    var vitalsDatabase: VitalsDatabase? { database }
+
     func onLaunch() async {
         reloadEvents()
         reloadRawSessions()

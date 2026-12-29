@@ -218,6 +218,45 @@ clinically validated. Matching is by direction, so alcohol, travel, hard trainin
 an infection pattern (Alavi 2022 reports exactly this). A resemblance is a prompt to look at context, not
 a finding.
 
+## Insights screens (iPhone)
+
+The **Insights** tab turns the lab's output into plain language. Research resemblance only, for
+personal experiments. Not a diagnosis or medical advice. No new HealthKit types, entitlements,
+capabilities, Info.plist keys or network access were added.
+
+- **Last 7 nights vs your usual.** Trend arrows computed on the iPhone from data the app has already
+  synced (`VitalsDatabase.samples(typeIdentifier:from:to:)`): the median of the last 7 nights against
+  the 28 nights before, as a robust z (median and MAD x 1.4826). Up or down when |z| >= 1, otherwise
+  flat; neutral colours. Metrics: resting HR, heart rate during sleep, HRV (SDNN), breathing rate,
+  wrist temperature, blood oxygen, sleep duration, steps. Logic: `Sources/VitalsCore/Insights/MetricTrends.swift`.
+- **What the app measures.** One card per metric: what it is, how and when Apple Watch measures it,
+  your usual range (middle half of the last 28 nights, from this iPhone), the direction published
+  studies associate with illness or strain, why the lab uses it, and the HealthKit identifier.
+  Text: `Sources/VitalsCore/Insights/MeasurementGuide.swift` (a test checks every identifier is
+  already in `VitalCatalog`).
+- **How your data flows.** Apple Watch -> Health on iPhone -> this app's export zip -> XPS or Redmond
+  PC -> Jetson (home network only) -> detector and research matcher -> JSON lab report -> Import.
+- **Lab report.** "Import lab report" opens the Files picker (`fileImporter`, `.json`). The file is
+  validated, copied to `Application Support/PersonalVitalsLab/LabReports/lab-report.json` with
+  complete file protection and excluded from backups, and can be removed with "Delete report".
+  Each flagged stretch shows its dates and nights, "Resembles: ..." or "No strong match to published
+  patterns", a similarity bar with the match bar, agreeing and disagreeing signals with arrows,
+  confounder chips (gym in the last 2 days, travel day, away), the citation with a DOI link, and
+  watch-tier notes.
+
+Make the report on the Jetson (it holds dates, directions and citations only; no daily values or raw samples):
+
+```bash
+.venv-anomaly/bin/python -m analysis.evidence app-report \
+  --match-dir ~/vitals-data/evidence-match-<ts> \
+  --detector-report ~/vitals-data/report-v4-<ts> \
+  --out ~/vitals-data/app-report-latest.json      # written 0600
+```
+
+Schema: `analysis/evidence/app_report.schema.json` (schema_version 1). Synthetic fixture:
+`analysis/evidence/fixtures/app_report_synthetic.json`, kept identical to the one in
+`Tests/VitalsCoreTests/LabReportTests.swift` by `analysis/test_evidence_app_report.py`.
+
 ## Phase 2 and after
 
 - Turn on HealthKit background delivery with the steps in `docs/healthkit-background-delivery.md`. The observer query and hourly registration are already implemented and stay idle while the plist flag is false.
