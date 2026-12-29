@@ -172,6 +172,10 @@ class InjectionTests(FastForest, unittest.TestCase):
         self.assertGreater(hi["hit_rate"], lo["hit_rate"])
         self.assertGreater(hi["hit_rate"], 0.5)
         self.assertIn(mde(summ, "robust_pct"), (0.5, 4.0, None))
+        strict = summarize(out, ["robust_pct@onset"])
+        for r in strict:
+            loose = next(x for x in summ if x["k"] == r["k"] and x["detector"] == "robust_pct")
+            self.assertLessEqual(r["hits"], loose["hits"])
 
 
 class StabilityBocpdLabelTests(unittest.TestCase):

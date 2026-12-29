@@ -99,6 +99,17 @@ def detectable(frame: Frame, inj: tuple, feats: dict) -> bool:
 
 
 _G: dict = {}
+ONSET = "@onset"
+REFRACTORY = 6
+
+
+def _first_onset(new_days, real_flag: np.ndarray, ps: int):
+    """Stricter hit: a new flag with no real-data flag in the previous REFRACTORY nights, i.e. a new
+    alert onset rather than the extension of an alert that was already running."""
+    for d in new_days:
+        if not real_flag[max(0, int(d) - REFRACTORY): int(d) + 1].any():
+            return int(d - ps)
+    return None
 
 
 def evaluate_one(frame, cache, thr, real_flags, sd, inj, variant, k, want_ctx=False):
@@ -111,6 +122,7 @@ def evaluate_one(frame, cache, thr, real_flags, sd, inj, variant, k, want_ctx=Fa
     for name, arr in sc.items():
         new = alert_flags(arr, thr[name], frame.scored_mask[E]) & ~real_flags[name][E]
         row[name] = int(E[int(np.argmax(new))] - ps) if new.any() else None
+        row[name + ONSET] = _first_onset(E[new], real_flags[name], ps)
     ctx = []
     if want_ctx and any(f in feats for f in FORECAST_FEATURES):
         for fi, f in enumerate(FORECAST_FEATURES):
@@ -167,6 +179,7 @@ def add_forecaster(inj_out: dict, frame: Frame, name: str, quantile_fn, thr: flo
         if not parts:
             for _, row, _, _, _ in rows:
                 row[name] = None
+                row[name + ONSET] = None
             continue
         cx = np.concatenate([p[2] for _, p in parts]).astype(float)
         q10, _, q90 = quantile_fn(cx, None)
@@ -183,13 +196,10 @@ def add_forecaster(inj_out: dict, frame: Frame, name: str, quantile_fn, thr: flo
                     a.setdefault(int(t), []).append(float(ev))
         for i, (_, row, E, ps, _) in enumerate(rows):
             a = acc.get(i, {})
-            lead = None
-            for t in E:
-                vals = a.get(int(t))
-                if vals and frame.scored_mask[t] and np.mean(vals) > thr and not real_flags[t]:
-                    lead = int(t - ps)
-                    break
-            row[name] = lead
+            new = [int(t) for t in E if a.get(int(t)) and frame.scored_mask[t]
+                   and np.mean(a[int(t)]) > thr and not real_flags[t]]
+            row[name] = int(new[0] - ps) if new else None
+            row[name + ONSET] = _first_onset(new, real_flags, ps)
 
 
 def summarize(inj_out: dict, detectors: list[str]) -> list[dict]:

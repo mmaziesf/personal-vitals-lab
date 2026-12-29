@@ -18,7 +18,7 @@ import pandas as pd
 
 from .events import day_mask, load_events
 from .features import build_features
-from .injection import KS, VARIANTS, add_forecaster, mde, run_injections, summarize
+from .injection import KS, ONSET, VARIANTS, add_forecaster, mde, run_injections, summarize
 from .labels import event_hits, loeo_budget
 from .loader import load_export
 from .scoring import DIRECTION_V2, SCORED, build_frame, era_b_start, gather, tail_p, window_index
@@ -216,17 +216,23 @@ def run_v2(export_path: Path, out_dir: Path, tz: str = "America/Los_Angeles", ep
 
     t = time.time()
     dets = ALERTERS + DRIFT + list(chronos_info)
-    summ = summarize(inj, dets)
+    summ = summarize(inj, dets + [d + ONSET for d in dets])
     table = {}
     for d in dets:
         def get(k, field, variant="multi"):
             r = [x for x in summ if x["detector"] == d and x["k"] == k and x["variant"] == variant]
             return r[0][field] if r else float("nan")
+
+        def get_o(k):
+            r = [x for x in summ if x["detector"] == d + ONSET and x["k"] == k and x["variant"] == "multi"]
+            return r[0]["hit_rate"] if r else float("nan")
         m = mde(summ, d)
+        mo = mde(summ, d + ONSET)
         st = stab.get(d, {})
         role = ("primary" if d in PRIMARY else "drift channel" if d in DRIFT else "challenger")
         table[d] = {"role": role, "mde": m, "hit_k1": get(1.0, "hit_rate"), "hit_k2": get(2.0, "hit_rate"),
                     "hit_k3": get(3.0, "hit_rate"), "lead_k2": get(2.0, "median_lead"),
+                    "mde_onset": mo, "hit_onset_k1": get_o(1.0), "hit_onset_k2": get_o(2.0),
                     "lead_at_mde": get(m, "median_lead") if m is not None else get(3.0, "median_lead"),
                     "real_alerts_per_30": alert_rate(scores[d], thr[d], frame.scored_mask),
                     "jaccard": st.get("jaccard_overall", float("nan")),
@@ -272,6 +278,7 @@ def run_v2(export_path: Path, out_dir: Path, tz: str = "America/Los_Angeles", ep
         daily_out[f"score_{d}"] = np.round(s, 4)
         daily_out[f"flag_{d}"] = real_flags[d].astype(int)
     daily_out.to_csv(out_dir / "daily_scores_v2.csv")
+    result_flag_share = {d: float(real_flags[d][frame.scored_mask].mean()) for d in real_flags}
     pd.DataFrame(summ).to_csv(out_dir / "injection_summary.csv", index=False)
     pd.DataFrame([{"detector": d, **v} for d, v in table.items()]).to_csv(out_dir / "detector_table.csv", index=False)
     pd.DataFrame(calib_rows).to_csv(out_dir / "chronos_calibration.csv", index=False)
@@ -288,7 +295,7 @@ def run_v2(export_path: Path, out_dir: Path, tz: str = "America/Los_Angeles", ep
         "kofn_best_k": kofn_best, "chronos": chronos_info, "diagnostics": diag, "steps_baseline": steps,
         "top_ensemble_stretches": top_ens, "top_winner_stretches": top_win, "drift_stretches": drift_top,
         "bocpd_regime_changes": regime, "labels_hook": labels, "per_event": per_event,
-        "timings": timings, "notes": notes, "illness_events": int(len(illness)),
+        "flag_day_share": result_flag_share, "timings": timings, "notes": notes, "illness_events": int(len(illness)),
     }
     (out_dir / "run_v2.json").write_text(json.dumps(result, indent=2, default=str))
     _markdown(out_dir, result, summ)
@@ -305,11 +312,12 @@ def _markdown(out_dir: Path, r: dict, summ: list[dict]):
          f"- Alert budget: {r['budget_per_30']:g} alert onsets per 30 scored nights (fixed on real data)",
          f"- Injections: {r['injections_per_k']} per k, k = {r['ks']}", "",
          "## Detector comparison (multi-feature injection)", "",
-         "| detector | role | MDE (SD) | hit k=1 | hit k=2 | median lead k=2 (d) | real alerts/30 | Jaccard | rejected |",
-         "|---|---|---|---|---|---|---|---|---|"]
+         "| detector | role | MDE (SD) | hit k=1 | hit k=2 | median lead k=2 (d) | onset-only MDE | onset hit k=1 | onset hit k=2 | real alerts/30 | Jaccard | rejected |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for d, t in r["detectors"].items():
         L.append(f"| {d} | {t['role']} | {_f(t['mde'], 1) if t['mde'] is not None else '>3'} | {_f(t['hit_k1'])} | "
-                 f"{_f(t['hit_k2'])} | {_f(t['lead_k2'], 1)} | {_f(t['real_alerts_per_30'])} | {_f(t['jaccard'])} | "
+                 f"{_f(t['hit_k2'])} | {_f(t['lead_k2'], 1)} | {_f(t['mde_onset'], 1) if t['mde_onset'] is not None else '>3'} | "
+                 f"{_f(t['hit_onset_k1'])} | {_f(t['hit_onset_k2'])} | {_f(t['real_alerts_per_30'])} | {_f(t['jaccard'])} | "
                  f"{'yes' if t['rejected'] else 'no'} |")
     L += ["", f"**Winner:** {r['winner']} - {r['winner_why']}", f"Best k-of-n: {r['kofn_best_k']}", ""]
     L += ["## Single-feature injections (hit rate at k=2)", "", "| variant | " + " | ".join(r["detectors"]) + " |",
