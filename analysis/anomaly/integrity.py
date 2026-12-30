@@ -259,10 +259,15 @@ def check_timezones(samples: dict, res: Integrity, travel: pd.DataFrame | None =
             a, b = pd.Timestamp(t["departure"]).tz_localize(NIGHT_TZ), pd.Timestamp(t["return"]).tz_localize(NIGHT_TZ) + pd.Timedelta(days=1)
             m = (asleep["end"] >= a) & (asleep["end"] < b)
             if m.any():
-                pac = night_label(asleep.loc[m, "end"], NIGHT_TZ)
-                loc = night_label(asleep.loc[m, "end"], tz)
-                nights += int(loc.nunique())
-                mism += int(pd.Series(pac.values != loc.values).groupby(loc.values).any().sum())
+                # Group segments into sleep periods (a new period after a 3 h gap) and label each period by
+                # its final wake time, as the feature builder does; fragments inside one night are not nights.
+                seg = asleep.loc[m].sort_values("start")
+                new = seg["start"].diff().isna() | ((seg["start"] - seg["end"].cummax().shift()) > pd.Timedelta(hours=3))
+                period_end = seg.groupby(new.cumsum())["end"].max()
+                pac = night_label(period_end, NIGHT_TZ)
+                loc = night_label(period_end, tz)
+                nights += int(len(period_end))
+                mism += int((pac.values != loc.values).sum())
         info["trip_nights"], info["trip_label_mismatches"] = nights, mism
         if mism:
             res.warn(f"{mism} trip nights get a different night label in Pacific vs local time (flagged as travel)")
