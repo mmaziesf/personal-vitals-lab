@@ -15,7 +15,7 @@ jobs:
   archive:
     name: Signed App Store archive
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 100
     steps:
       - name: Set signing paths
         run: |
@@ -160,6 +160,15 @@ jobs:
             fi
           done
           echo "HealthKit entitlement present in iOS and Watch apps."
+          for app in "$IOS_APP" "$WATCH_APP"; do
+            codesign -d --entitlements :- "$app" > /tmp/ent.plist 2>/dev/null
+            echo "Entitlements of $(basename "$app"):"
+            plutil -convert json -o - /tmp/ent.plist | python3 -c 'import json,sys; d=json.load(sys.stdin); [print("  ", k, "=", (v if isinstance(v,(bool,list)) else "<set>")) for k,v in sorted(d.items())]'
+            {
+              echo "### Entitlements: $(basename "$app")"
+              plutil -convert json -o - /tmp/ent.plist | python3 -c 'import json,sys; d=json.load(sys.stdin); [print("-", k, "=", (v if isinstance(v,(bool,list)) else "<set>")) for k,v in sorted(d.items())]'
+            } >> "$GITHUB_STEP_SUMMARY"
+          done
 
       - name: Write ExportOptions.plist
         env:
@@ -243,7 +252,22 @@ jobs:
             -exportOptionsPlist "$EXPORT_OPTIONS_PATH" \
             -authenticationKeyPath "$AUTH_KEY_PATH" \
             -authenticationKeyID "$APP_STORE_CONNECT_API_KEY_ID" \
-            -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID"
+            -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID" 2>&1 | tee "$RUNNER_TEMP/upload.log"
+
+      - name: App Store Connect end-to-end check (VALID, beta testing, tester access, warnings)
+        if: ${{ inputs.upload_testflight }}
+        env:
+          ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          ASC_TESTER_EMAIL: ${{ secrets.ASC_TESTER_EMAIL }}
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/ascvenv"
+          "$RUNNER_TEMP/ascvenv/bin/pip" install -q pyjwt cryptography
+          ASC_KEY_PATH="$AUTH_KEY_PATH" "$RUNNER_TEMP/ascvenv/bin/python" scripts/asc_check.py \
+            --bundle-id dev.personalvitals.lab --build "${GITHUB_RUN_NUMBER}" \
+            --upload-log "$RUNNER_TEMP/upload.log" | tee "$RUNNER_TEMP/asc.txt"
+          { echo "### App Store Connect check"; sed 's/^/    /' "$RUNNER_TEMP/asc.txt"; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Clean up signing materials
         if: always()
