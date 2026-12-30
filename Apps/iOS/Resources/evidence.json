@@ -1,0 +1,1241 @@
+{
+ "schema_version": 1,
+ "source": "analysis/evidence/evidence.yaml",
+ "last_updated": "2026-12-29",
+ "refresh_note": "Refreshed weekly from PubMed after review",
+ "disclaimer": "Research resemblance only, for personal experiments. Not a diagnosis or medical advice.",
+ "groups": [
+  {
+   "id": "covid19",
+   "title": "COVID-19"
+  },
+  {
+   "id": "influenza",
+   "title": "Flu"
+  },
+  {
+   "id": "viral_respiratory_infection",
+   "title": "Other infections"
+  },
+  {
+   "id": "inflammation_autoimmune_flare",
+   "title": "Inflammation / flare"
+  },
+  {
+   "id": "vaccination_response",
+   "title": "Vaccination"
+  },
+  {
+   "id": "alcohol",
+   "title": "Alcohol"
+  },
+  {
+   "id": "overtraining_illness_load",
+   "title": "Overtraining"
+  },
+  {
+   "id": "sleep_circadian_disruption",
+   "title": "Sleep / circadian"
+  },
+  {
+   "id": "cardiovascular_rhythm",
+   "title": "Heart rhythm"
+  }
+ ],
+ "entries": [
+  {
+   "id": "alavi2022_nightsignal",
+   "condition_class": "covid19",
+   "group": "COVID-19",
+   "summary": "Heart rate during sleep rose, starting about 3 days before symptoms.",
+   "timing": "starting about 3 days before symptoms",
+   "signals": [
+    {
+     "name": "night_hr",
+     "label": "Heart rate during sleep",
+     "direction": "up",
+     "reported_metric": "overnight resting heart rate vs baseline (NightSignal)",
+     "magnitude": null,
+     "timing": "starting about 3 days before symptoms"
+    }
+   ],
+   "population": "Adults with smartwatches; 84 SARS-CoV-2 infected",
+   "n": 3318,
+   "device": "Fitbit, Apple Watch, Garmin and others (overnight RHR)",
+   "study_type": "prospective cohort",
+   "grade": "A",
+   "strength": "strong",
+   "result": "67/84 alerted; median 3 days before symptoms; 3.42 alert days per COVID-19 case vs 1.15 for other stressors (alcohol, travel, stress, other infections)",
+   "notes": "Same single-signal pattern is also triggered by alcohol, travel and stress at lower frequency.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Alavi A, Bogu GK, Wang M, et al.",
+    "first_author": "Alavi",
+    "year": 2022,
+    "title": "Real-time alerting system for COVID-19 and other stress events using wearable data.",
+    "venue": "Nat Med",
+    "doi": "10.1038/s41591-021-01593-2",
+    "pmid": "34845389",
+    "url": "https://doi.org/10.1038/s41591-021-01593-2"
+   }
+  },
+  {
+   "id": "mason2022_tempredict",
+   "condition_class": "covid19",
+   "group": "COVID-19",
+   "summary": "Skin temperature, heart rate during sleep and breathing rate rose; HRV (SDNN) and steps fell, starting about 3 days before the test.",
+   "timing": "starting about 3 days before the test",
+   "signals": [
+    {
+     "name": "wrist_temp",
+     "label": "Skin temperature",
+     "direction": "up",
+     "reported_metric": "dermal temperature",
+     "magnitude": null,
+     "timing": "starting about 3 days before the test"
+    },
+    {
+     "name": "night_hr",
+     "label": "Heart rate during sleep",
+     "direction": "up",
+     "reported_metric": "heart rate",
+     "magnitude": null,
+     "timing": "starting about 3 days before the test"
+    },
+    {
+     "name": "resp_rate_night",
+     "label": "Breathing rate",
+     "direction": "up",
+     "reported_metric": "respiratory rate",
+     "magnitude": null,
+     "timing": "starting about 3 days before the test"
+    },
+    {
+     "name": "hrv_sdnn_night",
+     "label": "HRV (SDNN)",
+     "direction": "down",
+     "reported_metric": "HRV",
+     "magnitude": null,
+     "timing": "starting about 3 days before the test"
+    },
+    {
+     "name": "steps",
+     "label": "Steps",
+     "direction": "down",
+     "reported_metric": "activity (MET)",
+     "magnitude": null,
+     "timing": "starting about 3 days before the test"
+    }
+   ],
+   "population": "Oura users; 73 PCR-confirmed for training",
+   "n": 63153,
+   "device": "Oura ring",
+   "study_type": "prospective cohort",
+   "grade": "A",
+   "strength": "strong",
+   "result": "Detected on average 2.75 days before testing; temperature added 4.9% AUC",
+   "notes": "Full multi-signal infection signature; ring temperature, not wrist.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Mason AE, Hecht FM, Davis SK, et al.",
+    "first_author": "Mason",
+    "year": 2022,
+    "title": "Detection of COVID-19 using multimodal data from a wearable device: results from the first TemPredict Study.",
+    "venue": "Sci Rep",
+    "doi": "10.1038/s41598-022-07314-0",
+    "pmid": "35236896",
+    "url": "https://doi.org/10.1038/s41598-022-07314-0"
+   }
+  },
+  {
+   "id": "risch2022_covigapp",
+   "condition_class": "covid19",
+   "group": "COVID-19",
+   "summary": "Heart rate during sleep rose (+0.87 bpm incubation, +1.0 presymptomatic, +2.2 after onset); skin temperature rose (+0.13 incubation, +0.18 presymptomatic, +0.30 symptomatic); breathing rate rose (+1.0 only in the symptomatic period); HRV (SDNN) fell, timing varies by signal.",
+   "timing": null,
+   "signals": [
+    {
+     "name": "night_hr",
+     "label": "Heart rate during sleep",
+     "direction": "up",
+     "reported_metric": "resting nightly HR",
+     "magnitude": "+0.87 bpm incubation, +1.0 presymptomatic, +2.2 after onset",
+     "timing": "from 10 days before to 3 days after symptoms"
+    },
+    {
+     "name": "wrist_temp",
+     "label": "Skin temperature",
+     "direction": "up",
+     "reported_metric": "wrist skin temperature",
+     "magnitude": "+0.13 incubation, +0.18 presymptomatic, +0.30 symptomatic",
+     "timing": "from 10 days before to 3 days after symptoms"
+    },
+    {
+     "name": "resp_rate_night",
+     "label": "Breathing rate",
+     "direction": "up",
+     "reported_metric": "nightly respiration rate",
+     "magnitude": "+1.0 only in the symptomatic period",
+     "timing": "within 3 days after symptoms"
+    },
+    {
+     "name": "hrv_sdnn_night",
+     "label": "HRV (SDNN)",
+     "direction": "down",
+     "reported_metric": "SDNN and HRV ratio",
+     "magnitude": null,
+     "timing": "starting about 10 days before symptoms"
+    }
+   ],
+   "population": "Liechtenstein adults; 66 confirmed cases with baseline data",
+   "n": 1163,
+   "device": "Ava wrist bracelet (worn at night)",
+   "study_type": "prospective cohort",
+   "grade": "A",
+   "strength": "strong",
+   "result": "LSTM recall 0.68 (test) up to 2 days before onset",
+   "notes": "Closest device match: wrist, night-only, includes wrist temperature.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Risch M, Grossmann K, Aeschbacher S, et al.",
+    "first_author": "Risch",
+    "year": 2022,
+    "title": "Investigation of the use of a sensor bracelet for the presymptomatic detection of changes in physiological parameters related to COVID-19: an interim analysis of a prospective cohort study (COVI-GAPP).",
+    "venue": "BMJ Open",
+    "doi": "10.1136/bmjopen-2021-058274",
+    "pmid": "35728900",
+    "url": "https://doi.org/10.1136/bmjopen-2021-058274"
+   }
+  },
+  {
+   "id": "shandhi2022_covidentify",
+   "condition_class": "covid19",
+   "group": "COVID-19",
+   "summary": "Resting heart rate rose (1.65 +/- 4.63 bpm); steps changed, timing varies by signal.",
+   "timing": null,
+   "signals": [
+    {
+     "name": "resting_hr",
+     "label": "Resting heart rate",
+     "direction": "up",
+     "reported_metric": "daily RHR vs baseline",
+     "magnitude": "1.65 +/- 4.63 bpm",
+     "timing": "starting about 10 days before the test"
+    },
+    {
+     "name": "steps",
+     "label": "Steps",
+     "direction": "either",
+     "reported_metric": "steps features",
+     "magnitude": null,
+     "timing": "starting about 5 days before the test"
+    }
+   ],
+   "population": "CovIdentify participants; 117 COVID-19-positive with data",
+   "n": 117,
+   "device": "Fitbit, Garmin, Apple Watch",
+   "study_type": "retrospective analysis of prospective cohort",
+   "grade": "B",
+   "strength": "moderate",
+   "result": "RHR features separated cases as early as 10 days and steps 5 days before the test",
+   "notes": "Small average RHR shift; title taken from PubMed.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Shandhi MMH, Cho PJ, Roghanizad AR, et al.",
+    "first_author": "Shandhi",
+    "year": 2022,
+    "title": "A method for intelligent allocation of diagnostic testing by leveraging data from commercial wearable devices: a case study on COVID-19.",
+    "venue": "NPJ Digit Med",
+    "doi": "10.1038/s41746-022-00672-z",
+    "pmid": "36050372",
+    "url": "https://doi.org/10.1038/s41746-022-00672-z"
+   }
+  },
+  {
+   "id": "hirten2021_warrior_hrv",
+   "condition_class": "covid19",
+   "group": "COVID-19",
+   "summary": "HRV day-night rhythm changed, from 7 days before to 7 days after diagnosis.",
+   "timing": "from 7 days before to 7 days after diagnosis",
+   "signals": [
+    {
+     "name": "hrv_amplitude",
+     "label": "HRV day-night rhythm",
+     "direction": "either",
+     "reported_metric": "circadian amplitude of SDNN (mixed-effect cosinor)",
+     "magnitude": null,
+     "timing": "from 7 days before to 7 days after diagnosis"
+    }
+   ],
+   "population": "Mount Sinai health care workers (Warrior Watch)",
+   "n": null,
+   "device": "Apple Watch",
+   "study_type": "prospective observational",
+   "grade": "B",
+   "strength": "moderate",
+   "result": "Amplitude differed with vs without COVID-19 (P=.006) and in the 7 days before/after diagnosis (P=.01)",
+   "notes": "Only Apple-Watch-native HRV study here; direction of the amplitude change not stated in the abstract.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Hirten RP, Danieletto M, Tomalin L, et al.",
+    "first_author": "Hirten",
+    "year": 2021,
+    "title": "Use of Physiological Data From a Wearable Device to Identify SARS-CoV-2 Infection and Symptoms and Predict COVID-19 Diagnosis: Observational Study.",
+    "venue": "J Med Internet Res",
+    "doi": "10.2196/26107",
+    "pmid": "33529156",
+    "url": "https://doi.org/10.2196/26107"
+   }
+  },
+  {
+   "id": "quer2021_detect",
+   "condition_class": "covid19",
+   "group": "COVID-19",
+   "summary": "Resting heart rate rose; sleep duration and steps changed.",
+   "timing": null,
+   "signals": [
+    {
+     "name": "resting_hr",
+     "label": "Resting heart rate",
+     "direction": "up",
+     "reported_metric": "RHRMetric = max test-period RHR minus baseline median",
+     "magnitude": null,
+     "timing": null
+    },
+    {
+     "name": "sleep_hours",
+     "label": "Sleep duration",
+     "direction": "either",
+     "reported_metric": "SleepMetric (mean test-period sleep minus baseline median)",
+     "magnitude": null,
+     "timing": null
+    },
+    {
+     "name": "steps",
+     "label": "Steps",
+     "direction": "either",
+     "reported_metric": "ActivityMetric",
+     "magnitude": null,
+     "timing": null
+    }
+   ],
+   "population": "US adults; 54 positive vs 279 negative symptomatic",
+   "n": 30529,
+   "device": "Smartwatches and activity trackers (incl. Apple Watch, Fitbit)",
+   "study_type": "prospective app cohort",
+   "grade": "A",
+   "strength": "strong",
+   "result": "AUC 0.80 (IQR 0.73-0.86) symptoms + sensors vs 0.71 symptoms alone; RHR change alone not discriminative",
+   "notes": "Discrimination among symptomatic people, not presymptomatic detection.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Quer G, Radin JM, Gadaleta M, et al.",
+    "first_author": "Quer",
+    "year": 2021,
+    "title": "Wearable sensor data and self-reported symptoms for COVID-19 detection.",
+    "venue": "Nat Med",
+    "doi": "10.1038/s41591-020-1123-x",
+    "pmid": "33122860",
+    "url": "https://doi.org/10.1038/s41591-020-1123-x"
+   }
+  },
+  {
+   "id": "radin2021_covid_recovery",
+   "condition_class": "covid19",
+   "group": "COVID-19",
+   "summary": "Resting heart rate rose (>5 bpm above baseline for >133 days in 32 (13.7%) positives); steps and sleep duration changed, timing varies by signal.",
+   "timing": null,
+   "signals": [
+    {
+     "name": "resting_hr",
+     "label": "Resting heart rate",
+     "direction": "up",
+     "reported_metric": "daily RHR vs baseline",
+     "magnitude": ">5 bpm above baseline for >133 days in 32 (13.7%) positives",
+     "timing": "from day 1 to day 79 after symptoms"
+    },
+    {
+     "name": "steps",
+     "label": "Steps",
+     "direction": "either",
+     "reported_metric": "daily steps vs baseline",
+     "magnitude": null,
+     "timing": "within 32 days after symptoms"
+    },
+    {
+     "name": "sleep_hours",
+     "label": "Sleep duration",
+     "direction": "either",
+     "reported_metric": "sleep quantity vs baseline",
+     "magnitude": null,
+     "timing": "within 24 days after symptoms"
+    }
+   ],
+   "population": "Symptomatic COVID-19-positive vs negative wearable users",
+   "n": null,
+   "device": "Fitbit and other wearables",
+   "study_type": "prospective app cohort (research letter)",
+   "grade": "B",
+   "strength": "moderate",
+   "result": "RHR back to baseline on average 79 days after onset (transient bradycardia then prolonged relative tachycardia); steps 32 d, sleep 24 d",
+   "notes": "Recovery-phase pattern: slow return of RHR after an illness.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Radin JM, Quer G, Ramos E, et al.",
+    "first_author": "Radin",
+    "year": 2021,
+    "title": "Assessment of Prolonged Physiological and Behavioral Changes Associated With COVID-19 Infection.",
+    "venue": "JAMA Netw Open",
+    "doi": "10.1001/jamanetworkopen.2021.15959",
+    "pmid": "34232306",
+    "url": "https://doi.org/10.1001/jamanetworkopen.2021.15959"
+   }
+  },
+  {
+   "id": "miller2020_whoop_rr",
+   "condition_class": "covid19",
+   "group": "COVID-19",
+   "summary": "Breathing rate rose, from 2 days before to 3 days after symptoms.",
+   "timing": "from 2 days before to 3 days after symptoms",
+   "signals": [
+    {
+     "name": "resp_rate_night",
+     "label": "Breathing rate",
+     "direction": "up",
+     "reported_metric": "night-time sleep respiratory rate vs personal baseline",
+     "magnitude": null,
+     "timing": "from 2 days before to 3 days after symptoms"
+    }
+   ],
+   "population": "WHOOP users with COVID-like symptoms; 81 positive, 190 negative",
+   "n": 271,
+   "device": "WHOOP strap",
+   "study_type": "retrospective cohort",
+   "grade": "B",
+   "strength": "moderate",
+   "result": "20% of positives identified in the 2 days before onset; 80% by day 3 of symptoms",
+   "notes": "Apple Watch respiratory rate is not yet clinically validated (see 2026 accuracy meta-analysis in the briefs).",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Miller DJ, Capodilupo JV, Lastella M, et al.",
+    "first_author": "Miller",
+    "year": 2020,
+    "title": "Analyzing changes in respiratory rate to predict the risk of COVID-19 infection.",
+    "venue": "PLoS One",
+    "doi": "10.1371/journal.pone.0243693",
+    "pmid": "33301493",
+    "url": "https://doi.org/10.1371/journal.pone.0243693"
+   }
+  },
+  {
+   "id": "mishra2020_covid_rhr",
+   "condition_class": "covid19",
+   "group": "COVID-19",
+   "summary": "Resting heart rate and heart rate per step rose, starting about 9 days before symptoms.",
+   "timing": "starting about 9 days before symptoms",
+   "signals": [
+    {
+     "name": "resting_hr",
+     "label": "Resting heart rate",
+     "direction": "up",
+     "reported_metric": "resting heart rate vs individual baseline",
+     "magnitude": null,
+     "timing": "starting about 9 days before symptoms"
+    },
+    {
+     "name": "hr_steps_ratio",
+     "label": "Heart rate per step",
+     "direction": "up",
+     "reported_metric": "heart rate over steps (HROS)",
+     "magnitude": null,
+     "timing": "starting about 9 days before symptoms"
+    }
+   ],
+   "population": "Adults sharing smartwatch data; 32 with COVID-19",
+   "n": 5300,
+   "device": "Consumer smartwatches (mostly Fitbit)",
+   "study_type": "retrospective cohort",
+   "grade": "B",
+   "strength": "moderate",
+   "result": "26/32 (81%) had HR/steps/sleep alterations; 22/25 detected at or before onset; 63% detectable before onset in real time",
+   "notes": "Cohort n is approximate ('nearly 5,300'); only 32 infected.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Mishra T, Wang M, Metwally AA, et al.",
+    "first_author": "Mishra",
+    "year": 2020,
+    "title": "Pre-symptomatic detection of COVID-19 from smartwatch data.",
+    "venue": "Nat Biomed Eng",
+    "doi": "10.1038/s41551-020-00640-6",
+    "pmid": "33208926",
+    "url": "https://doi.org/10.1038/s41551-020-00640-6"
+   }
+  },
+  {
+   "id": "natarajan2020_fitbit_covid",
+   "condition_class": "covid19",
+   "group": "COVID-19",
+   "summary": "Heart rate during sleep fell; breathing rate and HRV (RMSSD) changed, timing varies by signal.",
+   "timing": null,
+   "signals": [
+    {
+     "name": "resp_rate_night",
+     "label": "Breathing rate",
+     "direction": "either",
+     "reported_metric": "respiration rate z-score",
+     "magnitude": null,
+     "timing": "starting about 4 days before symptoms"
+    },
+    {
+     "name": "rmssd_night",
+     "label": "HRV (RMSSD)",
+     "direction": "either",
+     "reported_metric": "RMSSD z-score",
+     "magnitude": null,
+     "timing": "starting about 4 days before symptoms"
+    },
+    {
+     "name": "night_hr",
+     "label": "Heart rate during sleep",
+     "direction": "down",
+     "reported_metric": "heart rate after day +7",
+     "magnitude": null,
+     "timing": "from day 7 to day 21 after symptoms"
+    }
+   ],
+   "population": "Fitbit users with PCR-confirmed COVID-19",
+   "n": 2745,
+   "device": "Fitbit",
+   "study_type": "retrospective cohort",
+   "grade": "B",
+   "strength": "moderate",
+   "result": "AUC 0.77 +/- 0.018 for illness on a given day from physiological signs",
+   "notes": "Model used the day and the 4 preceding days of z-scores; HR dips below baseline after day +7 and returns by day +21.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Natarajan A, Su HW, Heneghan C",
+    "first_author": "Natarajan",
+    "year": 2020,
+    "title": "Assessment of physiological signs associated with COVID-19 measured using wearable devices.",
+    "venue": "NPJ Digit Med",
+    "doi": "10.1038/s41746-020-00363-7",
+    "pmid": "33299095",
+    "url": "https://doi.org/10.1038/s41746-020-00363-7"
+   }
+  },
+  {
+   "id": "smarr2020_oura_temp",
+   "condition_class": "covid19",
+   "group": "COVID-19",
+   "summary": "Skin temperature rose, on the day of symptoms.",
+   "timing": "on the day of symptoms",
+   "signals": [
+    {
+     "name": "wrist_temp",
+     "label": "Skin temperature",
+     "direction": "up",
+     "reported_metric": "peripheral (finger) temperature max vs baseline",
+     "magnitude": null,
+     "timing": "on the day of symptoms"
+    }
+   ],
+   "population": "First TemPredict participants reporting COVID-19",
+   "n": 50,
+   "device": "Oura ring (peripheral temperature)",
+   "study_type": "prospective cohort (first cases)",
+   "grade": "C",
+   "strength": "early",
+   "result": "38/50 (76%) reported fever and showed elevated maximum temperature concordant with symptom onset",
+   "notes": "Finger, not wrist; Apple Watch gives one sleeping wrist temperature per night.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Smarr BL, Aschbacher K, Fisher SM, et al.",
+    "first_author": "Smarr",
+    "year": 2020,
+    "title": "Feasibility of continuous fever monitoring using wearable devices.",
+    "venue": "Sci Rep",
+    "doi": "10.1038/s41598-020-78355-6",
+    "pmid": "33318528",
+    "url": "https://doi.org/10.1038/s41598-020-78355-6"
+   }
+  },
+  {
+   "id": "hunter2023_ili_burden",
+   "condition_class": "influenza",
+   "group": "Flu",
+   "summary": "Resting heart rate and sleep duration rose; steps and sleep efficiency fell.",
+   "timing": null,
+   "signals": [
+    {
+     "name": "resting_hr",
+     "label": "Resting heart rate",
+     "direction": "up",
+     "reported_metric": "resting heart rate",
+     "magnitude": null,
+     "timing": null
+    },
+    {
+     "name": "steps",
+     "label": "Steps",
+     "direction": "down",
+     "reported_metric": "total daily steps",
+     "magnitude": null,
+     "timing": null
+    },
+    {
+     "name": "sleep_hours",
+     "label": "Sleep duration",
+     "direction": "up",
+     "reported_metric": "sleep duration",
+     "magnitude": null,
+     "timing": null
+    },
+    {
+     "name": "sleep_efficiency",
+     "label": "Sleep efficiency",
+     "direction": "down",
+     "reported_metric": "sleep efficiency",
+     "magnitude": null,
+     "timing": null
+    }
+   ],
+   "population": "US adults with influenza-like illness",
+   "n": 2435,
+   "device": "Fitbit",
+   "study_type": "prospective cohorts (FluStudy2020, HTRI)",
+   "grade": "A",
+   "strength": "strong",
+   "result": "Deviations typically began before symptom onset; larger with confirmed influenza and in care-seekers",
+   "notes": "First author from PubMed record.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Hunter V, Shapiro A, Chawla D, et al.",
+    "first_author": "Hunter",
+    "year": 2023,
+    "title": "Characterization of Influenza-Like Illness Burden Using Commercial Wearable Sensor Data and Patient-Reported Outcomes: Mixed Methods Cohort Study.",
+    "venue": "J Med Internet Res",
+    "doi": "10.2196/41050",
+    "pmid": "36951890",
+    "url": "https://doi.org/10.2196/41050"
+   }
+  },
+  {
+   "id": "radin2020_ili_fitbit",
+   "condition_class": "influenza",
+   "group": "Flu",
+   "summary": "Resting heart rate and sleep duration rose.",
+   "timing": null,
+   "signals": [
+    {
+     "name": "resting_hr",
+     "label": "Resting heart rate",
+     "direction": "up",
+     "reported_metric": "weeks with elevated RHR",
+     "magnitude": null,
+     "timing": null
+    },
+    {
+     "name": "sleep_hours",
+     "label": "Sleep duration",
+     "direction": "up",
+     "reported_metric": "increased sleep",
+     "magnitude": null,
+     "timing": null
+    }
+   ],
+   "population": "Fitbit users in 5 US states",
+   "n": 47249,
+   "device": "Fitbit",
+   "study_type": "retrospective population study",
+   "grade": "A",
+   "strength": "strong",
+   "result": "Correlation with CDC ILI 0.84-0.97; +0.12 (SD 0.07) over baseline models",
+   "notes": "Population-level (state-week) signal, not individual detection.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Radin JM, Wineinger NE, Topol EJ, et al.",
+    "first_author": "Radin",
+    "year": 2020,
+    "title": "Harnessing wearable device data to improve state-level real-time surveillance of influenza-like illness in the USA: a population-based study.",
+    "venue": "Lancet Digit Health",
+    "doi": "10.1016/S2589-7500(19)30222-5",
+    "pmid": "33334565",
+    "url": "https://doi.org/10.1016/S2589-7500(19)30222-5"
+   }
+  },
+  {
+   "id": "israel2026_recovery_lag",
+   "condition_class": "viral_respiratory_infection",
+   "group": "Other infections",
+   "summary": "Steps and heart rate during sleep changed, timing varies by signal.",
+   "timing": null,
+   "signals": [
+    {
+     "name": "steps",
+     "label": "Steps",
+     "direction": "either",
+     "reported_metric": "daily steps, distance, active time (back to baseline when symptom-free)",
+     "magnitude": null,
+     "timing": "within 12 days after symptoms"
+    },
+    {
+     "name": "night_hr",
+     "label": "Heart rate during sleep",
+     "direction": "either",
+     "reported_metric": "heart rate (digital recovery measure)",
+     "magnitude": null,
+     "timing": "within 72 days after symptoms"
+    }
+   ],
+   "population": "Israeli adults (Maccabi members) with smartwatches; 3097 COVID-19, 633 influenza, 380 GAS episodes",
+   "n": 4795,
+   "device": "Study-issued smartwatch (heart rate, HRV-based stress, steps)",
+   "study_type": "prospective cohort",
+   "grade": "A",
+   "strength": "strong",
+   "result": "Digital recovery lagged symptom resolution: COVID-19 mild +7.14 d, moderate-severe +60.23 d; influenza mild +2.51 d, moderate-severe +7.85 d; GAS moderate-severe +4.37 d",
+   "notes": "Promoted from the 2026-12-29 research watch. Recovery-phase pattern: physiology settles days to weeks after symptoms. Signal directions are not stated in the abstract.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Levi Y, Gande V, Shmueli E, et al.",
+    "first_author": "Levi",
+    "year": 2026,
+    "title": "Smartwatch-derived versus self-reported outcomes of physiological recovery after COVID-19, influenza, and group A streptococcus: a 2-year prospective cohort study.",
+    "venue": "Lancet Digit Health",
+    "doi": "10.1016/j.landig.2025.100956",
+    "pmid": "41654404",
+    "url": "https://doi.org/10.1016/j.landig.2025.100956"
+   }
+  },
+  {
+   "id": "hirten2026_ibd_sleep",
+   "condition_class": "inflammation_autoimmune_flare",
+   "group": "Inflammation / flare",
+   "summary": "Light sleep share rose; REM sleep share fell, from 45 days before to 45 days after a flare.",
+   "timing": "from 45 days before to 45 days after a flare",
+   "signals": [
+    {
+     "name": "sleep_rem_pct",
+     "label": "REM sleep share",
+     "direction": "down",
+     "reported_metric": "% sleep in REM",
+     "magnitude": null,
+     "timing": "from 45 days before to 45 days after a flare"
+    },
+    {
+     "name": "sleep_light_pct",
+     "label": "Light sleep share",
+     "direction": "up",
+     "reported_metric": "% sleep in light sleep",
+     "magnitude": null,
+     "timing": "from 45 days before to 45 days after a flare"
+    }
+   ],
+   "population": "Adults with IBD on medication",
+   "n": 101,
+   "device": "Consumer wearables",
+   "study_type": "prospective observational",
+   "grade": "B",
+   "strength": "moderate",
+   "result": "Altered architecture only with active inflammation, not symptoms alone",
+   "notes": "Sleep-stage percentages are not computed by the pipeline yet.",
+   "applies_to_apple_watch": true,
+   "matchable": false,
+   "citation": {
+    "authors": "Hirten RP, Danieletto M, Whang JK, et al.",
+    "first_author": "Hirten",
+    "year": 2026,
+    "title": "Wearable Devices Identify Altered Sleep Characteristics and Sleep Trajectories in Active Inflammatory Bowel Disease.",
+    "venue": "Clin Gastroenterol Hepatol",
+    "doi": "10.1016/j.cgh.2025.06.003",
+    "pmid": "40581072",
+    "url": "https://doi.org/10.1016/j.cgh.2025.06.003"
+   }
+  },
+  {
+   "id": "hrv_crp_review2026",
+   "condition_class": "inflammation_autoimmune_flare",
+   "group": "Inflammation / flare",
+   "summary": "HRV (SDNN) fell.",
+   "timing": null,
+   "signals": [
+    {
+     "name": "hrv_sdnn_night",
+     "label": "HRV (SDNN)",
+     "direction": "down",
+     "reported_metric": "SDNN vs CRP",
+     "magnitude": null,
+     "timing": null
+    }
+   ],
+   "population": "11 studies of wearable HRV vs CRP",
+   "n": 2419,
+   "device": "Mixed wearables",
+   "study_type": "systematic review",
+   "grade": "B",
+   "strength": "moderate",
+   "result": "83% of comparisons showed lower SDNN with elevated CRP (sign test p = 0.031)",
+   "notes": "Promoted from the 2026-12-29 research watch. Review of mostly small studies; single-signal entry cannot carry a match alone.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Siswishanto R, Nurdiati DS, Aluicius IE, et al.",
+    "first_author": "Siswishanto",
+    "year": 2026,
+    "title": "Clinical Evidence of Wearable-Derived Heart Rate Variability for Detecting Systemic Inflammation: A Systematic Review.",
+    "venue": "Diagnostics (Basel)",
+    "doi": "10.3390/diagnostics16040538",
+    "pmid": "41750686",
+    "url": "https://doi.org/10.3390/diagnostics16040538"
+   }
+  },
+  {
+   "id": "hirten2025_ibd_flare",
+   "condition_class": "inflammation_autoimmune_flare",
+   "group": "Inflammation / flare",
+   "summary": "Resting heart rate and heart rate during sleep rose; steps fell; HRV day-night rhythm and blood oxygen during sleep changed, starting about 49 days before a flare.",
+   "timing": "starting about 49 days before a flare",
+   "signals": [
+    {
+     "name": "resting_hr",
+     "label": "Resting heart rate",
+     "direction": "up",
+     "reported_metric": "RHR marginal means",
+     "magnitude": null,
+     "timing": "starting about 49 days before a flare"
+    },
+    {
+     "name": "night_hr",
+     "label": "Heart rate during sleep",
+     "direction": "up",
+     "reported_metric": "HR marginal means (all-day HR in study)",
+     "magnitude": null,
+     "timing": "starting about 49 days before a flare"
+    },
+    {
+     "name": "steps",
+     "label": "Steps",
+     "direction": "down",
+     "reported_metric": "daily steps",
+     "magnitude": null,
+     "timing": "starting about 49 days before a flare"
+    },
+    {
+     "name": "hrv_amplitude",
+     "label": "HRV day-night rhythm",
+     "direction": "either",
+     "reported_metric": "HRV circadian features",
+     "magnitude": null,
+     "timing": "starting about 49 days before a flare"
+    },
+    {
+     "name": "spo2_night_median",
+     "label": "Blood oxygen during sleep",
+     "direction": "either",
+     "reported_metric": "oxygenation",
+     "magnitude": null,
+     "timing": "starting about 49 days before a flare"
+    }
+   ],
+   "population": "US adults with IBD",
+   "n": 309,
+   "device": "Apple Watch, Fitbit, Oura",
+   "study_type": "prospective observational",
+   "grade": "B",
+   "strength": "moderate",
+   "result": "Metrics altered up to 7 weeks before inflammatory and symptomatic flares",
+   "notes": "Condition-specific cohort; listed for the shape of a slow inflammatory change, not as relevant to a person without IBD.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Hirten RP, Danieletto M, Sanchez-Mayor M, et al.",
+    "first_author": "Hirten",
+    "year": 2025,
+    "title": "Physiological Data Collected From Wearable Devices Identify and Predict Inflammatory Bowel Disease Flares.",
+    "venue": "Gastroenterology",
+    "doi": "10.1053/j.gastro.2024.12.024",
+    "pmid": "39826619",
+    "url": "https://doi.org/10.1053/j.gastro.2024.12.024"
+   }
+  },
+  {
+   "id": "gepner2022_vax_patch",
+   "condition_class": "vaccination_response",
+   "group": "Vaccination",
+   "summary": "Heart rate during sleep rose (+9.85% at peak (90% CI 7.71-11.99)), within 2 days after the vaccine dose.",
+   "timing": "within 2 days after the vaccine dose",
+   "signals": [
+    {
+     "name": "night_hr",
+     "label": "Heart rate during sleep",
+     "direction": "up",
+     "reported_metric": "heart rate (changes more apparent at night)",
+     "magnitude": "+9.85% at peak (90% CI 7.71-11.99)",
+     "timing": "within 2 days after the vaccine dose"
+    }
+   ],
+   "population": "Israeli adults after BNT162b2",
+   "n": 160,
+   "device": "Chest-patch PPG sensor",
+   "study_type": "prospective observational",
+   "grade": "B",
+   "strength": "moderate",
+   "result": "Changes seen even without reported reactions; larger after dose 2 and in younger people",
+   "notes": "Chest patch, not wrist.",
+   "applies_to_apple_watch": false,
+   "matchable": true,
+   "citation": {
+    "authors": "Gepner Y, Mofaz M, Oved S, et al.",
+    "first_author": "Gepner",
+    "year": 2022,
+    "title": "Utilizing wearable sensors for continuous and highly-sensitive monitoring of reactions to the BNT162b2 mRNA COVID-19 vaccine.",
+    "venue": "Commun Med (Lond)",
+    "doi": "10.1038/s43856-022-00090-y",
+    "pmid": "35603274",
+    "url": "https://doi.org/10.1038/s43856-022-00090-y"
+   }
+  },
+  {
+   "id": "quer2022_vax_rhr",
+   "condition_class": "vaccination_response",
+   "group": "Vaccination",
+   "summary": "Resting heart rate rose (>1 SD above normal in 47% after dose 2), from day 1 to day 5 after the vaccine dose.",
+   "timing": "from day 1 to day 5 after the vaccine dose",
+   "signals": [
+    {
+     "name": "resting_hr",
+     "label": "Resting heart rate",
+     "direction": "up",
+     "reported_metric": "RHR vs individual baseline",
+     "magnitude": ">1 SD above normal in 47% after dose 2",
+     "timing": "from day 1 to day 5 after the vaccine dose"
+    }
+   ],
+   "population": "DETECT participants with mRNA vaccination data",
+   "n": 5674,
+   "device": "Smartwatches and fitness bands",
+   "study_type": "prospective app cohort",
+   "grade": "A",
+   "strength": "strong",
+   "result": "RHR peaked day 2 and returned to normal by day 6; stronger after dose 2",
+   "notes": "Short, self-limited RHR bump.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Quer G, Gadaleta M, Radin JM, et al.",
+    "first_author": "Quer",
+    "year": 2022,
+    "title": "Inter-individual variation in objective measure of reactogenicity following COVID-19 vaccination via smartwatches and fitness bands.",
+    "venue": "NPJ Digit Med",
+    "doi": "10.1038/s41746-022-00591-z",
+    "pmid": "35440684",
+    "url": "https://doi.org/10.1038/s41746-022-00591-z"
+   }
+  },
+  {
+   "id": "hajduczok2021_vax_whoop",
+   "condition_class": "vaccination_response",
+   "group": "Vaccination",
+   "summary": "Sleep duration rose; HRV (SDNN) fell (-13.44% (SD 13.62) dose 1; -9.25% (SD 22.6) dose 2), timing varies by signal.",
+   "timing": null,
+   "signals": [
+    {
+     "name": "hrv_sdnn_night",
+     "label": "HRV (SDNN)",
+     "direction": "down",
+     "reported_metric": "HRV % change from baseline",
+     "magnitude": "-13.44% (SD 13.62) dose 1; -9.25% (SD 22.6) dose 2",
+     "timing": "1 day after the vaccine dose"
+    },
+    {
+     "name": "sleep_hours",
+     "label": "Sleep duration",
+     "direction": "up",
+     "reported_metric": "sleep duration",
+     "magnitude": null,
+     "timing": "from day 2 to day 4 after the vaccine dose"
+    }
+   ],
+   "population": "Internal medicine residents, mean age 28.8",
+   "n": 19,
+   "device": "WHOOP Strap 3.0",
+   "study_type": "prospective pilot",
+   "grade": "C",
+   "strength": "early",
+   "result": "RHR and respiratory rate showed no change",
+   "notes": "Sleep fell on day 1 then rose up to day 4.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Hajduczok AG, DiJoseph KM, Bent B, et al.",
+    "first_author": "Hajduczok",
+    "year": 2021,
+    "title": "Physiologic Response to the Pfizer-BioNTech COVID-19 Vaccine Measured Using Wearable Devices: Prospective Observational Study.",
+    "venue": "JMIR Form Res",
+    "doi": "10.2196/28568",
+    "pmid": "34236995",
+    "url": "https://doi.org/10.2196/28568"
+   }
+  },
+  {
+   "id": "grosicki2026_alcohol_whoop",
+   "condition_class": "alcohol",
+   "group": "Alcohol",
+   "summary": "Resting heart rate rose (+2.8 bpm females, +2.4 bpm males); sleep duration and steps fell; HRV (SDNN) fell (-3.8 ms females, -3.3 ms males), timing varies by signal.",
+   "timing": null,
+   "signals": [
+    {
+     "name": "resting_hr",
+     "label": "Resting heart rate",
+     "direction": "up",
+     "reported_metric": "nocturnal RHR per +1 vs -1 drink",
+     "magnitude": "+2.8 bpm females, +2.4 bpm males",
+     "timing": "on the day of drinking"
+    },
+    {
+     "name": "hrv_sdnn_night",
+     "label": "HRV (SDNN)",
+     "direction": "down",
+     "reported_metric": "nocturnal HRV (RMSSD-type) per +1 vs -1 drink",
+     "magnitude": "-3.8 ms females, -3.3 ms males",
+     "timing": "on the day of drinking"
+    },
+    {
+     "name": "sleep_hours",
+     "label": "Sleep duration",
+     "direction": "down",
+     "reported_metric": "sleep duration",
+     "magnitude": null,
+     "timing": "on the day of drinking"
+    },
+    {
+     "name": "steps",
+     "label": "Steps",
+     "direction": "down",
+     "reported_metric": "next-day physical activity",
+     "magnitude": null,
+     "timing": "within 1 day after drinking"
+    }
+   ],
+   "population": "WHOOP members",
+   "n": 20968,
+   "device": "WHOOP",
+   "study_type": "observational within-person",
+   "grade": "A",
+   "strength": "strong",
+   "result": "Dose-dependent; stronger in females and younger adults",
+   "notes": "Industry-affiliated authors (WHOOP).",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Grosicki GJ, Robinson AT, Joyner MJ, et al.",
+    "first_author": "Grosicki",
+    "year": 2026,
+    "title": "Real-world effects of alcohol on heart rate, sleep, and physical activity by age and sex.",
+    "venue": "PLOS Digit Health",
+    "doi": "10.1371/journal.pdig.0001284",
+    "pmid": "41801993",
+    "url": "https://doi.org/10.1371/journal.pdig.0001284"
+   }
+  },
+  {
+   "id": "pietila2018_alcohol_hrv",
+   "condition_class": "alcohol",
+   "group": "Alcohol",
+   "summary": "HRV (SDNN) fell (-9.3 / -24.0 / -39.2 for low / moderate / high intake), on the day of drinking.",
+   "timing": "on the day of drinking",
+   "signals": [
+    {
+     "name": "hrv_sdnn_night",
+     "label": "HRV (SDNN)",
+     "direction": "down",
+     "reported_metric": "HRV-derived recovery state, first 3 h of sleep",
+     "magnitude": "-9.3 / -24.0 / -39.2 for low / moderate / high intake",
+     "timing": "on the day of drinking"
+    }
+   ],
+   "population": "Finnish employees with nights with and without alcohol",
+   "n": 4098,
+   "device": "Beat-to-beat R-R recorder (Firstbeat)",
+   "study_type": "observational within-subject",
+   "grade": "A",
+   "strength": "strong",
+   "result": "Dose-dependent; effects present even with low intake (P<.001)",
+   "notes": "Chest R-R recorder; one-night effect.",
+   "applies_to_apple_watch": false,
+   "matchable": true,
+   "citation": {
+    "authors": "Pietilä J, Helander E, Korhonen I, et al.",
+    "first_author": "Pietilä",
+    "year": 2018,
+    "title": "Acute Effect of Alcohol Intake on Cardiovascular Autonomic Regulation During the First Hours of Sleep in a Large Real-World Sample of Finnish Employees: Observational Study.",
+    "venue": "JMIR Ment Health",
+    "doi": "10.2196/mental.9519",
+    "pmid": "29549064",
+    "url": "https://doi.org/10.2196/mental.9519"
+   }
+  },
+  {
+   "id": "plews2012_nfor_hrv",
+   "condition_class": "overtraining_illness_load",
+   "group": "Overtraining",
+   "summary": "HRV (RMSSD) fell (slope -0.17/week; CV -0.65%/week toward NFOR), starting about 77 days before overreaching.",
+   "timing": "starting about 77 days before overreaching",
+   "signals": [
+    {
+     "name": "rmssd_night",
+     "label": "HRV (RMSSD)",
+     "direction": "down",
+     "reported_metric": "7-day rolling Ln rMSSD",
+     "magnitude": "slope -0.17/week; CV -0.65%/week toward NFOR",
+     "timing": "starting about 77 days before overreaching"
+    }
+   ],
+   "population": "Two elite triathletes over 77 days",
+   "n": 2,
+   "device": "Chest-strap R-R",
+   "study_type": "case comparison",
+   "grade": "C",
+   "strength": "early",
+   "result": "Non-functional overreaching athlete later had shingles reactivation; control stable",
+   "notes": "n=2. Slow downward HRV trend, not a nightly spike.",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Plews DJ, Laursen PB, Kilding AE, et al.",
+    "first_author": "Plews",
+    "year": 2012,
+    "title": "Heart rate variability in elite triathletes, is variation in variability the key to effective training? A case comparison.",
+    "venue": "Eur J Appl Physiol",
+    "doi": "10.1007/s00421-012-2354-4",
+    "pmid": "22367011",
+    "url": "https://doi.org/10.1007/s00421-012-2354-4"
+   }
+  },
+  {
+   "id": "maynard2026_travel_sleep",
+   "condition_class": "sleep_circadian_disruption",
+   "group": "Sleep / circadian",
+   "summary": "Sleep duration fell (-11.3 min/h any direction; eastward -24.5 min; westward +30.0 min), within 2 days after travel.",
+   "timing": "within 2 days after travel",
+   "signals": [
+    {
+     "name": "sleep_hours",
+     "label": "Sleep duration",
+     "direction": "down",
+     "reported_metric": "sleep duration first night after travel",
+     "magnitude": "-11.3 min/h any direction; eastward -24.5 min; westward +30.0 min",
+     "timing": "within 2 days after travel"
+    }
+   ],
+   "population": "Female professional tennis players",
+   "n": null,
+   "device": "WHOOP 3.0",
+   "study_type": "retrospective cohort",
+   "grade": "B",
+   "strength": "moderate",
+   "result": "Effects reduced on the next 2 nights",
+   "notes": "Direction is for eastward travel (e.g. Vancouver to Toronto).",
+   "applies_to_apple_watch": true,
+   "matchable": true,
+   "citation": {
+    "authors": "Maynard JR, Nadwodny JP, Hung CM, et al.",
+    "first_author": "Maynard",
+    "year": 2026,
+    "title": "Effect of Travel on Sleep Patterns and Athletic Performance in Female Professional Tennis Players: A Retrospective Cohort Study Utilizing WHOOP 3.0 Tracking.",
+    "venue": "Sports Health",
+    "doi": "10.1177/19417381251387717",
+    "pmid": "41272436",
+    "url": "https://doi.org/10.1177/19417381251387717"
+   }
+  },
+  {
+   "id": "perez2019_apple_heart",
+   "condition_class": "cardiovascular_rhythm",
+   "group": "Heart rhythm",
+   "summary": "Irregular rhythm notifications were sent.",
+   "timing": null,
+   "signals": [
+    {
+     "name": "irregular_rhythm_notification",
+     "label": "Irregular rhythm notifications",
+     "direction": "up",
+     "reported_metric": "irregular pulse notification",
+     "magnitude": null,
+     "timing": null
+    }
+   ],
+   "population": "US Apple Watch users without known AF",
+   "n": 419297,
+   "device": "Apple Watch (irregular pulse notification)",
+   "study_type": "prospective single-arm pragmatic",
+   "grade": "A",
+   "strength": "strong",
+   "result": "0.52% notified; AF on patch in 34%; PPV 0.84 for concurrent notification",
+   "notes": "Rhythm notifications are Apple's own feature; this lab does not compute or replace them.",
+   "applies_to_apple_watch": true,
+   "matchable": false,
+   "citation": {
+    "authors": "Perez MV, Mahaffey KW, Hedlin H, et al.",
+    "first_author": "Perez",
+    "year": 2019,
+    "title": "Large-Scale Assessment of a Smartwatch to Identify Atrial Fibrillation.",
+    "venue": "N Engl J Med",
+    "doi": "10.1056/NEJMoa1901183",
+    "pmid": "31722151",
+    "url": "https://doi.org/10.1056/NEJMoa1901183"
+   }
+  },
+  {
+   "id": "bendov2007_hr_dip",
+   "condition_class": "cardiovascular_rhythm",
+   "group": "Heart rhythm",
+   "summary": "Night heart-rate dipping fell.",
+   "timing": null,
+   "signals": [
+    {
+     "name": "dipping",
+     "label": "Night heart-rate dipping",
+     "direction": "down",
+     "reported_metric": "sleep heart-rate dip (nondipping < 10%)",
+     "magnitude": null,
+     "timing": null
+    }
+   ],
+   "population": "Patients referred for ABPM, age 55 +/- 16",
+   "n": 3957,
+   "device": "Ambulatory BP monitor heart rate",
+   "study_type": "cohort (ambulatory BP referrals)",
+   "grade": "A",
+   "strength": "strong",
+   "result": "Lowest vs highest dip decile: hazard ratio 2.67 (1.31-5.47)",
+   "notes": "Long-term trait association in a clinical referral cohort; trend chart context only.",
+   "applies_to_apple_watch": false,
+   "matchable": false,
+   "citation": {
+    "authors": "Ben-Dov IZ, Kark JD, Ben-Ishay D, et al.",
+    "first_author": "Ben-Dov",
+    "year": 2007,
+    "title": "Blunted heart rate dip during sleep and all-cause mortality.",
+    "venue": "Arch Intern Med",
+    "doi": "10.1001/archinte.167.19.2116",
+    "pmid": "17954807",
+    "url": "https://doi.org/10.1001/archinte.167.19.2116"
+   }
+  }
+ ]
+}

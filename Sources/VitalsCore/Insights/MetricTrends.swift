@@ -116,9 +116,18 @@ public struct MetricTrend: Equatable, Sendable, Identifiable {
         return "\(metric.format(result.recent)) \(metric.unit) · usual \(metric.format(result.baselineLow))–\(metric.format(result.baselineHigh))"
     }
 
-    public var zText: String? {
-        guard let z = result?.z else { return nil }
-        return String(format: "z %+.1f", locale: Locale(identifier: "en_US_POSIX"), z)
+    /// "Within your usual", "A bit above usual", "Well below usual". Nil when there is no result.
+    public var plainWords: String? {
+        guard let result else { return nil }
+        return TrendMath.plainWords(z: result.z, direction: result.direction)
+    }
+
+    /// For the details disclosure only, e.g. "Robust z +2.7 · 7 recent nights, 28 baseline nights".
+    public var detailText: String? {
+        guard let result else { return nil }
+        let nights = "\(result.recentNights) recent nights, \(result.baselineNights) baseline nights"
+        guard let z = result.z else { return "No spread in your baseline · " + nights }
+        return String(format: "Robust z %+.1f", locale: Locale(identifier: "en_US_POSIX"), z) + " · " + nights
     }
 }
 
@@ -132,6 +141,21 @@ public enum TrendMath {
     public static let minBaseline = 10
     /// `HKCategoryValueSleepAnalysis` asleep values: unspecified, core, deep, REM.
     public static let asleepValues: Set<Int> = [1, 3, 4, 5]
+
+    /// Plain words for a robust z: |z| < 1 within your usual, 1 to 2 a bit above/below, 2 or more well above/below.
+    public static func plainWords(z: Double?, direction: TrendDirection) -> String {
+        guard let z, z.isFinite else {
+            switch direction {
+            case .up: return "Above usual"
+            case .down: return "Below usual"
+            default: return "Within your usual"
+            }
+        }
+        let size = abs(z)
+        if size < 1 { return "Within your usual" }
+        let side = z > 0 ? "above" : "below"
+        return size < 2 ? "A bit \(side) usual" : "Well \(side) usual"
+    }
 
     public static func median(_ values: [Double]) -> Double? {
         quantile(values, 0.5)

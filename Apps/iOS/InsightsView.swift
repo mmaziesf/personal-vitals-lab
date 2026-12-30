@@ -88,6 +88,11 @@ struct InsightsView: View {
                         Label("What the app measures", systemImage: "book")
                     }
                     NavigationLink {
+                        ResearchLibraryView()
+                    } label: {
+                        Label("Research library", systemImage: "books.vertical")
+                    }
+                    NavigationLink {
                         PipelineExplainerView()
                     } label: {
                         Label("How your data flows", systemImage: "arrow.triangle.branch")
@@ -146,7 +151,7 @@ struct InsightsView: View {
         } header: {
             Text("Last 7 nights vs your usual")
         } footer: {
-            Text("Arrows compare the middle of your last 7 nights with the 28 nights before (robust z, median and MAD). A flat arrow means within 1 unit of your normal spread. Computed on this iPhone from synced data.")
+            Text("Compares the middle of your last 7 nights with the 28 nights before. \"A bit\" means 1 to 2 times your normal spread, \"well\" means 2 or more (robust z, median and MAD; see Details). Computed on this iPhone from synced data.")
         }
     }
 
@@ -216,27 +221,38 @@ struct TrendRow: View {
     let trend: MetricTrend
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
-            if let result = trend.result {
-                TrendArrow(direction: result.direction)
-            } else {
-                Image(systemName: "minus")
-                    .foregroundStyle(.tertiary)
-            }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(trend.metric.title)
-                    .font(.body)
-                Text(trend.valueText)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                if let zText = trend.zText, let result = trend.result {
-                    Text("\(zText) · \(result.recentNights) recent, \(result.baselineNights) baseline nights")
-                        .font(.caption)
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                if let result = trend.result {
+                    TrendArrow(direction: result.direction)
+                } else {
+                    Image(systemName: "minus")
                         .foregroundStyle(.tertiary)
                 }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(trend.metric.title)
+                        .font(.body)
+                    if let words = trend.plainWords {
+                        Text(words)
+                            .font(.subheadline.weight(.semibold))
+                    }
+                    Text(trend.valueText)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityHint(Text(trend.detailText ?? ""))
+            if let detail = trend.detailText {
+                DisclosureGroup("Details") {
+                    Text(detail)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .font(.caption)
             }
         }
-        .accessibilityElement(children: .combine)
     }
 }
 

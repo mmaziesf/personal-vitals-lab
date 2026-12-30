@@ -244,6 +244,17 @@ capabilities, Info.plist keys or network access were added.
   confounder chips (gym in the last 2 days, travel day, away), the citation with a DOI link, and
   watch-tier notes.
 
+- **Research library.** Linked next to "What the app measures". Lists every entry in
+  `analysis/evidence/evidence.yaml`, grouped by condition, with a one-line plain summary, signal
+  arrows, timing, population and n, device, an evidence-strength badge (strong / moderate / early for
+  grades A / B / C) and a tappable DOI, plus search and a filter by signal. The app bundles
+  `Apps/iOS/Resources/evidence.json`, generated with `python -m analysis.evidence library`; every
+  number in it is copied from the YAML. CI fails if it drifts (`library --check` and
+  `analysis/test_evidence_library.py`). "Last updated" is the date of the newest research-watch review
+  in `analysis/evidence/candidates/`.
+- **Trend wording.** Rows say "Within your usual" (|z| < 1), "A bit above/below usual" (1 to 2) or
+  "Well above/below usual" (2 or more). The robust z and night counts sit under "Details".
+
 Make the report on the Jetson (it holds dates, directions and citations only; no daily values or raw samples):
 
 ```bash

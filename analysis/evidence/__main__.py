@@ -2,6 +2,7 @@
 
 Commands:
   app-report   compact JSON for the iPhone Insights screen (no daily values or raw samples)
+  library      regenerate the bundled research library (Apps/iOS/Resources/evidence.json)
 """
 
 from __future__ import annotations
@@ -20,7 +21,21 @@ def main(argv: list[str] | None = None) -> int:
     ar.add_argument("--out", required=True, type=Path, help="Output .json (written with mode 0600)")
     ar.add_argument("--detector-report", type=Path, default=None,
                     help="Optional v4 report folder (run_v4.json) for the detector settings")
+    lb = sub.add_parser("library", help="Regenerate Apps/iOS/Resources/evidence.json from evidence.yaml")
+    lb.add_argument("--check", action="store_true", help="Exit 1 if the bundled copy is out of date")
+    lb.add_argument("--out", type=Path, default=None)
     args = parser.parse_args(argv)
+    if args.command == "library":
+        from .library import BUNDLED_PATH, is_in_sync, write_library
+
+        path = args.out or BUNDLED_PATH
+        if args.check:
+            ok = is_in_sync(path)
+            print(f"library: {path} {'in sync' if ok else 'OUT OF DATE - run python -m analysis.evidence library'}")
+            return 0 if ok else 1
+        lib = write_library(path)
+        print(f"library: {len(lib['entries'])} entries, last updated {lib['last_updated']}; out {path}")
+        return 0
     if args.command == "app-report":
         from .app_report import validate, write_app_report
 
