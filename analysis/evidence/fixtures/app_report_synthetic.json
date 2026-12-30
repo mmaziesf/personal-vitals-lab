@@ -96,7 +96,7 @@
      "n": 63153,
      "population": "Oura users; 73 PCR-confirmed for training",
      "device": "Oura ring",
-     "applies_to_apple_watch": true,
+     "applies_to_apple_watch": false,
      "grade": "A",
      "note": "Full multi-signal infection signature; ring temperature, not wrist.",
      "evidence_type": "prediction",
@@ -255,8 +255,8 @@
       "n": 1475,
       "population": "Adults a median 21 months after SARS-CoV-2 infection; 498 with high Long COVID index",
       "device": "Wearable (digital health substudy)",
-      "applies_to_apple_watch": true,
-      "grade": "A",
+      "applies_to_apple_watch": false,
+      "grade": "B",
       "note": "Group comparison; months-long levels, not days.",
       "evidence_type": "cross_sectional_association",
       "timescale": "chronic"
@@ -338,8 +338,8 @@
       "n": 1475,
       "population": "Adults a median 21 months after SARS-CoV-2 infection; 498 with high Long COVID index",
       "device": "Wearable (digital health substudy)",
-      "applies_to_apple_watch": true,
-      "grade": "A",
+      "applies_to_apple_watch": false,
+      "grade": "B",
       "note": "Group comparison; months-long levels, not days.",
       "evidence_type": "cross_sectional_association",
       "timescale": "chronic"
@@ -415,8 +415,8 @@
       "n": 1475,
       "population": "Adults a median 21 months after SARS-CoV-2 infection; 498 with high Long COVID index",
       "device": "Wearable (digital health substudy)",
-      "applies_to_apple_watch": true,
-      "grade": "A",
+      "applies_to_apple_watch": false,
+      "grade": "B",
       "note": "Group comparison; months-long levels, not days.",
       "evidence_type": "cross_sectional_association",
       "timescale": "chronic"
@@ -432,5 +432,12 @@
     "changepoints": []
    }
   ]
+ },
+ "manifest": {
+  "id": "bbbbbbbbbbbb+aaaaaaaaaaaa",
+  "integrity": "warn",
+  "integrity_line": "Integrity warn: 8 types, 3 out-of-range values dropped, 12 cross-source duplicates, 2 warnings",
+  "code_commit": "0123456789ab",
+  "audit_file": "2030-02-28.json"
  }
 }

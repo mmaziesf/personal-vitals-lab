@@ -1,4 +1,7 @@
-"""Weekly research watch: list new public papers on wearable early-illness signals for manual review.
+"""Weekly flow: watch -> human review of candidates -> add to evidence.yaml -> python -m analysis.evidence audit
+(promoted entries must pass L1-L4; failures stay needs_review and are left out of the matchers and the app).
+
+Weekly research watch: list new public papers on wearable early-illness signals for manual review.
 
 Public data only (PubMed E-utilities, optionally Europe PMC). No personal data is read or sent.
 Writes analysis/evidence/candidates/<date>.md. Candidates are NEVER merged into evidence.yaml

@@ -90,6 +90,12 @@ def main(argv: list[str] | None = None) -> int:
     em.add_argument("--random-windows", type=int, default=200)
     em.add_argument("--watch-pct", type=float, default=None)
     em.add_argument("--timezone", default="America/Los_Angeles")
+    ig = sub.add_parser("integrity", help="Data-integrity checks; exit 3 on FAIL (run before any scoring)")
+    ig.add_argument("--export", required=True, type=Path)
+    ig.add_argument("--travel", type=Path, default=None)
+    ig.add_argument("--expected-sha256", default=None)
+    ig.add_argument("--out-root", required=True, type=Path, help="Folder that gets integrity-<ts>/")
+    ig.add_argument("--timezone", default="America/Los_Angeles")
     st = sub.add_parser("slow-trend", help="Weeks-to-months drifts vs chronic evidence entries (resemblance, not diagnosis)")
     st.add_argument("--export", required=True, type=Path)
     st.add_argument("--gym", type=Path, default=None)
@@ -98,6 +104,24 @@ def main(argv: list[str] | None = None) -> int:
     st.add_argument("--random-windows", type=int, default=200)
     st.add_argument("--timezone", default="America/Los_Angeles")
     args = parser.parse_args(argv)
+    from .integrity import IntegrityError
+    try:
+        return _dispatch(args)
+    except IntegrityError as err:
+        print(f"STOPPED: {err}", file=sys.stderr)
+        return 3
+
+
+def _dispatch(args) -> int:
+    if args.command == "integrity":
+        import datetime as _dt
+
+        from .integrity import run_integrity, write_integrity
+        res, _, _ = run_integrity(args.export, travel_csv=args.travel, expected_sha=args.expected_sha256,
+                                  tz=args.timezone)
+        p = write_integrity(res, args.out_root / f"integrity-{_dt.datetime.now():%Y%m%d-%H%M}")
+        print(res.line() + f"; out {p}")
+        return 3 if res.status == "fail" else 0
     if args.command == "slow-trend":
         from analysis.evidence.trends import run_slow_trend_cli
 

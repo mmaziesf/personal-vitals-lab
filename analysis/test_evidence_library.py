@@ -22,7 +22,7 @@ class EvidenceLibraryTests(unittest.TestCase):
 
     def test_all_entries_grouped_and_graded(self):
         lib = library.build_library()
-        entries = schema.load_evidence()
+        entries = schema.verified_entries(schema.load_evidence())
         self.assertEqual(len(lib["entries"]), len(entries))
         self.assertEqual({e["id"] for e in lib["entries"]}, {e["id"] for e in entries})
         groups = {g["id"] for g in lib["groups"]}

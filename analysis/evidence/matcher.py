@@ -166,7 +166,8 @@ def entry_similarity(entry: dict, deltas: dict, w: Window) -> dict:
             rows.append({"signal": name, "direction": sig["direction"], "z": round(z, 2), "native": round(nat, 3),
                          "phase": ph, "agreement": round(a, 2)})
         present = len(rows)
-        if present == 0 or (n_sig >= 2 and present < 2):
+        # Coverage gate: never claim a match when more than half of the signature's signals are missing.
+        if present == 0 or 2 * present < n_sig or (n_sig >= 2 and present < 2):
             continue
         sim = (total / present) * math.sqrt(present / n_sig) * min(1.0, present / 3.0) \
             * GRADE_W[entry["evidence_grade"]] * dur
@@ -252,6 +253,24 @@ def flagged_mask(index: pd.DatetimeIndex, windows: list[Window], pad: int = 0) -
     return m
 
 
+def tie_safe_threshold(tops, floor: float, target: float = 0.05) -> float:
+    """Smallest threshold >= floor whose false-match share on the null sample is <= target.
+    A plain quantile can sit on a block of tied null scores (e.g. saturated single-signal matches), which
+    would leave the real false-match share above target; this steps past the ties. Rounded UP (4 dp)."""
+    tops = np.asarray(tops, float)
+    if not len(tops):
+        return floor
+    cands = np.unique(np.concatenate([[floor], tops[tops >= floor]]))
+    thr = None
+    for t in cands:
+        if float((tops >= t).mean()) <= target + 1e-12:
+            thr = float(t)
+            break
+    if thr is None:
+        thr = float(np.nextafter(tops.max(), np.inf))
+    return math.ceil(thr * 1e4 - 1e-9) / 1e4 if (tops >= math.ceil(thr * 1e4 - 1e-9) / 1e4).mean() <= target + 1e-12         else math.ceil(thr * 1e4) / 1e4
+
+
 def calibrate(df: pd.DataFrame, flagged: list[Window], entries: list[dict], n: int = 200, seed: int = 7,
               score: pd.Series | None = None, floor: float = DEFAULT_FLOOR, q: float = 0.95,
               eligible: np.ndarray | None = None) -> dict:
@@ -281,8 +300,8 @@ def calibrate(df: pd.DataFrame, flagged: list[Window], entries: list[dict], n: i
             continue
         tops.append(r["best_similarity"] if r["best_similarity"] is not None else 0.0)
     tops = np.asarray(tops, float)
-    thr = max(floor, float(np.quantile(tops, q))) if len(tops) else floor
-    return {"n": int(len(tops)), "threshold": round(thr, 3), "quantile": q, "floor": floor,
+    thr = tie_safe_threshold(tops, floor, 1 - q) if len(tops) else floor
+    return {"n": int(len(tops)), "threshold": thr, "quantile": q, "floor": floor,
             "false_match_rate": round(float((tops >= thr).mean()), 4) if len(tops) else None,
             "false_match_rate_at_floor": round(float((tops >= floor).mean()), 4) if len(tops) else None,
             "null_median": round(float(np.median(tops)), 3) if len(tops) else None,
@@ -358,11 +377,15 @@ def run_evidence_match(export_path: Path, report_dir: Path, out_root: Path, gym_
     from analysis.anomaly.loader import load_export
     from analysis.anomaly.rhythm import build_rhythm
 
-    entries = load_evidence()
+    from analysis.anomaly.integrity import require, run_integrity, write_integrity
+    from analysis.evidence.manifest import build_manifest
+    from analysis.evidence.schema import verified_entries
+
+    entries = verified_entries(load_evidence())
     report_dir = Path(report_dir)
+    integ, ex, daily = run_integrity(Path(export_path), travel_csv=travel_csv, tz=tz)
+    require(integ)            # a failed integrity check stops the run
     base_daily, _ = build_daily(Path(export_path), report_dir, tz)
-    ex = load_export(Path(export_path))
-    daily = build_features(ex, tz)
     rh = build_rhythm(ex, daily, tz)
     full = daily.join(rh.drop(columns=[c for c in rh.columns if c in daily.columns]), how="left")
     full.index = pd.DatetimeIndex(pd.to_datetime(full.index)).normalize()
@@ -415,8 +438,14 @@ def run_evidence_match(export_path: Path, report_dir: Path, out_root: Path, gym_
            "entries_cited": [f"{by_id[i]['citation']['authors']} ({by_id[i]['citation']['year']}). "
                              f"{by_id[i]['citation']['title']} {by_id[i]['citation']['venue']}. "
                              f"doi:{by_id[i]['citation'].get('doi')} PMID {by_id[i]['citation'].get('pmid')}" for i in cited]}
+    res["integrity"] = integ.to_dict(details=False)
+    res["manifest"] = build_manifest("evidence-match", integ.file.get("sha256"),
+                                     {"n_random": n_random, "seed": seed, "watch_pct": watch_pct, "tz": tz,
+                                      "z0": Z0, "floor": DEFAULT_FLOOR, "baseline_nights": BASELINE_NIGHTS,
+                                      "report_dir": Path(report_dir).name}, res["integrity"])
     out = Path(out_root) / f"evidence-match-{dt.datetime.now().strftime('%Y%m%d-%H%M')}"
     out.mkdir(parents=True, exist_ok=True)
+    write_integrity(integ, out)
     (out / "matches.json").write_text(json.dumps(res, indent=1, default=str))
     (out / "summary.md").write_text(summarize(res))
     res["out_dir"] = str(out)

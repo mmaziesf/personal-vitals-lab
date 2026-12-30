@@ -45,7 +45,9 @@ def synthetic_matches() -> dict:
             "watch": {"pct": 70.0, "n": 5, "matched": 1, "classes": {"alcohol": 1},
                       "rows": [{"start": "2030-02-06", "end": "2030-02-06", "matches": [{"condition_class": "alcohol"}]},
                                {"start": "2030-01-01", "end": "2030-01-01", "matches": []}]},
-            "entries_cited": []}
+            "entries_cited": [],
+            "manifest": {"id": "aaaaaaaaaaaa", "code_commit": "0123456789abcdef", "audit": {"file": "2030-02-28.json"},
+                         "integrity": {"status": "pass", "line": "Integrity pass: 8 types, 0 out-of-range values dropped, 0 cross-source duplicates, 0 warnings"}}}
 
 
 def synthetic_trends() -> dict:
@@ -60,7 +62,9 @@ def synthetic_trends() -> dict:
                               "drifts": [drift("resting_hr", 1.1, 2.5, 0.21), drift("hrv_sdnn_night", -1.3, -6.0, -0.5)],
                               "all_signals": {}, "top_match": m, "matched": matched, "confounders": conf,
                               "changepoints": ["2030-01-20"]}
-    return {"calibration": {"threshold": 0.61, "p95": 0.61, "n": 200, "false_match_rate": 0.05, "floor": 0.5},
+    return {"manifest": {"id": "bbbbbbbbbbbb", "code_commit": "0123456789abcdef", "audit": {"file": "2030-02-28.json"},
+                         "integrity": {"status": "warn", "line": "Integrity warn: 8 types, 3 out-of-range values dropped, 12 cross-source duplicates, 2 warnings"}},
+            "calibration": {"threshold": 0.61, "p95": 0.61, "n": 200, "false_match_rate": 0.05, "floor": 0.5},
             "threshold": 0.61, "n_chronic_entries": 29, "window_weeks": [4, 8, 12], "baseline_days": 180,
             "current": [cur(4, False), cur(8, True), cur(12, True)],
             "episodes": [{"start": "2029-06-01", "end": "2029-07-20", "peak": "2029-07-06", "weeks_window": 8,
@@ -89,6 +93,9 @@ class AppReportTests(unittest.TestCase):
         self.assertEqual(st["current"][1]["top_match"]["evidence_type"], "cross_sectional_association")
         self.assertEqual([s["signal"] for s in st["current"][1]["top_match"]["disagreeing"]], ["steps"])
         self.assertEqual(st["episodes"][0]["confounders"]["season"], "summer")
+        self.assertEqual(rep["manifest"]["id"], "bbbbbbbbbbbb+aaaaaaaaaaaa")
+        self.assertEqual(rep["manifest"]["integrity"], "warn")
+        self.assertTrue(rep["manifest"]["integrity_line"].startswith("Integrity warn"))
         old = build(trends=False)
         self.assertNotIn("slow_trends", old)
         old["schema_version"] = 1

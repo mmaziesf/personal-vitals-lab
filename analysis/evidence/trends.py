@@ -23,11 +23,11 @@ import numpy as np
 import pandas as pd
 from scipy.stats import theilslopes
 
-from .matcher import GRADE_W, _plausibility
-from .schema import UNCOMPUTED_FEATURES, load_evidence
+from .matcher import GRADE_W, _plausibility, tie_safe_threshold
+from .schema import UNCOMPUTED_FEATURES, load_evidence, verified_entries
 
 TREND_SIGNALS = ["resting_hr", "night_hr", "hrv_sdnn_night", "hrv_mesor", "hrv_amplitude", "resp_rate_night",
-                 "wrist_temp", "spo2_night_median", "sri", "steps", "act_amp", "ra", "sleep_hours"]
+                 "wrist_temp", "spo2_night_median", "sri", "sleep_offset_sd", "steps", "act_amp", "ra", "sleep_hours"]
 WINDOW_WEEKS = (4, 8, 12)
 BASELINE_DAYS = 180
 MIN_BASELINE = 60
@@ -97,7 +97,8 @@ def trend_similarity(entry: dict, drifts: dict) -> dict | None:
         per.append({"signal": s["name"], "direction": s["direction"], "z": round(z, 2), "native": round(d["native"], 3),
                     "agreement": round(a, 3), "plausibility": p})
     present, n = len(per), len(sigs)
-    if present == 0 or (len(comp) >= 2 and present < 2):
+    # Coverage gate: no match when more than half of the signature's signals are missing (uncomputed count as missing).
+    if present == 0 or 2 * present < n or (len(comp) >= 2 and present < 2):
         return None
     agree = float(np.mean([q["agreement"] * q["plausibility"] for q in per]))
     sim = max(0.0, agree) * np.sqrt(present / n) * min(1.0, (present + 1) / 4) \
@@ -148,8 +149,8 @@ def calibrate(df: pd.DataFrame, entries: list[dict], n: int = 200, seed: int = 7
         best.append(best_of(evaluate(sh, t, entries))[0])
     best = np.asarray(best)
     p95 = float(np.quantile(best, 0.95))
-    thr = max(FLOOR, p95)
-    return {"threshold": round(thr, 4), "p95": round(p95, 4), "n": int(n),
+    thr = tie_safe_threshold(best, FLOOR, 0.05)
+    return {"threshold": thr, "p95": round(p95, 4), "n": int(n),
             "false_match_rate": round(float(np.mean(best >= thr)), 4), "floor": FLOOR}
 
 
@@ -224,7 +225,7 @@ def episodes_from(pts: list[dict], threshold: float, step_days: int = 7) -> list
 
 def run_slow_trend(df: pd.DataFrame, entries: list[dict] | None = None, gym_days=None, travel=None,
                    n_random: int = 200, seed: int = 7, with_changepoints: bool = True) -> dict:
-    entries = chronic_entries(entries if entries is not None else load_evidence())
+    entries = chronic_entries(entries if entries is not None else verified_entries(load_evidence()))
     df = df.sort_index()
     cal = calibrate(df, entries, n_random, seed)
     thr = cal["threshold"]
@@ -285,12 +286,12 @@ def summarize_trends(res: dict) -> str:
 def run_slow_trend_cli(export_path: Path, out_root: Path, gym_csv: Path | None = None, travel_csv: Path | None = None,
                        tz: str = "America/Los_Angeles", n_random: int = 200, seed: int = 7) -> dict:
     from analysis.anomaly.confounders import load_gym, load_travel
-    from analysis.anomaly.features import build_features
-    from analysis.anomaly.loader import load_export
+    from analysis.anomaly.integrity import require, run_integrity, write_integrity
     from analysis.anomaly.rhythm import build_rhythm
+    from .manifest import build_manifest
 
-    ex = load_export(Path(export_path))
-    daily = build_features(ex, tz)
+    integ, ex, daily = run_integrity(Path(export_path), travel_csv=travel_csv, tz=tz)
+    require(integ)            # a failed integrity check stops the run
     rh = build_rhythm(ex, daily, tz)
     full = daily.join(rh.drop(columns=[c for c in rh.columns if c in daily.columns]), how="left")
     full.index = pd.DatetimeIndex(pd.to_datetime(full.index)).normalize()
@@ -302,8 +303,16 @@ def run_slow_trend_cli(export_path: Path, out_root: Path, gym_csv: Path | None =
     travel = load_travel(Path(travel_csv)) if travel_csv and Path(travel_csv).exists() else None
     res = run_slow_trend(full, gym_days=gym_days, travel=travel, n_random=n_random, seed=seed)
     res["signals_available"] = [c for c in TREND_SIGNALS if c in full.columns and full[c].notna().any()]
+    from analysis.anomaly.integrity import check_gaps
+    check_gaps(full, integ, [c for c in TREND_SIGNALS if c in full.columns])
+    res["integrity"] = integ.to_dict(details=False)
+    res["manifest"] = build_manifest("slow-trend", integ.file.get("sha256"),
+                                     {"n_random": n_random, "seed": seed, "tz": tz, "windows_weeks": list(WINDOW_WEEKS),
+                                      "baseline_days": BASELINE_DAYS, "zc": ZC, "drift_z": DRIFT_Z, "floor": FLOOR},
+                                     res["integrity"])
     out = Path(out_root) / f"slow-trend-{pd.Timestamp.now():%Y%m%d-%H%M}"
     out.mkdir(parents=True, exist_ok=True)
+    write_integrity(integ, out)
     (out / "trends.json").write_text(json.dumps(res, indent=1, default=str))
     (out / "summary.md").write_text(summarize_trends(res))
     res["out_dir"] = str(out)

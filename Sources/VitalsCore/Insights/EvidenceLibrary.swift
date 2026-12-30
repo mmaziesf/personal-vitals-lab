@@ -52,6 +52,8 @@ public struct EvidenceLibrary: Codable, Equatable, Sendable {
         /// acute (days) or chronic (weeks to months).
         public var timescale: String?
         public var timescalePlain: String?
+        /// Audit result: only fully verified entries are bundled.
+        public var verification: Verification?
 
         enum CodingKeys: String, CodingKey {
             case id
@@ -65,6 +67,18 @@ public struct EvidenceLibrary: Codable, Equatable, Sendable {
             case evidenceTypePlain = "evidence_type_plain"
             case timescale
             case timescalePlain = "timescale_plain"
+            case verification
+        }
+
+        public struct Verification: Codable, Equatable, Sendable {
+            public var status: String
+            public var badge: String?
+            public var audited: String?
+            public var pubmed: Bool
+            public var source: Bool
+            public var grok: Bool
+
+            public var isVerified: Bool { status == "verified" && pubmed && source && grok }
         }
 
         public var isAssociationOnly: Bool { evidenceType == "cross_sectional_association" }

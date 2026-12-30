@@ -218,6 +218,43 @@ clinically validated. Matching is by direction, so alcohol, travel, hard trainin
 an infection pattern (Alavi 2022 reports exactly this). A resemblance is a prompt to look at context, not
 a finding.
 
+### Verification, integrity and slow trends
+
+**Evidence audit** (`python -m analysis.evidence audit`) runs four layers on every entry and writes
+`analysis/evidence/audit/<date>.json` and `analysis/evidence/verification.json`:
+
+| Layer | Check |
+|---|---|
+| L1 PubMed | PMID resolves; DOI, title, year, first author match |
+| L2 Source | every number in the entry (n, AUC, sensitivity, specificity, effect sizes, timing days) appears in the cached public abstract or open full text (`analysis/evidence/sources/`); rounding and unit conversions (7 weeks = 49 days) count, computed differences do not |
+| L3 Grok | independent review by the xAI API (temperature 0) of citation, numbers (with quotes), direction, grade, evidence type, timescale and overclaim. Only public paper text and the entry JSON are sent; never personal data or Jetson outputs. Verdicts are cached by entry and source hash |
+| L4 Deterministic | schema valid, no clinical wording, no invented numbers, bundle in sync |
+
+Entries failing any layer are `needs_review` and are left out of both matchers and the app bundle. The
+bundle shows "Verified: PubMed · source · Grok" per entry, and CI (`library --check`) fails on any bundled
+entry that is not fully verified. The audit also runs matcher checks on synthetic data: planted-pattern
+recovery and noise rejection, random-window false-match calibration, determinism (same input, same hash) and
+the coverage gate (no match when more than half of a signature's signals are missing).
+`audit --code-review <base>` asks Grok to review the matcher and slow-trend code diff (public code only).
+
+Weekly flow: `research_watch` (candidates only) → human review → add to evidence.yaml → `audit` → `library`.
+
+**Data integrity** (`python -m analysis.anomaly integrity --export <zip> --out-root <dir>`) runs before any
+scoring, and `evidence-match` and `slow-trend` run it themselves; a FAIL stops the run (exit 3). It checks the
+export sha256 and a full zip CRC read, per-type rows and date coverage, units and ranges (HR 25–230, SpO2
+70–100 %, wrist temperature 25–42 °C, …; out-of-range values are counted and dropped by hk_uuid, never
+clamped; more than 2 % out of range or a wrong unit fails), duplicates across sources with the source and
+device recorded, DST transitions and trip nights (e.g. Toronto) whose Pacific night label differs from local
+time, and gaps per signal.
+
+**Run manifest**: every match, slow-trend and app report carries a manifest (code commit, data sha256,
+parameters, evidence.yaml and verification hashes, library and audit versions, integrity result). The app
+report carries its short id and the integrity line, shown on the Insights screen.
+
+**Slow trends** (`python -m analysis.anomaly slow-trend`): 4/8/12-week level shifts and Theil–Sen slopes
+against the 180 days before each window, compared with chronic entries; threshold calibrated on shuffled
+random windows so at most about 5 % match by chance (tie-safe).
+
 ## Insights screens (iPhone)
 
 The **Insights** tab turns the lab's output into plain language. Research resemblance only, for

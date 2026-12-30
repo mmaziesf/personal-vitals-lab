@@ -63,6 +63,7 @@ SIGNAL_LABEL = {
     "steps": "Steps",
     "dipping": "Night heart-rate dipping",
     "sri": "Sleep regularity",
+    "sleep_offset_sd": "Wake-time variability",
     "irregular_rhythm_notification": "Irregular rhythm notifications",
     "act_amp": "Day-night activity contrast",
     "vo2max": "Cardio fitness (VO2max)",
@@ -168,8 +169,28 @@ def matchable(e: dict) -> bool:
     return bool(e.get("episodic", True))
 
 
+def verification_row(e: dict) -> dict:
+    v = e.get("verification") or {}
+    return {"status": v.get("status", "needs_review"), "badge": v.get("badge"), "audited": v.get("audited"),
+            "pubmed": bool(v.get("pubmed")), "source": bool(v.get("source")), "grok": bool(v.get("grok"))}
+
+
+def unverified_in_bundle(path: Path = BUNDLED_PATH) -> list[str]:
+    """Ids in the bundled file that are not fully verified (CI fails on any)."""
+    if not path.exists():
+        return []
+    lib = json.loads(path.read_text(encoding="utf-8"))
+    bad = []
+    for e in lib.get("entries", []):
+        v = e.get("verification") or {}
+        if not (v.get("status") == "verified" and v.get("pubmed") and v.get("source") and v.get("grok")):
+            bad.append(e.get("id", "?"))
+    return bad
+
+
 def build_library(entries: list[dict] | None = None) -> dict:
-    entries = entries if entries is not None else load_evidence()
+    from .schema import verified_entries
+    entries = entries if entries is not None else verified_entries(load_evidence())
     titles = dict(GROUPS)
     order = {k: i for i, (k, _) in enumerate(GROUPS)}
     rows = []
@@ -193,6 +214,7 @@ def build_library(entries: list[dict] | None = None) -> dict:
             "timescale": e["timescale"], "timescale_plain": TIMESCALE_PLAIN[e["timescale"]],
             "result": perf.get("other"), "notes": e.get("notes"),
             "applies_to_apple_watch": e.get("applies_to_apple_watch"), "matchable": matchable(e),
+            "verification": verification_row(e),
             "citation": {"authors": c["authors"], "first_author": str(c["authors"]).split(",")[0].split(" ")[0],
                          "year": int(c["year"]), "title": c.get("title"), "venue": c["venue"], "doi": doi,
                          "pmid": str(c["pmid"]) if c.get("pmid") else None,

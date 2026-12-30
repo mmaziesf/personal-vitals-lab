@@ -299,6 +299,15 @@ struct ReportSummaryView: View {
             }
             Text("\(report.stretches.count) flagged stretches, \(report.matchedCount) resembling a published pattern.")
                 .font(.subheadline)
+            if let manifest = report.manifest {
+                Label(manifest.integrityLine, systemImage: manifest.integrityPassed ? "checkmark.shield" : "exclamationmark.shield")
+                    .font(.footnote)
+                    .foregroundStyle(manifest.integrity == "pass" ? Color.green : manifest.integrityPassed ? Color.orange : Color.red)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(manifest.shortLine)
+                    .font(.caption.monospaced())
+                    .foregroundStyle(.secondary)
+            }
             Text("How stretches are flagged")
                 .font(.subheadline.weight(.semibold))
                 .padding(.top, 4)

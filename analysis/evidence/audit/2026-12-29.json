@@ -1,0 +1,2907 @@
+{
+ "audit_version": 1,
+ "date": "2026-12-29",
+ "model": "grok-4.3",
+ "privacy": "Only public paper text and entry JSON were sent to the Grok API.",
+ "counts": {
+  "l1": {
+   "pass": 52,
+   "fail": 0
+  },
+  "l2": {
+   "pass": 52,
+   "fail": 0
+  },
+  "l3": {
+   "pass": 48,
+   "fail": 4
+  },
+  "l4": {
+   "pass": 52,
+   "fail": 0
+  }
+ },
+ "verified": 48,
+ "needs_review": [
+  "hrv_fivestudies2025",
+  "longcovid_fitbit2025",
+  "radin2020_ili_fitbit",
+  "smartwatch_spo2_2023"
+ ],
+ "bundle_in_sync": true,
+ "schema_errors": 0,
+ "matcher_checks": {
+  "recovery": {
+   "planted_similarity": 1.0,
+   "noise_similarity": 0.142,
+   "threshold": 0.5,
+   "pass": true
+  },
+  "calibration": {
+   "false_match_rate": 0.0,
+   "n": 100,
+   "pass": true
+  },
+  "determinism": {
+   "hash": "911736f07fbf203d",
+   "pass": true
+  },
+  "coverage_gate": {
+   "trend_1_of_4": null,
+   "trend_2_of_4": true,
+   "acute_1_of_4": null,
+   "pass": true
+  },
+  "pass": true
+ },
+ "entries": {
+  "mishra2020_covid_rhr": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 9,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "de290cb991445123",
+    "source_hash": "e5ce881d6bddd644",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 5300,
+       "supported": true,
+       "quote": "nearly 5,300 participants"
+      },
+      {
+       "field": "population.description",
+       "value": "32 with COVID-19",
+       "supported": true,
+       "quote": "32 individuals infected with COVID-19"
+      },
+      {
+       "field": "performance.other",
+       "value": "26/32 (81%)",
+       "supported": true,
+       "quote": "26 of them (81%)"
+      },
+      {
+       "field": "performance.other",
+       "value": "22/25",
+       "supported": true,
+       "quote": "22 were detected before (or at) symptom onset"
+      },
+      {
+       "field": "performance.other",
+       "value": "63%",
+       "supported": true,
+       "quote": "63% of the COVID-19 cases could have been detected before symptom onset"
+      },
+      {
+       "field": "signals.timing.from_day",
+       "value": -9,
+       "supported": true,
+       "quote": "at least nine days earlier"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All values and mappings match abstract; n=5300 is total cohort.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "alavi2022_nightsignal": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 9,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "d6d254e87d2a71d9",
+    "source_hash": "73ef3fe6efda525a",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 3318,
+       "supported": true,
+       "quote": "cohort of 3,318 participants"
+      },
+      {
+       "field": "performance.sensitivity",
+       "value": 0.8,
+       "supported": true,
+       "quote": "67 (80%) of the infected individuals"
+      },
+      {
+       "field": "performance.other",
+       "value": "67/84 alerted; median 3 days before symptoms; 3.42 alert days per COVID-19 case vs 1.15 for other stressors",
+       "supported": true,
+       "quote": "67 (80%)... median of 3 days before symptom onset... 3.42 alert days per person compared to 1.15 alert days per person"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields supported; n=3318 is total cohort as stated.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "quer2021_detect": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 5,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "f436aeafd8c2f3a4",
+    "source_hash": "5cbca943bb8497d9",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population 54 positive",
+       "value": 54,
+       "supported": true,
+       "quote": "54 reported testing positive"
+      },
+      {
+       "field": "population 279 negative",
+       "value": 279,
+       "supported": true,
+       "quote": "279 negative for COVID-19"
+      },
+      {
+       "field": "auc 0.80",
+       "value": 0.8,
+       "supported": true,
+       "quote": "AUC of 0.80 (interquartile range (IQR): 0.73-0.86)"
+      },
+      {
+       "field": "auc 0.71 symptoms alone",
+       "value": 0.71,
+       "supported": true,
+       "quote": "AUC\u2009=\u20090.71; IQR: 0.63-0.79"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "n null but description matches; directions not stated in source but not contradicted",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "radin2020_ili_fitbit": {
+   "status": "needs_review",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 5,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": false,
+    "why": [
+     "timescale_ok"
+    ],
+    "entry_hash": "6fdf9a6f67587b06",
+    "source_hash": "d332bfe4712b548e",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 47249,
+       "supported": true,
+       "quote": "We identified 47 249 users"
+      },
+      {
+       "field": "performance.other",
+       "value": "0.84-0.97",
+       "supported": true,
+       "quote": "Correlations ... ranged from 0.84 to 0.97"
+      },
+      {
+       "field": "performance.other",
+       "value": "+0.12 (SD 0.07)",
+       "supported": true,
+       "quote": "average increase in Pearson correlation of 0.12 (SD 0.07)"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": false,
+     "overclaim": false,
+     "comments": "timescale should be chronic (weekly state-level ILI)",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "radin2021_covid_recovery": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 11,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "2cd4f85f6881701b",
+    "source_hash": "03a3b49e5908ea4c",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": null,
+       "supported": true,
+       "quote": ""
+      },
+      {
+       "field": "signals[0].magnitude.native",
+       "value": 5,
+       "supported": true,
+       "quote": ">5 beats per minute greater than their baseline"
+      },
+      {
+       "field": "signals[0].magnitude.text",
+       "value": ">5 bpm above baseline for >133 days in 32 (13.7%) positives",
+       "supported": true,
+       "quote": "32 participants [13.7%] ... more than 133 days"
+      },
+      {
+       "field": "signals[0].timing.to_day",
+       "value": 79,
+       "supported": true,
+       "quote": "until 79 days after symptom onset"
+      },
+      {
+       "field": "performance.other",
+       "value": "RHR back to baseline on average 79 days ... steps 32 d, sleep 24 d",
+       "supported": true,
+       "quote": "return to baseline, on average, until 79 days ... Step count and sleep quantity returned to baseline sooner ... at 32 and 24 days"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "n null but source n=875 total; all numbers/directions match exactly; B correct for n<1000.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "hirten2021_warrior_hrv": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 4,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "bf40eebe6f907c68",
+    "source_hash": "9a53950654b213b4",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "P=.006",
+       "value": 0.006,
+       "supported": true,
+       "quote": "differed between subjects with and without COVID-19 (P=.006)"
+      },
+      {
+       "field": "P=.01",
+       "value": 0.01,
+       "supported": true,
+       "quote": "differed between individuals during the 7 days before and the 7 days after a COVID-19 diagnosis ... (P=.01)"
+      },
+      {
+       "field": "7 days",
+       "value": 7,
+       "supported": true,
+       "quote": "7 days before and the 7 days after a COVID-19 diagnosis"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "n=297 enrolled; all mappings and claims match source exactly.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "natarajan2020_fitbit_covid": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 8,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "b57f540e60aca3a4",
+    "source_hash": "42be422ce37169a5",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 2745,
+       "supported": true,
+       "quote": "Data on 2745 subjects diagnosed with COVID-19"
+      },
+      {
+       "field": "performance.auc",
+       "value": 0.77,
+       "supported": true,
+       "quote": "AUC of 0.77 \u00b1 0.018 for the prediction of illness on a specific day"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields match source; no contradictions or overclaims.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "miller2020_whoop_rr": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 7,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "dd5dca42b8140481",
+    "source_hash": "9f5598951f2b27b1",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 271,
+       "supported": true,
+       "quote": "A total of 271 individuals"
+      },
+      {
+       "field": "performance.other",
+       "value": "20% ... 80%",
+       "supported": true,
+       "quote": "The model identified 20% of COVID-19 positive individuals in the validation dataset in the two days prior to symptom onset, and 80% of COVID-19 positive cases by the third day of symptoms."
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields match source; no overclaim.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "smarr2020_oura_temp": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 4,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "34f3251b1c1fbc6a",
+    "source_hash": "00df2abc7f4bb0c8",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "performance.other",
+       "value": "38/50 (76%)",
+       "supported": true,
+       "quote": "n = 38; 76%"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "signal name wrist_temp slightly imprecise (finger) but notes correct it",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "mason2022_tempredict": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 11,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "4d9f8cafcbf3ab9e",
+    "source_hash": "679743b3465b3c10",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 63153,
+       "supported": true,
+       "quote": "63,153 participants"
+      },
+      {
+       "field": "performance.auc",
+       "value": 0.819,
+       "supported": true,
+       "quote": "ROC area under the curve (AUC) was 0.819"
+      },
+      {
+       "field": "performance.sensitivity",
+       "value": 0.82,
+       "supported": true,
+       "quote": "sensitivity of 82%"
+      },
+      {
+       "field": "performance.specificity",
+       "value": 0.63,
+       "supported": true,
+       "quote": "specificity of 63%"
+      },
+      {
+       "field": "performance.other",
+       "value": "2.75 days",
+       "supported": true,
+       "quote": "average of 2.75 days before"
+      },
+      {
+       "field": "performance.other",
+       "value": "4.9% AUC",
+       "supported": true,
+       "quote": "AUC 4.9% higher"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "n=63153 supports grade A; all metrics and directions match; notes correctly flag ring (not wrist).",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "shandhi2022_covidentify": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 9,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "db08102ef3d416d4",
+    "source_hash": "5993a018c1b5d8a6",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 117,
+       "supported": true,
+       "quote": "n = 117"
+      },
+      {
+       "field": "magnitude.native",
+       "value": 1.65,
+       "supported": true,
+       "quote": "1.65 \u00b1 4.63 bpm (n = 117"
+      },
+      {
+       "field": "performance.auc",
+       "value": 0.77,
+       "supported": true,
+       "quote": "0.77 on the ... independent test set"
+      },
+      {
+       "field": "timing.from_day",
+       "value": -10,
+       "supported": true,
+       "quote": "as early as 10 ... days prior"
+      },
+      {
+       "field": "timing.from_day",
+       "value": -5,
+       "supported": true,
+       "quote": "5 days prior to the diagnostic test"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All mappings and values directly supported; no contradictions or overclaims.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "risch2022_covigapp": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 20,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "3585d311b93391af",
+    "source_hash": "301b7fbb211fc60a",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 66,
+       "supported": true,
+       "quote": "66 (52%) had worn their device from baseline to symptom onset"
+      },
+      {
+       "field": "performance.sensitivity",
+       "value": 0.68,
+       "supported": true,
+       "quote": "recall (sensitivity) of 0.73 in the training set and 0.68 in the testing set"
+      },
+      {
+       "field": "signals.magnitude.night_hr",
+       "value": "+0.87 bpm incubation, +1.0 presymptomatic, +2.2 after onset",
+       "supported": true,
+       "quote": "increased significantly by 0.87 bpm ... 1.0 bpm higher ... 2.2 bpm faster"
+      },
+      {
+       "field": "signals.magnitude.wrist_temp",
+       "value": "+0.13 incubation, +0.18 presymptomatic, +0.30 symptomatic",
+       "supported": true,
+       "quote": "increased by 0.13\u00b0C ... 0.18\u00b0C ... 0.3\u00b0C"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "hunter2023_ili_burden": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 1,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "04990c291001f529",
+    "source_hash": "10b18ca1cc107cff",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 2435,
+       "supported": true,
+       "quote": "final ILI population comprised 2435 participants"
+      },
+      {
+       "field": "evidence_grade",
+       "value": "A",
+       "supported": true,
+       "quote": ""
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "hirten2025_ibd_flare": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 7,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "dd07cf1b8289a8e0",
+    "source_hash": "1385880559f9b04e",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 309,
+       "supported": true,
+       "quote": "Three hundred and nine participants were enrolled"
+      },
+      {
+       "field": "timing.from_day",
+       "value": -49,
+       "supported": true,
+       "quote": "up to 7 weeks before"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All mappings and claims align with abstract; n=309 supports grade B.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "hirten2026_ibd_sleep": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 5,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "435d1ad61374b849",
+    "source_hash": "d72843a7c7e6a34f",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 101,
+       "supported": true,
+       "quote": "A total of 101 participants were enrolled"
+      },
+      {
+       "field": "timing.from_day",
+       "value": -45,
+       "supported": true,
+       "quote": "45 days before and after inflammatory and symptomatic flares"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All mappings and claims align with abstract; no overclaims.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "hajduczok2021_vax_whoop": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 10,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "944d32fc01ac424d",
+    "source_hash": "34c125b7bb739900",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 19,
+       "supported": true,
+       "quote": "physiologic data from 19 internal medicine residents"
+      },
+      {
+       "field": "signals[0].magnitude.native",
+       "value": -13.44,
+       "supported": true,
+       "quote": "HRV was decreased on day 1 ... (mean -13.44%, SD 13.62%)"
+      },
+      {
+       "field": "signals[0].magnitude.native",
+       "value": -9.25,
+       "supported": true,
+       "quote": "second vaccine dose (mean -9.25%, SD 22.6%)"
+      },
+      {
+       "field": "signals[1].timing.from_day",
+       "value": 2,
+       "supported": true,
+       "quote": "Sleep duration was increased up to 4 days post vaccination, after an initial decrease on day 1"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "all fields match source; no contradictions or overclaims",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "quer2022_vax_rhr": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 9,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "f9dddac8cbf2b8c9",
+    "source_hash": "a8281ba3098b74af",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 5674,
+       "supported": true,
+       "quote": "5674 provided adequate data from the peri-vaccine period for analysis"
+      },
+      {
+       "field": "signals[0].magnitude.text",
+       "value": ">1 SD above normal in 47% after dose 2",
+       "supported": true,
+       "quote": "greater than one standard deviation above individuals' normal daily pattern in 47% of participants after their second vaccine dose"
+      },
+      {
+       "field": "performance.other",
+       "value": "RHR peaked day 2 and returned to normal by day 6",
+       "supported": true,
+       "quote": "peaked on day 2, and returned to normal by day 6"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All mappings and claims match source; Apple Watch inclusion noted but entry mapping not contradicted.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "gepner2022_vax_patch": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 8,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "6d9e61903a70a8c1",
+    "source_hash": "745b60cd7bf59c3c",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 160,
+       "supported": true,
+       "quote": "160 participants"
+      },
+      {
+       "field": "magnitude.native",
+       "value": 9.85,
+       "supported": true,
+       "quote": "heart rate increased by 9.85% (90% CI, 7.71 to 11.99%)"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields match source; n=160 supports grade B; within-person acute HR rise at night confirmed.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "pietila2018_alcohol_hrv": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 4,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "c4688c8433d18e4c",
+    "source_hash": "e56796f9197b5082",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 4098,
+       "supported": true,
+       "quote": "this study included 4098 subjects"
+      },
+      {
+       "field": "signals[0].magnitude.text",
+       "value": "-9.3 / -24.0 / -39.2",
+       "supported": true,
+       "quote": "decreased on average by 9.3, 24.0, and 39.2 percentage units with low, moderate, and high alcohol intake, respectively"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "Signal name rmssd_night slightly imprecise vs recovery %; all numbers, design, and conclusions match source exactly.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "grosicki2026_alcohol_whoop": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 7,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "66c595e5f07d7903",
+    "source_hash": "22984206df442b4d",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 20968,
+       "supported": true,
+       "quote": "20,968 participants"
+      },
+      {
+       "field": "magnitude.resting_hr",
+       "value": "2.8 bpm females, 2.4 bpm males",
+       "supported": true,
+       "quote": "increase in RHR by 2.8 bpm ... in females and 2.4 bpm ... in males"
+      },
+      {
+       "field": "magnitude.hrv",
+       "value": "-3.8 ms females, -3.3 ms males",
+       "supported": true,
+       "quote": "HRV declined by 3.8 ms ... in females and 3.3 ms ... in males"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All mappings and values supported; no overclaim.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "plews2012_nfor_hrv": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 5,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "d084f596dff6f75b",
+    "source_hash": "618950c02cecfd64",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "n",
+       "value": 2,
+       "supported": true,
+       "quote": "two elite triathletes"
+      },
+      {
+       "field": "slope",
+       "value": -0.17,
+       "supported": true,
+       "quote": "slope = -0.17 ms/week"
+      },
+      {
+       "field": "CV slope",
+       "value": -0.65,
+       "supported": true,
+       "quote": "-0.65%/week"
+      },
+      {
+       "field": "days",
+       "value": 77,
+       "supported": true,
+       "quote": "over a 77-day period"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "rmssd_night mapping slightly loose (daily not specified as night) but no contradiction.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "maynard2026_travel_sleep": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 7,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "453a8aa5d34add1b",
+    "source_hash": "6f5389d214fea7d7",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 52,
+       "supported": true,
+       "quote": "A total of 52 female professional tennis players"
+      },
+      {
+       "field": "magnitude.native",
+       "value": -11.3,
+       "supported": true,
+       "quote": "-11.3 \u00b1 0.96"
+      },
+      {
+       "field": "magnitude.text.east",
+       "value": -24.5,
+       "supported": true,
+       "quote": "Eastward travel further reduced sleep (-24.5 \u00b1 4.2"
+      },
+      {
+       "field": "magnitude.text.west",
+       "value": 30.0,
+       "supported": true,
+       "quote": "westward travel increased sleep duration (+30.0 \u00b1 4.2"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields match source; n=52 correctly graded C.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "perez2019_apple_heart": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 4,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "b459050f96b19870",
+    "source_hash": "b27f855cc851d045",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 419297,
+       "supported": true,
+       "quote": "We recruited 419,297 participants"
+      },
+      {
+       "field": "performance.other",
+       "value": "0.52% notified",
+       "supported": true,
+       "quote": "2161 participants (0.52%) received notifications"
+      },
+      {
+       "field": "performance.other",
+       "value": "AF on patch in 34%",
+       "supported": true,
+       "quote": "atrial fibrillation was present in 34%"
+      },
+      {
+       "field": "performance.other",
+       "value": "PPV 0.84",
+       "supported": true,
+       "quote": "positive predictive value was 0.84"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields match source; no contradictions or overclaims.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "bendov2007_hr_dip": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 4,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "08f593551c6e95ea",
+    "source_hash": "f3b5bdaeea9d3015",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 3957,
+       "supported": true,
+       "quote": "cohort of 3957 patients"
+      },
+      {
+       "field": "performance.other",
+       "value": "2.67 (1.31-5.47)",
+       "supported": true,
+       "quote": "hazard ratio of 2.67 (1.31-5.47) for the lowest vs the highest decile"
+      },
+      {
+       "field": "signals.reported_metric",
+       "value": "< 0.1",
+       "supported": true,
+       "quote": "(awake value - sleep value)/awake value < 0.1"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields match source; no contradictions or overclaims.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "israel2026_recovery_lag": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 8,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "f15a26a10baa8815",
+    "source_hash": "42447e6107c5b0ba",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 4795,
+       "supported": true,
+       "quote": "involving 4795 participants"
+      },
+      {
+       "field": "performance.other",
+       "value": "COVID-19 mild +7.14 d",
+       "supported": true,
+       "quote": "additional 7.14 days (6.49 to 7.78) to digital recovery"
+      },
+      {
+       "field": "performance.other",
+       "value": "COVID-19 moderate-severe +60.23 d",
+       "supported": true,
+       "quote": "additional 60.23 days (59.58 to 60.89) to digital recovery"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "Minor signal name mismatch (night_hr not night-specific); all key numbers, design, type, and lags match source exactly.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "hrv_crp_review2026": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 3,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "d5e0d3dba0b3da6f",
+    "source_hash": "3ffd9405b4774d36",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 2419,
+       "supported": true,
+       "quote": "Eleven studies involving 2419 participants"
+      },
+      {
+       "field": "performance.other",
+       "value": "83% of comparisons showed lower SDNN with elevated CRP (sign test p = 0.031)",
+       "supported": true,
+       "quote": "83% of comparisons indicating reduced SDNN in the presence of elevated CRP (sign test p = 0.031)"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "Signal name 'night' and anchor 'event' not in source; otherwise faithful.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "baseline2024_rhr_crp": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 3,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "4bcf9783d1b9a2b1",
+    "source_hash": "46d18f89111bfc19",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 875,
+       "supported": true,
+       "quote": "875 (35%) participants entered the analysis cohort"
+      },
+      {
+       "field": "performance.other",
+       "value": "ICC 0.946",
+       "supported": true,
+       "quote": "intraclass correlation coefficient of 0.946"
+      },
+      {
+       "field": "performance.other",
+       "value": "P<.001",
+       "supported": true,
+       "quote": "higher C-reactive protein (both P<.001)"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All mappings and claims match source exactly.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "hirten2021_uc_hrv": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 0,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "66a95998ce542e37",
+    "source_hash": "4868e36e563345c5",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "n unknown so C correct; all claims match abstract exactly",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "gossec2019_ra_flare": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 7,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "a344c95ea059012b",
+    "source_hash": "e5504cc504bee472",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 155,
+       "supported": true,
+       "quote": "Overall, 155 patients"
+      },
+      {
+       "field": "performance.sensitivity",
+       "value": 0.96,
+       "supported": true,
+       "quote": "mean sensitivity 96%"
+      },
+      {
+       "field": "performance.specificity",
+       "value": 0.97,
+       "supported": true,
+       "quote": "mean specificity 97%"
+      },
+      {
+       "field": "performance.other",
+       "value": "PPV 91%",
+       "supported": true,
+       "quote": "mean positive predictive value 91%"
+      },
+      {
+       "field": "performance.other",
+       "value": "22.7%",
+       "supported": true,
+       "quote": "flares were frequent (22.7% of all weekly assessments)"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields match source; n=155 correctly B; pilot note accurate.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "block2019_ms_steps": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 4,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "4ff46b11b1bb5447",
+    "source_hash": "373e9cbe8890907e",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 95,
+       "supported": true,
+       "quote": "95 adults with relapsing or progressive MS"
+      },
+      {
+       "field": "performance.other",
+       "value": "beta -13.09",
+       "supported": true,
+       "quote": "Timed 25-Foot Walk, \u03b2\u2009=\u2009-13.09; P\u2009<\u2009.001"
+      },
+      {
+       "field": "performance.other",
+       "value": "OR 4.01",
+       "supported": true,
+       "quote": "odds ratio, 4.01; 95% CI, 1.17-13.78; P\u2009=\u2009.03"
+      },
+      {
+       "field": "performance.other",
+       "value": "4766",
+       "supported": true,
+       "quote": "baseline average daily step count below 4766 (cohort median)"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "recover2026_longcovid": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 12,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "38cba6d2d82a11b3",
+    "source_hash": "6169f1be0d75c805",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 1475,
+       "supported": true,
+       "quote": "Among 1,475 participants"
+      },
+      {
+       "field": "magnitude.native (hrv)",
+       "value": -4.4,
+       "supported": true,
+       "quote": "-4.4 ms; 95% CI: -6.5 to -2.4"
+      },
+      {
+       "field": "magnitude.native (rhr)",
+       "value": 1.5,
+       "supported": true,
+       "quote": "+1.5 beats/min [+0.7 to +2.4]"
+      },
+      {
+       "field": "magnitude.native (steps)",
+       "value": -1624,
+       "supported": true,
+       "quote": "-1,624 steps/day [-1,952 to -1,296]"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "HRV mapped as SDNN but source specifies RMSSD; no direct contradiction.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "longcovid_fitbit2025": {
+   "status": "needs_review",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 4,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": false,
+    "why": [
+     "direction_ok",
+     "evidence_type_ok"
+    ],
+    "entry_hash": "fa14f4617b69fbfc",
+    "source_hash": "401ea606dde68d30",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 82,
+       "supported": true,
+       "quote": "Of these patients, 82 (47.7%) met valid wear criteria"
+      },
+      {
+       "field": "performance.other",
+       "value": "-4.21",
+       "supported": true,
+       "quote": "estimated group difference=-4.21 T-score points over 3 months"
+      },
+      {
+       "field": "performance.other",
+       "value": "2.06",
+       "supported": true,
+       "quote": "estimated group difference=2.06 severity score points over 3 months"
+      }
+     ],
+     "direction_ok": false,
+     "grade_ok": true,
+     "evidence_type_ok": false,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "evidence_type should be within_person_change (LME longitudinal); signal listed as steps but source uses MVPA; direction not stated for steps",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "nuuttila2025_training": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 5,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "555d344ba99d9b11",
+    "source_hash": "1a78c1c344851342",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "n",
+       "value": 24,
+       "supported": true,
+       "quote": "A total of 24 participants"
+      },
+      {
+       "field": "p",
+       "value": "<0.05",
+       "supported": true,
+       "quote": "associated (p < 0.05)"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All mappings consistent with source; timing approx. acceptable.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "papini2020_ahi": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 8,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "054514804856bb11",
+    "source_hash": "923cf9072ae56c1d",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 188,
+       "supported": true,
+       "quote": "independent set of 188"
+      },
+      {
+       "field": "performance.r",
+       "value": 0.61,
+       "supported": true,
+       "quote": "correlation = 0.61"
+      },
+      {
+       "field": "performance.error",
+       "value": "3\u00b110",
+       "supported": true,
+       "quote": "estimation error = 3\u00b110 events/h"
+      },
+      {
+       "field": "performance.auc",
+       "value": "0.84/0.86/0.85",
+       "supported": true,
+       "quote": "ROC-AUC = 0.84/0.86/0.85"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields match source; n=188 yields grade B.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "smartwatch_spo2_2023": {
+   "status": "needs_review",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 5,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": false,
+    "why": [
+     "evidence_type_ok"
+    ],
+    "entry_hash": "72b7721388f7fa5d",
+    "source_hash": "243ba7ab3b29c3e6",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 18,
+       "supported": true,
+       "quote": "A total of 18 healthy Caucasian volunteers"
+      },
+      {
+       "field": "performance.other",
+       "value": "RMSD <=4%",
+       "supported": true,
+       "quote": "All three smartwatch models met the maximum acceptable root-mean-square deviation (\u22644%)"
+      },
+      {
+       "field": "performance.other",
+       "value": "Apple Watch 8 had the lowest bias",
+       "supported": true,
+       "quote": "Apple Watch 8 reached the highest reliability due to its lowest mean bias"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": false,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "condition_class mismatches (healthy induced, not SDB patients); evidence_type and spo2_night_median signal mismatch source validation design.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "master2022_steps": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 4,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "9b29d0ce382470d6",
+    "source_hash": "0114954a029a8ac0",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 6042,
+       "supported": true,
+       "quote": "Of the 6,042 participants included in the study"
+      },
+      {
+       "field": "performance.other",
+       "value": ">8,200 steps protective",
+       "supported": true,
+       "quote": "with values above 8,200 daily steps associated with protection from incident disease"
+      },
+      {
+       "field": "performance.other",
+       "value": "plateau above 8,000-9,000",
+       "supported": true,
+       "quote": "no further risk reduction above 8,000-9,000 steps"
+      },
+      {
+       "field": "notes",
+       "value": "n=348",
+       "supported": true,
+       "quote": "sleep apnea (n\u2009=\u2009348)"
+      },
+      {
+       "field": "notes",
+       "value": "n=467",
+       "supported": true,
+       "quote": "major depressive disorder (n\u2009=\u2009467)"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All mappings and claims match source; prospective risk association correctly graded A.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "oura_diabetes2026": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 7,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "bc51ebb6a5d201dc",
+    "source_hash": "c547275f5f4a896f",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 11209,
+       "supported": true,
+       "quote": "389 individuals self-reporting diabetes and 10,820 people self-reporting no diabetes diagnosis"
+      },
+      {
+       "field": "performance.auc",
+       "value": 0.88,
+       "supported": true,
+       "quote": "best algorithm (21-nights) achieving 0.88 Area under ROC (AUROC)"
+      },
+      {
+       "field": "performance.other",
+       "value": "21-night model AUROC 0.88; 0.80 in a general-population-like cohort (n=6,658); temperature features added 0.0724 AUROC",
+       "supported": true,
+       "quote": "best algorithm (21-nights) achieving 0.88 Area under ROC (AUROC) ... 0.80 ... in an imbalanced cohort drawn from 6,658 individuals ... increase AUROC by 0.0724"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All mappings and values match source; n>=10000 supports grade A.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "hrv_fivestudies2025": {
+   "status": "needs_review",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 3,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": false,
+    "why": [
+     "grade_ok"
+    ],
+    "entry_hash": "bc810e30ada5f343",
+    "source_hash": "b8fa1ad4402520ab",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "performance.other",
+       "value": "r=-0.21",
+       "supported": true,
+       "quote": "Hba1c (average blood glucose, r = -0.21, p = 0.014)"
+      },
+      {
+       "field": "performance.other",
+       "value": "r=-0.22",
+       "supported": true,
+       "quote": "depressive symptoms (r = -0.22, p = 0.024)"
+      },
+      {
+       "field": "performance.other",
+       "value": "r=-0.11",
+       "supported": true,
+       "quote": "sleep difficulty (r = -0.11, p = 0.003)"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": false,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "grade C wrong (multiple n>100, pooled >1400); signal name SDNN not primary (RMSSD); n available in full text",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "lyall2018_rhythm_mood": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 4,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "0c41dd9c3a128a72",
+    "source_hash": "ad0e7fdde4f81ea9",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "n",
+       "value": 91105,
+       "supported": true,
+       "quote": "91 105 participants"
+      },
+      {
+       "field": "OR major depression",
+       "value": "1.06",
+       "supported": true,
+       "quote": "OR 1\u00b706"
+      },
+      {
+       "field": "OR bipolar",
+       "value": "1.11",
+       "supported": true,
+       "quote": "1\u00b711"
+      },
+      {
+       "field": "OR lower happiness",
+       "value": "0.91",
+       "supported": true,
+       "quote": "0\u00b791"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields match source; no overclaim.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "lim2024_mood_episodes": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 5,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "ee040952dbb58e0e",
+    "source_hash": "aef3bfa70d9b6b89",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 168,
+       "supported": true,
+       "quote": "168 patients"
+      },
+      {
+       "field": "performance.auc",
+       "value": 0.8,
+       "supported": true,
+       "quote": "AUCs: 0.80, 0.98, 0.95"
+      },
+      {
+       "field": "performance.other",
+       "value": "Next-day prediction AUC 0.80 depressive, 0.98 manic, 0.95 hypomanic episodes",
+       "supported": true,
+       "quote": "AUCs: 0.80, 0.98, 0.95"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields match source; signals are plausible mappings from 36 features.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "sen2021_interns_sleep": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 4,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "d38c58f744b52fbf",
+    "source_hash": "3391125322dfb2b2",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 2115,
+       "supported": true,
+       "quote": "In 2115 interns"
+      },
+      {
+       "field": "performance.other",
+       "value": "b=-0.11",
+       "supported": true,
+       "quote": "reduced TST (b\u2009=\u2009-0.11, p\u2009<\u20090.001)"
+      },
+      {
+       "field": "performance.other",
+       "value": "b=0.4",
+       "supported": true,
+       "quote": "increased variability in TST (b\u2009=\u20090.4, p\u2009=\u20090.0012)"
+      },
+      {
+       "field": "performance.other",
+       "value": "b=0.081",
+       "supported": true,
+       "quote": "variability in wake time (b\u2009=\u20090.081, p\u2009=\u20090.005)"
+      },
+      {
+       "field": "performance.other",
+       "value": "r2=0.01",
+       "supported": true,
+       "quote": "both r2\u2009=\u20090.01"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "mdd_relapse2024": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 3,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "6e8719906d7f09de",
+    "source_hash": "b7c3a64c8bb38b23",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 393,
+       "supported": true,
+       "quote": "n = 393"
+      },
+      {
+       "field": "performance.other",
+       "value": 22,
+       "supported": true,
+       "quote": "reduce the population risk for depression relapse by up to 22 %"
+      },
+      {
+       "field": "performance.other",
+       "value": 218,
+       "supported": true,
+       "quote": "n = 218"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "Evidence type acceptable as prospective risk via PAF; no overclaims.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "lubitz2022_fitbit_af": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 6,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "6a0d9047915043da",
+    "source_hash": "358d5e9c87865f18",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 455699,
+       "supported": true,
+       "quote": "A total of 455 699 participants enrolled"
+      },
+      {
+       "field": "performance.other",
+       "value": "1% notified (4% aged >=65)",
+       "supported": true,
+       "quote": "IHRDs occurred for 4728 (1%) participants, and 2070 (4%) participants aged \u226565 years"
+      },
+      {
+       "field": "performance.other",
+       "value": "AF on patch in 32.2%",
+       "supported": true,
+       "quote": "AF was present in 340 (32.2%)"
+      },
+      {
+       "field": "performance.other",
+       "value": "PPV 98.2% for concurrent AF",
+       "supported": true,
+       "quote": "IHRD positive predictive value of 98.2%"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields match source; no contradictions or overclaims.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "stens2023_steps_cvd": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 6,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "0efce04c95499c8c",
+    "source_hash": "e68470d207357733",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 20152,
+       "supported": true,
+       "quote": "20\u2009152 adults"
+      },
+      {
+       "field": "performance.other",
+       "value": "HR 0.51 (0.41-0.63)",
+       "supported": true,
+       "quote": "0.51 for quartile 4 (95% CI, 0.41 to 0.63)"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields match source; no contradictions or overclaims.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "paluch2022_steps_mortality": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 10,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "1a6819b7bd66330d",
+    "source_hash": "6740c1bf1060c030",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 47471,
+       "supported": true,
+       "quote": "total sample included 47\u2008471 adults"
+      },
+      {
+       "field": "performance.other",
+       "value": "HR 0.47 (0.39-0.57)",
+       "supported": true,
+       "quote": "adjusted HR for all-cause mortality was ... 0\u00b747 (0\u00b739-0\u00b757) for quartile 4"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields align with source; meta-analysis n and HR exact match.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "windred2024_sri": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 5,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "c5e8c347f7ad90e2",
+    "source_hash": "e0c9bc99eb817e41",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 60977,
+       "supported": true,
+       "quote": "60 977 UK Biobank participants"
+      },
+      {
+       "field": "performance.other",
+       "value": "20-48% lower all-cause and 22-57% lower cardiometabolic mortality",
+       "supported": true,
+       "quote": "20%\u201348% lower risk of all-cause mortality ... 22%\u201357% lower risk of cardiometabolic mortality"
+      },
+      {
+       "field": "notes",
+       "value": "Median SRI 81.0",
+       "supported": true,
+       "quote": "median[IQR] SRI: 81.0[73.8-86.3]"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "n slightly varies (60977/60997) due to rounding; all claims match source.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "caserman2024_vo2max": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 5,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "22fb1c5cbbedccfa",
+    "source_hash": "ed9326d40243e08f",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 19,
+       "supported": true,
+       "quote": "A total of 19 participants"
+      },
+      {
+       "field": "performance.other",
+       "value": "41.37 vs 45.88",
+       "supported": true,
+       "quote": "predicted VO2max (mean 41.37, SD 6.5 mL/kg/minute) ... measured VO2max (mean 45.88, SD 9.42 mL/kg/minute)"
+      },
+      {
+       "field": "performance.other",
+       "value": "MAPE 15.79%",
+       "supported": true,
+       "quote": "mean absolute percentage error ... was 15.79%"
+      },
+      {
+       "field": "performance.other",
+       "value": "ICC 0.47",
+       "supported": true,
+       "quote": "ICC(2,1)=0.47"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "n=19 supports C; single-time validation matches cross_sectional; chronic fitness level; numbers exact; no overclaim in notes.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "sharma2026_ra_flare": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 8,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "9e641b55ec50d229",
+    "source_hash": "eb92fd65b03b359e",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 49,
+       "supported": true,
+       "quote": "Forty-nine participants contributed 5624 days"
+      },
+      {
+       "field": "performance.auc",
+       "value": 0.95,
+       "supported": true,
+       "quote": "For 7-day-ahead prediction, transformer models ... achieved ROCAUCs of 0.95"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields match source; n=49, AUC=0.95 at 7d, prospective prediction design confirmed.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "ruijgt2026_longcovid_hrv": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 5,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "ac152c96a13c2593",
+    "source_hash": "6a2edd65db8807dd",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 121,
+       "supported": true,
+       "quote": "121 patients with long COVID"
+      },
+      {
+       "field": "performance.other",
+       "value": "p=0.027",
+       "supported": true,
+       "quote": "p\u2009=\u20090.027"
+      },
+      {
+       "field": "performance.other",
+       "value": "p=0.010",
+       "supported": true,
+       "quote": "p\u2009=\u20090.010"
+      },
+      {
+       "field": "performance.other",
+       "value": "p=0.018",
+       "supported": true,
+       "quote": "p\u2009=\u20090.018"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "n=121 patients (total 142) matches; retrospective case-control correctly graded B; cross-sectional group comparison; all p-values and direction exact.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "kim2026_depression_weekahead": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 9,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "210e982872d8e8da",
+    "source_hash": "bfce4cf5b3f2d979",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "n",
+       "value": 144,
+       "supported": true,
+       "quote": "N = 144"
+      },
+      {
+       "field": "person-days",
+       "value": 90281,
+       "supported": true,
+       "quote": "90,281 person-days"
+      },
+      {
+       "field": "auc",
+       "value": 0.772,
+       "supported": true,
+       "quote": "AUROC of 0.772"
+      },
+      {
+       "field": "top 20% captured",
+       "value": 0.635,
+       "supported": true,
+       "quote": "top 20% of risk-ranked patient-days captured 63.5%"
+      },
+      {
+       "field": "PPV",
+       "value": 0.167,
+       "supported": true,
+       "quote": "PPV was 16.7%"
+      },
+      {
+       "field": "prevalence",
+       "value": 0.053,
+       "supported": true,
+       "quote": "base prevalence of 5.3%"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All fields match abstract; no contradictions or overclaims.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "vazquez2026_seasonal_sleep": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 6,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "9d4e1bbe48f3aa64",
+    "source_hash": "e538a64fb59f08b0",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 2386,
+       "supported": true,
+       "quote": "retrospective analysis of 2,386 home sleep studies"
+      },
+      {
+       "field": "performance.other",
+       "value": "Winter: higher mean sleep HR (p<0.001), highest AHI (p=0.027), modestly lower SpO2 (p<0.001)",
+       "supported": true,
+       "quote": "Mean heart rate was higher in winter (68.3\u2009\u00b1\u200910.9 bpm) compared with summer (65.7\u2009\u00b1\u20099.3 bpm, p\u2009<\u20090.001). Apnea hypopnea indices were highest in winter ... (p\u2009=\u20090.027) ... mean SpO\u2082 ... modestly reduced in colder months (p\u2009<\u20090.001)"
+      },
+      {
+       "field": "signals[0].magnitude.text",
+       "value": "68.3 winter vs 65.7 summer",
+       "supported": true,
+       "quote": "higher in winter (68.3\u2009\u00b1\u200910.9 bpm) compared with summer (65.7\u2009\u00b1\u20099.3 bpm"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "All mappings and values match source; no contradictions or overclaims.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  },
+  "chen2026_activity_temp_alignment": {
+   "status": "verified",
+   "l1": {
+    "pass": true,
+    "problems": []
+   },
+   "l2": {
+    "pass": true,
+    "checked": 4,
+    "unsupported": []
+   },
+   "l3": {
+    "pass": true,
+    "why": [],
+    "entry_hash": "048b29013d053339",
+    "source_hash": "fa4d0c01413fb8ba",
+    "verdict": {
+     "citation_ok": true,
+     "numbers": [
+      {
+       "field": "population.n",
+       "value": 90000,
+       "supported": true,
+       "quote": "approximately 90,000 UK Biobank participants"
+      },
+      {
+       "field": "performance.other",
+       "value": "7-11 years",
+       "supported": true,
+       "quote": "Over 7-11 years of prospective follow-up"
+      }
+     ],
+     "direction_ok": true,
+     "grade_ok": true,
+     "evidence_type_ok": true,
+     "timescale_ok": true,
+     "overclaim": false,
+     "comments": "n stated as approximate; all mappings match source.",
+     "model": "grok-4.3"
+    }
+   },
+   "l4": {
+    "pass": true,
+    "schema_errors": [],
+    "clinical_wording": false
+   }
+  }
+ }
+}

@@ -97,6 +97,14 @@
    "notes": "Same single-signal pattern is also triggered by alcohol, travel and stress at lower frequency.",
    "applies_to_apple_watch": true,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Alavi A, Bogu GK, Wang M, et al.",
     "first_author": "Alavi",
@@ -168,8 +176,16 @@
    "timescale_plain": "Days",
    "result": "Detected on average 2.75 days before testing; temperature added 4.9% AUC",
    "notes": "Full multi-signal infection signature; ring temperature, not wrist.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Mason AE, Hecht FM, Davis SK, et al.",
     "first_author": "Mason",
@@ -222,19 +238,27 @@
     }
    ],
    "population": "Liechtenstein adults; 66 confirmed cases with baseline data",
-   "n": 1163,
+   "n": 66,
    "device": "Ava wrist bracelet (worn at night)",
    "study_type": "prospective cohort",
-   "grade": "A",
-   "strength": "strong",
+   "grade": "C",
+   "strength": "early",
    "evidence_type": "within_person_change",
    "evidence_type_plain": "Within-person change: the same people's signals moved around the event",
    "timescale": "acute",
    "timescale_plain": "Days",
    "result": "LSTM recall 0.68 (test) up to 2 days before onset",
    "notes": "Closest device match: wrist, night-only, includes wrist temperature.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Risch M, Grossmann K, Aeschbacher S, et al.",
     "first_author": "Risch",
@@ -284,6 +308,14 @@
    "notes": "Small average RHR shift; title taken from PubMed.",
    "applies_to_apple_watch": true,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Shandhi MMH, Cho PJ, Roghanizad AR, et al.",
     "first_author": "Shandhi",
@@ -325,6 +357,14 @@
    "notes": "Only Apple-Watch-native HRV study here; direction of the amplitude change not stated in the abstract.",
    "applies_to_apple_watch": true,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Hirten RP, Danieletto M, Tomalin L, et al.",
     "first_author": "Hirten",
@@ -369,11 +409,11 @@
     }
    ],
    "population": "US adults; 54 positive vs 279 negative symptomatic",
-   "n": 30529,
+   "n": null,
    "device": "Smartwatches and activity trackers (incl. Apple Watch, Fitbit)",
    "study_type": "prospective app cohort",
-   "grade": "A",
-   "strength": "strong",
+   "grade": "B",
+   "strength": "moderate",
    "evidence_type": "prediction",
    "evidence_type_plain": "Prediction: the signal forecast or detected the outcome in the study",
    "timescale": "acute",
@@ -382,6 +422,14 @@
    "notes": "Discrimination among symptomatic people, not presymptomatic detection.",
    "applies_to_apple_watch": true,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Quer G, Radin JM, Gadaleta M, et al.",
     "first_author": "Quer",
@@ -437,8 +485,16 @@
    "timescale_plain": "Weeks to months",
    "result": "RHR back to baseline on average 79 days after onset (transient bradycardia then prolonged relative tachycardia); steps 32 d, sleep 24 d",
    "notes": "Recovery-phase pattern: slow return of RHR after an illness.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Radin JM, Quer G, Ramos E, et al.",
     "first_author": "Radin",
@@ -477,9 +533,17 @@
    "timescale": "acute",
    "timescale_plain": "Days",
    "result": "20% of positives identified in the 2 days before onset; 80% by day 3 of symptoms",
-   "notes": "Apple Watch respiratory rate is not yet clinically validated (see 2026 accuracy meta-analysis in the briefs).",
-   "applies_to_apple_watch": true,
+   "notes": "WHOOP-only study; the Apple Watch measures sleeping respiratory rate with a different method.",
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Miller DJ, Capodilupo JV, Lastella M, et al.",
     "first_author": "Miller",
@@ -527,8 +591,16 @@
    "timescale_plain": "Days",
    "result": "26/32 (81%) had HR/steps/sleep alterations; 22/25 detected at or before onset; 63% detectable before onset in real time",
    "notes": "Cohort n is approximate ('nearly 5,300'); only 32 infected.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Mishra T, Wang M, Metwally AA, et al.",
     "first_author": "Mishra",
@@ -544,13 +616,13 @@
    "id": "natarajan2020_fitbit_covid",
    "condition_class": "covid19",
    "group": "COVID-19",
-   "summary": "Heart rate during sleep fell; breathing rate and HRV (RMSSD) changed, timing varies by signal.",
+   "summary": "Breathing rate rose; HRV (RMSSD) and heart rate during sleep fell, timing varies by signal.",
    "timing": null,
    "signals": [
     {
      "name": "resp_rate_night",
      "label": "Breathing rate",
-     "direction": "either",
+     "direction": "up",
      "reported_metric": "respiration rate z-score",
      "magnitude": null,
      "timing": "starting about 4 days before symptoms"
@@ -558,7 +630,7 @@
     {
      "name": "rmssd_night",
      "label": "HRV (RMSSD)",
-     "direction": "either",
+     "direction": "down",
      "reported_metric": "RMSSD z-score",
      "magnitude": null,
      "timing": "starting about 4 days before symptoms"
@@ -584,8 +656,16 @@
    "timescale_plain": "Days",
    "result": "AUC 0.77 +/- 0.018 for illness on a given day from physiological signs",
    "notes": "Model used the day and the 4 preceding days of z-scores; HR dips below baseline after day +7 and returns by day +21.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Natarajan A, Su HW, Heneghan C",
     "first_author": "Natarajan",
@@ -625,8 +705,16 @@
    "timescale_plain": "Days",
    "result": "38/50 (76%) reported fever and showed elevated maximum temperature concordant with symptom onset",
    "notes": "Finger, not wrist; Apple Watch gives one sleeping wrist temperature per night.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Smarr BL, Aschbacher K, Fisher SM, et al.",
     "first_author": "Smarr",
@@ -690,8 +778,16 @@
    "timescale_plain": "Days",
    "result": "Deviations typically began before symptom onset; larger with confirmed influenza and in care-seekers",
    "notes": "First author from PubMed record.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Hunter V, Shapiro A, Chawla D, et al.",
     "first_author": "Hunter",
@@ -701,55 +797,6 @@
     "doi": "10.2196/41050",
     "pmid": "36951890",
     "url": "https://doi.org/10.2196/41050"
-   }
-  },
-  {
-   "id": "radin2020_ili_fitbit",
-   "condition_class": "influenza",
-   "group": "Flu",
-   "summary": "Resting heart rate and sleep duration rose.",
-   "timing": null,
-   "signals": [
-    {
-     "name": "resting_hr",
-     "label": "Resting heart rate",
-     "direction": "up",
-     "reported_metric": "weeks with elevated RHR",
-     "magnitude": null,
-     "timing": null
-    },
-    {
-     "name": "sleep_hours",
-     "label": "Sleep duration",
-     "direction": "up",
-     "reported_metric": "increased sleep",
-     "magnitude": null,
-     "timing": null
-    }
-   ],
-   "population": "Fitbit users in 5 US states",
-   "n": 47249,
-   "device": "Fitbit",
-   "study_type": "retrospective population study",
-   "grade": "A",
-   "strength": "strong",
-   "evidence_type": "cross_sectional_association",
-   "evidence_type_plain": "Association only: people with the condition differed on average; no timing or cause",
-   "timescale": "acute",
-   "timescale_plain": "Days",
-   "result": "Correlation with CDC ILI 0.84-0.97; +0.12 (SD 0.07) over baseline models",
-   "notes": "Population-level (state-week) signal, not individual detection.",
-   "applies_to_apple_watch": true,
-   "matchable": true,
-   "citation": {
-    "authors": "Radin JM, Wineinger NE, Topol EJ, et al.",
-    "first_author": "Radin",
-    "year": 2020,
-    "title": "Harnessing wearable device data to improve state-level real-time surveillance of influenza-like illness in the USA: a population-based study.",
-    "venue": "Lancet Digit Health",
-    "doi": "10.1016/S2589-7500(19)30222-5",
-    "pmid": "33334565",
-    "url": "https://doi.org/10.1016/S2589-7500(19)30222-5"
    }
   },
   {
@@ -773,7 +820,7 @@
      "direction": "either",
      "reported_metric": "heart rate (digital recovery measure)",
      "magnitude": null,
-     "timing": "within 72 days after symptoms"
+     "timing": "on the day of symptoms"
     }
    ],
    "population": "Israeli adults (Maccabi members) with smartwatches; 3097 COVID-19, 633 influenza, 380 GAS episodes",
@@ -788,8 +835,16 @@
    "timescale_plain": "Weeks to months",
    "result": "Digital recovery lagged symptom resolution: COVID-19 mild +7.14 d, moderate-severe +60.23 d; influenza mild +2.51 d, moderate-severe +7.85 d; GAS moderate-severe +4.37 d",
    "notes": "Promoted from the 2026-12-29 research watch. Recovery-phase pattern: physiology settles days to weeks after symptoms. Signal directions are not stated in the abstract.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Levi Y, Gande V, Shmueli E, et al.",
     "first_author": "Levi",
@@ -837,8 +892,16 @@
    "timescale_plain": "Weeks to months",
    "result": "Altered architecture only with active inflammation, not symptoms alone",
    "notes": "Sleep-stage percentages are not computed by the pipeline yet.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": false,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Hirten RP, Danieletto M, Whang JK, et al.",
     "first_author": "Hirten",
@@ -896,6 +959,14 @@
    "notes": "Small cohort; transformer model; feature directions not stated in the abstract. Promoted from the 2026-12-29 research watch (365-day run, widened terms).",
    "applies_to_apple_watch": true,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Sharma P, Danieletto M, Whang JK, et al.",
     "first_author": "Sharma",
@@ -969,6 +1040,14 @@
    "notes": "Condition-specific cohort; listed for the shape of a slow inflammatory change, not as relevant to a person without IBD.",
    "applies_to_apple_watch": true,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Hirten RP, Danieletto M, Sanchez-Mayor M, et al.",
     "first_author": "Hirten",
@@ -1008,8 +1087,16 @@
    "timescale_plain": "Weeks to months",
    "result": "HRV tracked CRP and fecal calprotectin (P<.001); HRV changed from baseline before symptomatic or inflammatory flares (P<.001)",
    "notes": "n not stated in the abstract; graded C.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Hirten RP, Danieletto M, Scheel R, et al.",
     "first_author": "Hirten",
@@ -1049,8 +1136,16 @@
    "timescale_plain": "Weeks to months",
    "result": "Falling daily steps tracked worse walking tests (T25FW beta -13.09, P<.001); baseline <4766 steps/day OR 4.01 for disability worsening",
    "notes": "Slow decline over months, not a flare spike.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Block VJ, Bove R, Zhao C, et al.",
     "first_author": "Block",
@@ -1090,8 +1185,16 @@
    "timescale_plain": "Days",
    "result": "Flare detection from activity: sensitivity 96%, specificity 97%, PPV 91%; flares in 22.7% of weekly assessments",
    "notes": "Pilot; steps-only signature.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Gossec L, Guyard F, Leroy D, et al.",
     "first_author": "Gossec",
@@ -1131,8 +1234,16 @@
    "timescale_plain": "Weeks to months",
    "result": "83% of comparisons showed lower SDNN with elevated CRP (sign test p = 0.031)",
    "notes": "Promoted from the 2026-12-29 research watch. Review of mostly small studies; single-signal entry cannot carry a match alone.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Siswishanto R, Nurdiati DS, Aluicius IE, et al.",
     "first_author": "Siswishanto",
@@ -1172,8 +1283,16 @@
    "timescale_plain": "Weeks to months",
    "result": "Higher watch RHR went with higher CRP, BMI and type 2 diabetes (all P<.001); watch vs ECG RHR ICC 0.946",
    "notes": "Between-person association, not a within-person change.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Feng KY, Short SA, Saeb S, et al.",
     "first_author": "Feng",
@@ -1221,16 +1340,24 @@
    "n": 1475,
    "device": "Wearable (digital health substudy)",
    "study_type": "cohort digital substudy (RECOVER-Adult)",
-   "grade": "A",
-   "strength": "strong",
+   "grade": "B",
+   "strength": "moderate",
    "evidence_type": "cross_sectional_association",
    "evidence_type_plain": "Association only: people with the condition differed on average; no timing or cause",
    "timescale": "chronic",
    "timescale_plain": "Weeks to months",
    "result": "High symptom burden vs low: lower HRV, higher RHR, fewer steps and active minutes (all P<.001)",
    "notes": "Group comparison; months-long levels, not days.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Vogel JM, Jenkins T, Cerda M, et al.",
     "first_author": "Vogel",
@@ -1246,19 +1373,19 @@
    "id": "ruijgt2026_longcovid_hrv",
    "condition_class": "long_covid_post_viral",
    "group": "Long COVID / post-viral",
-   "summary": "HRV (SDNN) fell.",
+   "summary": "HRV (RMSSD) fell.",
    "timing": null,
    "signals": [
     {
-     "name": "hrv_sdnn_night",
-     "label": "HRV (SDNN)",
+     "name": "rmssd_night",
+     "label": "HRV (RMSSD)",
      "direction": "down",
      "reported_metric": "HRV during daily life and sleep",
      "magnitude": null,
      "timing": null
     }
    ],
-   "population": "Long COVID patients vs healthy controls (21)",
+   "population": "121 long COVID patients vs 21 healthy controls",
    "n": 121,
    "device": "Wearable HR/HRV monitor",
    "study_type": "observational case-control",
@@ -1270,8 +1397,16 @@
    "timescale_plain": "Weeks to months",
    "result": "HRV lower in long COVID than controls (p=0.027) and stayed lower for 24 h after exercise (p=0.010); night HRV fell after intense or longer exercise (p=0.018)",
    "notes": "Patients vs controls; not a within-person trend. Promoted from the 2026-12-29 research watch (365-day run, widened terms).",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Ruijgt TM, Slaghekke A, Ellens A, et al.",
     "first_author": "Ruijgt",
@@ -1281,47 +1416,6 @@
     "doi": "10.1007/s40279-026-02487-4",
     "pmid": "42501245",
     "url": "https://doi.org/10.1007/s40279-026-02487-4"
-   }
-  },
-  {
-   "id": "longcovid_fitbit2025",
-   "condition_class": "long_covid_post_viral",
-   "group": "Long COVID / post-viral",
-   "summary": "Steps fell.",
-   "timing": null,
-   "signals": [
-    {
-     "name": "steps",
-     "label": "Steps",
-     "direction": "down",
-     "reported_metric": "moderate-to-vigorous activity (inactive vs active)",
-     "magnitude": null,
-     "timing": null
-    }
-   ],
-   "population": "Low-income Long COVID clinic patients; 82 with valid Fitbit wear",
-   "n": 172,
-   "device": "Fitbit",
-   "study_type": "prospective observational cohort",
-   "grade": "B",
-   "strength": "moderate",
-   "evidence_type": "cross_sectional_association",
-   "evidence_type_plain": "Association only: people with the condition differed on average; no timing or cause",
-   "timescale": "chronic",
-   "timescale_plain": "Weeks to months",
-   "result": "Inactive group: social-role score -4.21 T points and sleep symptoms +2.06 over 3 months vs active group",
-   "notes": "Between-group difference.",
-   "applies_to_apple_watch": true,
-   "matchable": true,
-   "citation": {
-    "authors": "Zhang TM, Sharp SP, Scott JD, et al.",
-    "first_author": "Zhang",
-    "year": 2025,
-    "title": "Characterization of Post-Viral Infection Behaviors Among Patients With Long COVID: Prospective, Observational, Longitudinal Cohort Analyses of Fitbit Data and Patient-Reported Outcomes.",
-    "venue": "JMIR Form Res",
-    "doi": "10.2196/77644",
-    "pmid": "41474983",
-    "url": "https://doi.org/10.2196/77644"
    }
   },
   {
@@ -1354,6 +1448,14 @@
    "notes": "Chest patch, not wrist.",
    "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Gepner Y, Mofaz M, Oved S, et al.",
     "first_author": "Gepner",
@@ -1393,8 +1495,16 @@
    "timescale_plain": "Days",
    "result": "RHR peaked day 2 and returned to normal by day 6; stronger after dose 2",
    "notes": "Short, self-limited RHR bump.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Quer G, Gadaleta M, Radin JM, et al.",
     "first_author": "Quer",
@@ -1442,8 +1552,16 @@
    "timescale_plain": "Days",
    "result": "RHR and respiratory rate showed no change",
    "notes": "Sleep fell on day 1 then rose up to day 4.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Hajduczok AG, DiJoseph KM, Bent B, et al.",
     "first_author": "Hajduczok",
@@ -1507,8 +1625,16 @@
    "timescale_plain": "Days",
    "result": "Dose-dependent; stronger in females and younger adults",
    "notes": "Industry-affiliated authors (WHOOP).",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Grosicki GJ, Robinson AT, Joyner MJ, et al.",
     "first_author": "Grosicki",
@@ -1524,12 +1650,12 @@
    "id": "pietila2018_alcohol_hrv",
    "condition_class": "alcohol",
    "group": "Alcohol",
-   "summary": "HRV (SDNN) fell (-9.3 / -24.0 / -39.2 for low / moderate / high intake), on the day of drinking.",
+   "summary": "HRV (RMSSD) fell (-9.3 / -24.0 / -39.2 for low / moderate / high intake), on the day of drinking.",
    "timing": "on the day of drinking",
    "signals": [
     {
-     "name": "hrv_sdnn_night",
-     "label": "HRV (SDNN)",
+     "name": "rmssd_night",
+     "label": "HRV (RMSSD)",
      "direction": "down",
      "reported_metric": "HRV-derived recovery state, first 3 h of sleep",
      "magnitude": "-9.3 / -24.0 / -39.2 for low / moderate / high intake",
@@ -1540,8 +1666,8 @@
    "n": 4098,
    "device": "Beat-to-beat R-R recorder (Firstbeat)",
    "study_type": "observational within-subject",
-   "grade": "A",
-   "strength": "strong",
+   "grade": "B",
+   "strength": "moderate",
    "evidence_type": "within_person_change",
    "evidence_type_plain": "Within-person change: the same people's signals moved around the event",
    "timescale": "acute",
@@ -1550,6 +1676,14 @@
    "notes": "Chest R-R recorder; one-night effect.",
    "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Pietilä J, Helander E, Korhonen I, et al.",
     "first_author": "Pietilä",
@@ -1597,8 +1731,16 @@
    "timescale_plain": "Weeks to months",
    "result": "Overload-period change in sleep HR and HRV was associated with change in 3000 m time (p<0.05)",
    "notes": "n=24; direction of the link not stated in the abstract.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Nuuttila OP, Schäfer Olstad D, Martinmäki K, et al.",
     "first_author": "Nuuttila",
@@ -1638,8 +1780,16 @@
    "timescale_plain": "Weeks to months",
    "result": "Non-functional overreaching athlete later had shingles reactivation; control stable",
    "notes": "n=2. Slow downward HRV trend, not a nightly spike.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Plews DJ, Laursen PB, Kilding AE, et al.",
     "first_author": "Plews",
@@ -1668,19 +1818,27 @@
     }
    ],
    "population": "Female professional tennis players",
-   "n": null,
+   "n": 52,
    "device": "WHOOP 3.0",
    "study_type": "retrospective cohort",
-   "grade": "B",
-   "strength": "moderate",
+   "grade": "C",
+   "strength": "early",
    "evidence_type": "within_person_change",
    "evidence_type_plain": "Within-person change: the same people's signals moved around the event",
    "timescale": "acute",
    "timescale_plain": "Days",
    "result": "Effects reduced on the next 2 nights",
-   "notes": "Direction is for eastward travel (e.g. Vancouver to Toronto).",
-   "applies_to_apple_watch": true,
+   "notes": "Direction is the overall effect (-11.3 min per time-zone hour regardless of direction); eastward travel reduced sleep further and westward travel increased it.",
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Maynard JR, Nadwodny JP, Hung CM, et al.",
     "first_author": "Maynard",
@@ -1738,6 +1896,14 @@
    "notes": "Season context for slow trends (winter HR up, SpO2 down), not a condition pattern. Promoted from the 2026-12-29 research watch (365-day run, widened terms).",
    "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Vazquez IM, Palomino M, DelRosso LM",
     "first_author": "Vazquez",
@@ -1747,47 +1913,6 @@
     "doi": "10.1177/07487304261433622",
     "pmid": "41960770",
     "url": "https://doi.org/10.1177/07487304261433622"
-   }
-  },
-  {
-   "id": "smartwatch_spo2_2023",
-   "condition_class": "sleep_disordered_breathing",
-   "group": "Sleep breathing",
-   "summary": "Blood oxygen during sleep fell.",
-   "timing": null,
-   "signals": [
-    {
-     "name": "spo2_night_median",
-     "label": "Blood oxygen during sleep",
-     "direction": "down",
-     "reported_metric": "SpO2 vs reference oximeter",
-     "magnitude": null,
-     "timing": null
-    }
-   ],
-   "population": "Healthy young adults under induced hypoxemia",
-   "n": 18,
-   "device": "Apple Watch 8, Galaxy Watch 5, Withings ScanWatch",
-   "study_type": "laboratory validation",
-   "grade": "C",
-   "strength": "early",
-   "evidence_type": "cross_sectional_association",
-   "evidence_type_plain": "Association only: people with the condition differed on average; no timing or cause",
-   "timescale": "chronic",
-   "timescale_plain": "Weeks to months",
-   "result": "All three watches met RMSD <=4% vs Masimo Radical-7 including SpO2 <90%; Apple Watch 8 had the lowest bias",
-   "notes": "Accuracy study; context for how far SpO2 can be trusted, not a pattern to match.",
-   "applies_to_apple_watch": true,
-   "matchable": true,
-   "citation": {
-    "authors": "Walzel S, Mikus R, Rafl-Huttova V, et al.",
-    "first_author": "Walzel",
-    "year": 2023,
-    "title": "Evaluation of Leading Smartwatches for the Detection of Hypoxemia: Comparison to Reference Oximeter.",
-    "venue": "Sensors (Basel)",
-    "doi": "10.3390/s23229164",
-    "pmid": "38005550",
-    "url": "https://doi.org/10.3390/s23229164"
    }
   },
   {
@@ -1820,6 +1945,14 @@
    "notes": "Research algorithm on raw PPG, not Apple's breathing-disturbances metric.",
    "applies_to_apple_watch": false,
    "matchable": false,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Papini GB, Fonseca P, van Gilst MM, et al.",
     "first_author": "Papini",
@@ -1867,8 +2000,16 @@
    "timescale_plain": "Weeks to months",
    "result": "21-night model AUROC 0.88; 0.80 in a general-population-like cohort (n=6,658); temperature features added 0.0724 AUROC",
    "notes": "Classifies existing self-reported diabetes; not onset prediction.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Viswanath VK, Navaneethan S, Burks JH, et al.",
     "first_author": "Viswanath",
@@ -1878,47 +2019,6 @@
     "doi": "10.1038/s43856-026-01501-0",
     "pmid": "41840158",
     "url": "https://doi.org/10.1038/s43856-026-01501-0"
-   }
-  },
-  {
-   "id": "hrv_fivestudies2025",
-   "condition_class": "metabolic_risk",
-   "group": "Metabolic",
-   "summary": "HRV (SDNN) fell.",
-   "timing": null,
-   "signals": [
-    {
-     "name": "hrv_sdnn_night",
-     "label": "HRV (SDNN)",
-     "direction": "down",
-     "reported_metric": "resting HRV vs HbA1c and depressive symptoms",
-     "magnitude": null,
-     "timing": null
-    }
-   ],
-   "population": "Five cohorts with smartwatches, chest straps or a smart ring",
-   "n": null,
-   "device": "Smartwatch, chest strap, smart ring",
-   "study_type": "pooled analysis of five longitudinal studies",
-   "grade": "C",
-   "strength": "early",
-   "evidence_type": "cross_sectional_association",
-   "evidence_type_plain": "Association only: people with the condition differed on average; no timing or cause",
-   "timescale": "chronic",
-   "timescale_plain": "Weeks to months",
-   "result": "Lower HRV with higher HbA1c (r=-0.21), more depressive symptoms (r=-0.22) and sleep difficulty (r=-0.11)",
-   "notes": "Small-to-moderate correlations; n not given in the abstract.",
-   "applies_to_apple_watch": true,
-   "matchable": true,
-   "citation": {
-    "authors": "Hernandez R, Schneider S, de Vries HJ, et al.",
-    "first_author": "Hernandez",
-    "year": 2025,
-    "title": "Resting Heart Rate Variability Measured by Consumer Wearables and Its Associations with Diverse Health Domains in Five Longitudinal Studies.",
-    "venue": "Sensors (Basel)",
-    "doi": "10.3390/s25237147",
-    "pmid": "41374522",
-    "url": "https://doi.org/10.3390/s25237147"
    }
   },
   {
@@ -1949,8 +2049,16 @@
    "timescale_plain": "Weeks to months",
    "result": "Fewer daily steps linked to incident obesity, sleep apnea, GERD and major depression (linear; >8,200 steps protective); diabetes and hypertension plateau above 8,000-9,000",
    "notes": "Long-run risk association; also covers incident sleep apnea (n=348) and depression (n=467).",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Master H, Annis J, Huang S, et al.",
     "first_author": "Master",
@@ -1998,8 +2106,16 @@
    "timescale_plain": "Days",
    "result": "Week-ahead depressive episode AUROC 0.772; top 20% risk days captured 63.5% of episode days; PPV 16.7% at 5.3% prevalence",
    "notes": "Patient cohort; feature directions not stated in the abstract. Promoted from the 2026-12-29 research watch (365-day run, widened terms).",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Kim B, Chae M, Seo H, et al.",
     "first_author": "Kim",
@@ -2047,8 +2163,16 @@
    "timescale_plain": "Days",
    "result": "Next-day prediction AUC 0.80 depressive, 0.98 manic, 0.95 hypomanic episodes",
    "notes": "Uses prior mood history too; patient cohort.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Lim D, Jeong J, Song YM, et al.",
     "first_author": "Lim",
@@ -2088,8 +2212,16 @@
    "timescale_plain": "Weeks to months",
    "result": "More consistent sleep could cut population relapse risk by up to 22% (attributable fraction); 218 with relapse assessments",
    "notes": "Population attributable fraction, not an individual effect.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Matcham F, Carr E, Meyer N, et al.",
     "first_author": "Matcham",
@@ -2105,7 +2237,7 @@
    "id": "sen2021_interns_sleep",
    "condition_class": "mood_depression",
    "group": "Mood",
-   "summary": "Sleep duration and sleep regularity fell.",
+   "summary": "Wake-time variability rose; sleep duration fell.",
    "timing": null,
    "signals": [
     {
@@ -2117,10 +2249,10 @@
      "timing": null
     },
     {
-     "name": "sri",
-     "label": "Sleep regularity",
-     "direction": "down",
-     "reported_metric": "day-to-day sleep and wake-time variability (lower regularity)",
+     "name": "sleep_offset_sd",
+     "label": "Wake-time variability",
+     "direction": "up",
+     "reported_metric": "variability in wake time",
      "magnitude": null,
      "timing": null
     }
@@ -2137,8 +2269,16 @@
    "timescale_plain": "Weeks to months",
    "result": "Shorter sleep (b=-0.11) and more variable sleep (b=0.4) and wake time (b=0.081) went with more depressive symptoms; within-person steadier sleep went with better next-day mood",
    "notes": "Effects are small (r2 about 0.01).",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Fang Y, Forger DB, Frank E, et al.",
     "first_author": "Fang",
@@ -2178,8 +2318,16 @@
    "timescale_plain": "Weeks to months",
    "result": "Per one-quintile lower relative amplitude: lifetime major depression OR 1.06, bipolar OR 1.11, lower happiness OR 0.91",
    "notes": "Small per-quintile effects; one week of data per person.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Lyall LM, Wyse CA, Graham N, et al.",
     "first_author": "Lyall",
@@ -2202,7 +2350,7 @@
      "name": "activity_temp_coupling",
      "label": "activity_temp_coupling",
      "direction": "down",
-     "reported_metric": "24 h coupling of activity and device temperature (M24)",
+     "reported_metric": "24 h coupling of activity and device temperature (M24); lower coupling went with higher risk",
      "magnitude": null,
      "timing": null
     }
@@ -2219,8 +2367,16 @@
    "timescale_plain": "Weeks to months",
    "result": "Over 7-11 years, higher M24 went with lower risk of type 2 diabetes, cardiovascular disease, depression, sleep apnea and death",
    "notes": "n is approximate in the abstract (about 90,000). Promoted from the 2026-12-29 research watch (365-day run, widened terms).",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": false,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Chen H, Wei J, Cedernaes J, et al.",
     "first_author": "Chen",
@@ -2262,6 +2418,14 @@
    "notes": "Accuracy context for VO2max trends; the app does not read VO2max yet.",
    "applies_to_apple_watch": true,
    "matchable": false,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Caserman P, Yum S, Göbel S, et al.",
     "first_author": "Caserman",
@@ -2301,8 +2465,16 @@
    "timescale_plain": "Weeks to months",
    "result": "Top four SRI quintiles vs least regular: 20-48% lower all-cause and 22-57% lower cardiometabolic mortality; stronger predictor than sleep duration",
    "notes": "Median SRI 81.0 in this cohort.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Windred DP, Burns AC, Lane JM, et al.",
     "first_author": "Windred",
@@ -2342,8 +2514,16 @@
    "timescale_plain": "Weeks to months",
    "result": "Age >=60: CVD HR 0.51 (0.41-0.63) top vs bottom step quartile; no clear trend under 60",
    "notes": "Long-run risk association, not a short-term change.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Paluch AE, Bajpai S, Ballin M, et al.",
     "first_author": "Paluch",
@@ -2383,8 +2563,16 @@
    "timescale_plain": "Weeks to months",
    "result": "All-cause mortality HR 0.47 (0.39-0.57) top vs bottom quartile; risk levelled at 6,000-8,000 (>=60 y) or 8,000-10,000 steps (<60 y)",
    "notes": "All-cause mortality outcome.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Paluch AE, Bajpai S, Bassett DR, et al.",
     "first_author": "Paluch",
@@ -2426,6 +2614,14 @@
    "notes": "Long-term trait association in a clinical referral cohort; trend chart context only.",
    "applies_to_apple_watch": false,
    "matchable": true,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Ben-Dov IZ, Kark JD, Ben-Ishay D, et al.",
     "first_author": "Ben-Dov",
@@ -2465,8 +2661,16 @@
    "timescale_plain": "Weeks to months",
    "result": "1% notified (4% aged >=65); AF on patch in 32.2%; PPV 98.2% for concurrent AF",
    "notes": "Notifications are device features; this lab does not compute them.",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "matchable": false,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Lubitz SA, Faranesh AZ, Selvaggi C, et al.",
     "first_author": "Lubitz",
@@ -2508,6 +2712,14 @@
    "notes": "Rhythm notifications are Apple's own feature; this lab does not compute or replace them.",
    "applies_to_apple_watch": true,
    "matchable": false,
+   "verification": {
+    "status": "verified",
+    "badge": "Verified: PubMed · source · Grok",
+    "audited": "2026-12-29",
+    "pubmed": true,
+    "source": true,
+    "grok": true
+   },
    "citation": {
     "authors": "Perez MV, Mahaffey KW, Hedlin H, et al.",
     "first_author": "Perez",

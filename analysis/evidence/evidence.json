@@ -52,7 +52,7 @@
     "other": "26/32 (81%) had HR/steps/sleep alterations; 22/25 detected at or before onset; 63% detectable before onset in real time"
    },
    "evidence_grade": "B",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Cohort n is approximate ('nearly 5,300'); only 32 infected."
   },
@@ -114,7 +114,7 @@
    "study_type": "prospective app cohort",
    "population": {
     "description": "US adults; 54 positive vs 279 negative symptomatic",
-    "n": 30529
+    "n": null
    },
    "device": "Smartwatches and activity trackers (incl. Apple Watch, Fitbit)",
    "condition_class": "covid19",
@@ -161,7 +161,7 @@
     "specificity": null,
     "other": "AUC 0.80 (IQR 0.73-0.86) symptoms + sensors vs 0.71 symptoms alone; RHR change alone not discriminative"
    },
-   "evidence_grade": "A",
+   "evidence_grade": "B",
    "applies_to_apple_watch": true,
    "episodic": true,
    "notes": "Discrimination among symptomatic people, not presymptomatic detection."
@@ -184,7 +184,7 @@
    },
    "device": "Fitbit",
    "condition_class": "influenza",
-   "evidence_type": "cross_sectional_association",
+   "evidence_type": "prediction",
    "timescale": "acute",
    "signals": [
     {
@@ -217,7 +217,7 @@
     "other": "Correlation with CDC ILI 0.84-0.97; +0.12 (SD 0.07) over baseline models"
    },
    "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Population-level (state-week) signal, not individual detection."
   },
@@ -288,7 +288,7 @@
     "other": "RHR back to baseline on average 79 days after onset (transient bradycardia then prolonged relative tachycardia); steps 32 d, sleep 24 d"
    },
    "evidence_grade": "B",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Recovery-phase pattern: slow return of RHR after an illness."
   },
@@ -360,7 +360,7 @@
     {
      "name": "resp_rate_night",
      "reported_metric": "respiration rate z-score",
-     "direction": "either",
+     "direction": "up",
      "magnitude": null,
      "timing": {
       "anchor": "symptom_onset",
@@ -371,7 +371,7 @@
     {
      "name": "rmssd_night",
      "reported_metric": "RMSSD z-score",
-     "direction": "either",
+     "direction": "down",
      "magnitude": null,
      "timing": {
       "anchor": "symptom_onset",
@@ -398,7 +398,7 @@
     "other": "AUC 0.77 +/- 0.018 for illness on a given day from physiological signs"
    },
    "evidence_grade": "B",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Model used the day and the 4 preceding days of z-scores; HR dips below baseline after day +7 and returns by day +21."
   },
@@ -442,9 +442,9 @@
     "other": "20% of positives identified in the 2 days before onset; 80% by day 3 of symptoms"
    },
    "evidence_grade": "B",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
-   "notes": "Apple Watch respiratory rate is not yet clinically validated (see 2026 accuracy meta-analysis in the briefs)."
+   "notes": "WHOOP-only study; the Apple Watch measures sleeping respiratory rate with a different method."
   },
   {
    "id": "smarr2020_oura_temp",
@@ -486,7 +486,7 @@
     "other": "38/50 (76%) reported fever and showed elevated maximum temperature concordant with symptom onset"
    },
    "evidence_grade": "C",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Finger, not wrist; Apple Watch gives one sleeping wrist temperature per night."
   },
@@ -574,7 +574,7 @@
     "other": "Detected on average 2.75 days before testing; temperature added 4.9% AUC"
    },
    "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Full multi-signal infection signature; ring temperature, not wrist."
   },
@@ -652,7 +652,7 @@
    "study_type": "prospective cohort",
    "population": {
     "description": "Liechtenstein adults; 66 confirmed cases with baseline data",
-    "n": 1163
+    "n": 66
    },
    "device": "Ava wrist bracelet (worn at night)",
    "condition_class": "covid19",
@@ -725,8 +725,8 @@
     "specificity": null,
     "other": "LSTM recall 0.68 (test) up to 2 days before onset"
    },
-   "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "evidence_grade": "C",
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Closest device match: wrist, night-only, includes wrist temperature."
   },
@@ -803,7 +803,7 @@
     "other": "Deviations typically began before symptom onset; larger with confirmed influenza and in care-seekers"
    },
    "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "First author from PubMed record."
   },
@@ -946,7 +946,7 @@
     "other": "Altered architecture only with active inflammation, not symptoms alone"
    },
    "evidence_grade": "B",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": false,
    "notes": "Sleep-stage percentages are not computed by the pipeline yet."
   },
@@ -1006,7 +1006,7 @@
     "other": "RHR and respiratory rate showed no change"
    },
    "evidence_grade": "C",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Sleep fell on day 1 then rose up to day 4."
   },
@@ -1055,7 +1055,7 @@
     "other": "RHR peaked day 2 and returned to normal by day 6; stronger after dose 2"
    },
    "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Short, self-limited RHR bump."
   },
@@ -1130,7 +1130,7 @@
    "timescale": "acute",
    "signals": [
     {
-     "name": "hrv_sdnn_night",
+     "name": "rmssd_night",
      "reported_metric": "HRV-derived recovery state, first 3 h of sleep",
      "direction": "down",
      "magnitude": {
@@ -1152,7 +1152,7 @@
     "specificity": null,
     "other": "Dose-dependent; effects present even with low intake (P<.001)"
    },
-   "evidence_grade": "A",
+   "evidence_grade": "B",
    "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Chest R-R recorder; one-night effect."
@@ -1240,7 +1240,7 @@
     "other": "Dose-dependent; stronger in females and younger adults"
    },
    "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Industry-affiliated authors (WHOOP)."
   },
@@ -1289,7 +1289,7 @@
     "other": "Non-functional overreaching athlete later had shingles reactivation; control stable"
    },
    "evidence_grade": "C",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "n=2. Slow downward HRV trend, not a nightly spike."
   },
@@ -1307,7 +1307,7 @@
    "study_type": "retrospective cohort",
    "population": {
     "description": "Female professional tennis players",
-    "n": null
+    "n": 52
    },
    "device": "WHOOP 3.0",
    "condition_class": "sleep_circadian_disruption",
@@ -1337,10 +1337,10 @@
     "specificity": null,
     "other": "Effects reduced on the next 2 nights"
    },
-   "evidence_grade": "B",
-   "applies_to_apple_watch": true,
+   "evidence_grade": "C",
+   "applies_to_apple_watch": false,
    "episodic": true,
-   "notes": "Direction is for eastward travel (e.g. Vancouver to Toronto)."
+   "notes": "Direction is the overall effect (-11.3 min per time-zone hour regardless of direction); eastward travel reduced sleep further and westward travel increased it."
   },
   {
    "id": "perez2019_apple_heart",
@@ -1470,7 +1470,7 @@
      "timing": {
       "anchor": "symptom_onset",
       "from_day": 0,
-      "to_day": 72
+      "to_day": null
      }
     }
    ],
@@ -1481,7 +1481,7 @@
     "other": "Digital recovery lagged symptom resolution: COVID-19 mild +7.14 d, moderate-severe +60.23 d; influenza mild +2.51 d, moderate-severe +7.85 d; GAS moderate-severe +4.37 d"
    },
    "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Promoted from the 2026-12-29 research watch. Recovery-phase pattern: physiology settles days to weeks after symptoms. Signal directions are not stated in the abstract."
   },
@@ -1525,7 +1525,7 @@
     "other": "83% of comparisons showed lower SDNN with elevated CRP (sign test p = 0.031)"
    },
    "evidence_grade": "B",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Promoted from the 2026-12-29 research watch. Review of mostly small studies; single-signal entry cannot carry a match alone."
   },
@@ -1569,7 +1569,7 @@
     "other": "Higher watch RHR went with higher CRP, BMI and type 2 diabetes (all P<.001); watch vs ECG RHR ICC 0.946"
    },
    "evidence_grade": "B",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": false,
    "notes": "Between-person association, not a within-person change."
   },
@@ -1613,7 +1613,7 @@
     "other": "HRV tracked CRP and fecal calprotectin (P<.001); HRV changed from baseline before symptomatic or inflammatory flares (P<.001)"
    },
    "evidence_grade": "C",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "n not stated in the abstract; graded C."
   },
@@ -1657,7 +1657,7 @@
     "other": "Flare detection from activity: sensitivity 96%, specificity 97%, PPV 91%; flares in 22.7% of weekly assessments"
    },
    "evidence_grade": "B",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Pilot; steps-only signature."
   },
@@ -1701,7 +1701,7 @@
     "other": "Falling daily steps tracked worse walking tests (T25FW beta -13.09, P<.001); baseline <4766 steps/day OR 4.01 for disability worsening"
    },
    "evidence_grade": "C",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Slow decline over months, not a flare spike."
   },
@@ -1781,8 +1781,8 @@
     "specificity": null,
     "other": "High symptom burden vs low: lower HRV, higher RHR, fewer steps and active minutes (all P<.001)"
    },
-   "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "evidence_grade": "B",
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Group comparison; months-long levels, not days."
   },
@@ -1800,7 +1800,7 @@
    "study_type": "prospective observational cohort",
    "population": {
     "description": "Low-income Long COVID clinic patients; 82 with valid Fitbit wear",
-    "n": 172
+    "n": 82
    },
    "device": "Fitbit",
    "condition_class": "long_covid_post_viral",
@@ -1825,8 +1825,8 @@
     "specificity": null,
     "other": "Inactive group: social-role score -4.21 T points and sleep symptoms +2.06 over 3 months vs active group"
    },
-   "evidence_grade": "B",
-   "applies_to_apple_watch": true,
+   "evidence_grade": "C",
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Between-group difference."
   },
@@ -1881,7 +1881,7 @@
     "other": "Overload-period change in sleep HR and HRV was associated with change in 3000 m time (p<0.05)"
    },
    "evidence_grade": "C",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "n=24; direction of the link not stated in the abstract."
   },
@@ -1948,7 +1948,7 @@
    "device": "Apple Watch 8, Galaxy Watch 5, Withings ScanWatch",
    "condition_class": "sleep_disordered_breathing",
    "evidence_type": "cross_sectional_association",
-   "timescale": "chronic",
+   "timescale": "acute",
    "signals": [
     {
      "name": "spo2_night_median",
@@ -2013,7 +2013,7 @@
     "other": "Fewer daily steps linked to incident obesity, sleep apnea, GERD and major depression (linear; >8,200 steps protective); diabetes and hypertension plateau above 8,000-9,000"
    },
    "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": false,
    "notes": "Long-run risk association; also covers incident sleep apnea (n=348) and depression (n=467)."
   },
@@ -2068,7 +2068,7 @@
     "other": "21-night model AUROC 0.88; 0.80 in a general-population-like cohort (n=6,658); temperature features added 0.0724 AUROC"
    },
    "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": false,
    "notes": "Classifies existing self-reported diabetes; not onset prediction."
   },
@@ -2112,7 +2112,7 @@
     "other": "Lower HRV with higher HbA1c (r=-0.21), more depressive symptoms (r=-0.22) and sleep difficulty (r=-0.11)"
    },
    "evidence_grade": "C",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": false,
    "notes": "Small-to-moderate correlations; n not given in the abstract."
   },
@@ -2156,7 +2156,7 @@
     "other": "Per one-quintile lower relative amplitude: lifetime major depression OR 1.06, bipolar OR 1.11, lower happiness OR 0.91"
    },
    "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": false,
    "notes": "Small per-quintile effects; one week of data per person."
   },
@@ -2211,7 +2211,7 @@
     "other": "Next-day prediction AUC 0.80 depressive, 0.98 manic, 0.95 hypomanic episodes"
    },
    "evidence_grade": "B",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Uses prior mood history too; patient cohort."
   },
@@ -2248,9 +2248,9 @@
      }
     },
     {
-     "name": "sri",
-     "reported_metric": "day-to-day sleep and wake-time variability (lower regularity)",
-     "direction": "down",
+     "name": "sleep_offset_sd",
+     "reported_metric": "variability in wake time",
+     "direction": "up",
      "magnitude": null,
      "timing": {
       "anchor": "event",
@@ -2266,7 +2266,7 @@
     "other": "Shorter sleep (b=-0.11) and more variable sleep (b=0.4) and wake time (b=0.081) went with more depressive symptoms; within-person steadier sleep went with better next-day mood"
    },
    "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Effects are small (r2 about 0.01)."
   },
@@ -2310,7 +2310,7 @@
     "other": "More consistent sleep could cut population relapse risk by up to 22% (attributable fraction); 218 with relapse assessments"
    },
    "evidence_grade": "B",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": false,
    "notes": "Population attributable fraction, not an individual effect."
   },
@@ -2354,7 +2354,7 @@
     "other": "1% notified (4% aged >=65); AF on patch in 32.2%; PPV 98.2% for concurrent AF"
    },
    "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": false,
    "notes": "Notifications are device features; this lab does not compute them."
   },
@@ -2398,7 +2398,7 @@
     "other": "Age >=60: CVD HR 0.51 (0.41-0.63) top vs bottom step quartile; no clear trend under 60"
    },
    "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": false,
    "notes": "Long-run risk association, not a short-term change."
   },
@@ -2442,7 +2442,7 @@
     "other": "All-cause mortality HR 0.47 (0.39-0.57) top vs bottom quartile; risk levelled at 6,000-8,000 (>=60 y) or 8,000-10,000 steps (<60 y)"
    },
    "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": false,
    "notes": "All-cause mortality outcome."
   },
@@ -2486,7 +2486,7 @@
     "other": "Top four SRI quintiles vs least regular: 20-48% lower all-cause and 22-57% lower cardiometabolic mortality; stronger predictor than sleep duration"
    },
    "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": false,
    "notes": "Median SRI 81.0 in this cohort."
   },
@@ -2613,7 +2613,7 @@
    },
    "study_type": "observational case-control",
    "population": {
-    "description": "Long COVID patients vs healthy controls (21)",
+    "description": "121 long COVID patients vs 21 healthy controls",
     "n": 121
    },
    "device": "Wearable HR/HRV monitor",
@@ -2622,7 +2622,7 @@
    "timescale": "chronic",
    "signals": [
     {
-     "name": "hrv_sdnn_night",
+     "name": "rmssd_night",
      "reported_metric": "HRV during daily life and sleep",
      "direction": "down",
      "magnitude": null,
@@ -2640,7 +2640,7 @@
     "other": "HRV lower in long COVID than controls (p=0.027) and stayed lower for 24 h after exercise (p=0.010); night HRV fell after intense or longer exercise (p=0.018)"
    },
    "evidence_grade": "B",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": false,
    "notes": "Patients vs controls; not a within-person trend. Promoted from the 2026-12-29 research watch (365-day run, widened terms)."
   },
@@ -2695,7 +2695,7 @@
     "other": "Week-ahead depressive episode AUROC 0.772; top 20% risk days captured 63.5% of episode days; PPV 16.7% at 5.3% prevalence"
    },
    "evidence_grade": "B",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": true,
    "notes": "Patient cohort; feature directions not stated in the abstract. Promoted from the 2026-12-29 research watch (365-day run, widened terms)."
   },
@@ -2725,7 +2725,7 @@
      "reported_metric": "mean sleep heart rate, winter vs summer",
      "direction": "up",
      "magnitude": {
-      "native": 2.6,
+      "native": null,
       "unit": "bpm",
       "sd": null,
       "text": "68.3 winter vs 65.7 summer"
@@ -2793,7 +2793,7 @@
    "signals": [
     {
      "name": "activity_temp_coupling",
-     "reported_metric": "24 h coupling of activity and device temperature (M24)",
+     "reported_metric": "24 h coupling of activity and device temperature (M24); lower coupling went with higher risk",
      "direction": "down",
      "magnitude": null,
      "timing": {
@@ -2810,7 +2810,7 @@
     "other": "Over 7-11 years, higher M24 went with lower risk of type 2 diabetes, cardiovascular disease, depression, sleep apnea and death"
    },
    "evidence_grade": "A",
-   "applies_to_apple_watch": true,
+   "applies_to_apple_watch": false,
    "episodic": false,
    "notes": "n is approximate in the abstract (about 90,000). Promoted from the 2026-12-29 research watch (365-day run, widened terms)."
   }

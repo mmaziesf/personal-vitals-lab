@@ -85,6 +85,11 @@ struct EvidenceRow: View {
             Text(entry.summary)
                 .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
+            if let verification = entry.verification, verification.isVerified {
+                Label(verification.badge ?? "Verified: PubMed · source · Grok", systemImage: "checkmark.seal")
+                    .font(.caption)
+                    .foregroundStyle(.green)
+            }
             VStack(alignment: .leading, spacing: 3) {
                 ForEach(entry.signals) { signal in
                     HStack(alignment: .firstTextBaseline, spacing: 8) {

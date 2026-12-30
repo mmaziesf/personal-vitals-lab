@@ -170,12 +170,34 @@ def validate(doc: dict) -> list[str]:
     return errs
 
 
-def load_evidence(path: Path | None = None, strict: bool = True) -> list[dict]:
+VERIFICATION_PATH = Path(__file__).resolve().parent / "verification.json"
+
+
+def load_verification(path: Path | None = None) -> dict:
+    """id -> verification record written by `python -m analysis.evidence audit` (missing = needs_review)."""
+    import json as _json
+    p = Path(path or VERIFICATION_PATH)
+    if not p.exists():
+        return {}
+    return _json.loads(p.read_text()).get("entries", {})
+
+
+def load_evidence(path: Path | None = None, strict: bool = True, verification: dict | None = None) -> list[dict]:
+    """All entries, each with a `verification` record attached (status verified or needs_review)."""
     doc = load_raw(path)
     errs = validate(doc)
     if errs and strict:
         raise ValueError("evidence.yaml invalid:\n" + "\n".join(errs))
+    ver = load_verification() if verification is None else verification
+    for e in doc["entries"]:
+        e["verification"] = ver.get(e["id"]) or {"status": "needs_review", "reason": "not audited"}
     return doc["entries"]
+
+
+def verified_entries(entries: list[dict] | None = None) -> list[dict]:
+    """Only entries that passed every audit layer; the matchers and the app bundle use these."""
+    entries = load_evidence() if entries is None else entries
+    return [e for e in entries if (e.get("verification") or {}).get("status") == "verified"]
 
 
 def known_refs(entries: list[dict]) -> set[str]:

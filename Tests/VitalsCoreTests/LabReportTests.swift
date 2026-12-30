@@ -103,7 +103,7 @@ let syntheticReportJSON = """
          "n": 63153,
          "population": "Oura users; 73 PCR-confirmed for training",
          "device": "Oura ring",
-         "applies_to_apple_watch": true,
+         "applies_to_apple_watch": false,
          "grade": "A",
          "note": "Full multi-signal infection signature; ring temperature, not wrist.",
          "evidence_type": "prediction",
@@ -262,8 +262,8 @@ let syntheticReportJSON = """
           "n": 1475,
           "population": "Adults a median 21 months after SARS-CoV-2 infection; 498 with high Long COVID index",
           "device": "Wearable (digital health substudy)",
-          "applies_to_apple_watch": true,
-          "grade": "A",
+          "applies_to_apple_watch": false,
+          "grade": "B",
           "note": "Group comparison; months-long levels, not days.",
           "evidence_type": "cross_sectional_association",
           "timescale": "chronic"
@@ -345,8 +345,8 @@ let syntheticReportJSON = """
           "n": 1475,
           "population": "Adults a median 21 months after SARS-CoV-2 infection; 498 with high Long COVID index",
           "device": "Wearable (digital health substudy)",
-          "applies_to_apple_watch": true,
-          "grade": "A",
+          "applies_to_apple_watch": false,
+          "grade": "B",
           "note": "Group comparison; months-long levels, not days.",
           "evidence_type": "cross_sectional_association",
           "timescale": "chronic"
@@ -422,8 +422,8 @@ let syntheticReportJSON = """
           "n": 1475,
           "population": "Adults a median 21 months after SARS-CoV-2 infection; 498 with high Long COVID index",
           "device": "Wearable (digital health substudy)",
-          "applies_to_apple_watch": true,
-          "grade": "A",
+          "applies_to_apple_watch": false,
+          "grade": "B",
           "note": "Group comparison; months-long levels, not days.",
           "evidence_type": "cross_sectional_association",
           "timescale": "chronic"
@@ -439,6 +439,13 @@ let syntheticReportJSON = """
         "changepoints": []
        }
       ]
+     },
+     "manifest": {
+      "id": "bbbbbbbbbbbb+aaaaaaaaaaaa",
+      "integrity": "warn",
+      "integrity_line": "Integrity warn: 8 types, 3 out-of-range values dropped, 12 cross-source duplicates, 2 warnings",
+      "code_commit": "0123456789ab",
+      "audit_file": "2030-02-28.json"
      }
     }
     """
@@ -504,10 +511,21 @@ final class LabReportTests: XCTestCase {
         XCTAssertEqual(trends.episodes[0].confounders.chips, ["Summer · 2029-Q3", "Gym 1.5/wk (was 3.0)"])
     }
 
+    func testManifestAndIntegrityLine() throws {
+        let report = try LabReport.decode(Data(syntheticReportJSON.utf8))
+        let manifest = try XCTUnwrap(report.manifest)
+        XCTAssertEqual(manifest.id, "bbbbbbbbbbbb+aaaaaaaaaaaa")
+        XCTAssertEqual(manifest.integrity, "warn")
+        XCTAssertTrue(manifest.integrityPassed)
+        XCTAssertTrue(manifest.integrityLine.hasPrefix("Integrity warn"))
+        XCTAssertEqual(manifest.shortLine, "Run bbbbbbbb · Integrity warn")
+    }
+
     func testVersionOneReportStillLoads() throws {
         var object = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(syntheticReportJSON.utf8)) as? [String: Any])
         object["schema_version"] = 1
         object.removeValue(forKey: "slow_trends")
+        object.removeValue(forKey: "manifest")
         let report = try LabReport.decode(try JSONSerialization.data(withJSONObject: object))
         XCTAssertEqual(report.schemaVersion, 1)
         XCTAssertNil(report.slowTrends)

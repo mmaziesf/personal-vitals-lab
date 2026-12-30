@@ -1,0 +1,536 @@
+{
+ "audit_file": "2026-12-29.json",
+ "audit_version": 1,
+ "date": "2026-12-29",
+ "entries": {
+  "alavi2022_nightsignal": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "d6d254e87d2a71d9",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "baseline2024_rhr_crp": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "4bcf9783d1b9a2b1",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "bendov2007_hr_dip": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "08f593551c6e95ea",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "block2019_ms_steps": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "4ff46b11b1bb5447",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "caserman2024_vo2max": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "22fb1c5cbbedccfa",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "chen2026_activity_temp_alignment": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "048b29013d053339",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "gepner2022_vax_patch": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "6d9e61903a70a8c1",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "gossec2019_ra_flare": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "a344c95ea059012b",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "grosicki2026_alcohol_whoop": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "66c595e5f07d7903",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "hajduczok2021_vax_whoop": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "944d32fc01ac424d",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "hirten2021_uc_hrv": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "66a95998ce542e37",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "hirten2021_warrior_hrv": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "bf40eebe6f907c68",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "hirten2025_ibd_flare": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "dd07cf1b8289a8e0",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "hirten2026_ibd_sleep": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "435d1ad61374b849",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "hrv_crp_review2026": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "d5e0d3dba0b3da6f",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "hrv_fivestudies2025": {
+   "audited": "2026-12-29",
+   "deterministic": true,
+   "entry_hash": "bc810e30ada5f343",
+   "grok": false,
+   "pubmed": true,
+   "reasons": [
+    "L3 grade_ok"
+   ],
+   "source": true,
+   "status": "needs_review"
+  },
+  "hunter2023_ili_burden": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "04990c291001f529",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "israel2026_recovery_lag": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "f15a26a10baa8815",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "kim2026_depression_weekahead": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "210e982872d8e8da",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "lim2024_mood_episodes": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "ee040952dbb58e0e",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "longcovid_fitbit2025": {
+   "audited": "2026-12-29",
+   "deterministic": true,
+   "entry_hash": "fa14f4617b69fbfc",
+   "grok": false,
+   "pubmed": true,
+   "reasons": [
+    "L3 direction_ok",
+    "L3 evidence_type_ok"
+   ],
+   "source": true,
+   "status": "needs_review"
+  },
+  "lubitz2022_fitbit_af": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "6a0d9047915043da",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "lyall2018_rhythm_mood": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "0c41dd9c3a128a72",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "mason2022_tempredict": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "4d9f8cafcbf3ab9e",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "master2022_steps": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "9b29d0ce382470d6",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "maynard2026_travel_sleep": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "453a8aa5d34add1b",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "mdd_relapse2024": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "6e8719906d7f09de",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "miller2020_whoop_rr": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "dd5dca42b8140481",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "mishra2020_covid_rhr": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "de290cb991445123",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "natarajan2020_fitbit_covid": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "b57f540e60aca3a4",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "nuuttila2025_training": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "555d344ba99d9b11",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "oura_diabetes2026": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "bc51ebb6a5d201dc",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "paluch2022_steps_mortality": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "1a6819b7bd66330d",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "papini2020_ahi": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "054514804856bb11",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "perez2019_apple_heart": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "b459050f96b19870",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "pietila2018_alcohol_hrv": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "c4688c8433d18e4c",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "plews2012_nfor_hrv": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "d084f596dff6f75b",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "quer2021_detect": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "f436aeafd8c2f3a4",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "quer2022_vax_rhr": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "f9dddac8cbf2b8c9",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "radin2020_ili_fitbit": {
+   "audited": "2026-12-29",
+   "deterministic": true,
+   "entry_hash": "6fdf9a6f67587b06",
+   "grok": false,
+   "pubmed": true,
+   "reasons": [
+    "L3 timescale_ok"
+   ],
+   "source": true,
+   "status": "needs_review"
+  },
+  "radin2021_covid_recovery": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "2cd4f85f6881701b",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "recover2026_longcovid": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "38cba6d2d82a11b3",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "risch2022_covigapp": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "3585d311b93391af",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "ruijgt2026_longcovid_hrv": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "ac152c96a13c2593",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "sen2021_interns_sleep": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "d38c58f744b52fbf",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "shandhi2022_covidentify": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "db08102ef3d416d4",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "sharma2026_ra_flare": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "9e641b55ec50d229",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "smarr2020_oura_temp": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "34f3251b1c1fbc6a",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "smartwatch_spo2_2023": {
+   "audited": "2026-12-29",
+   "deterministic": true,
+   "entry_hash": "72b7721388f7fa5d",
+   "grok": false,
+   "pubmed": true,
+   "reasons": [
+    "L3 evidence_type_ok"
+   ],
+   "source": true,
+   "status": "needs_review"
+  },
+  "stens2023_steps_cvd": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "0efce04c95499c8c",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "vazquez2026_seasonal_sleep": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "9d4e1bbe48f3aa64",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  },
+  "windred2024_sri": {
+   "audited": "2026-12-29",
+   "badge": "Verified: PubMed \u00b7 source \u00b7 Grok",
+   "deterministic": true,
+   "entry_hash": "c5e8c347f7ad90e2",
+   "grok": true,
+   "pubmed": true,
+   "source": true,
+   "status": "verified"
+  }
+ }
+}

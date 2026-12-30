@@ -21,6 +21,8 @@ public struct LabReport: Codable, Equatable, Sendable {
     public var stretches: [Stretch]
     /// Weeks-to-months drifts compared with long-term studies (schema v2; nil in v1 reports).
     public var slowTrends: SlowTrends?
+    /// Run manifest short id and the data-integrity result (schema v2; nil in v1 reports).
+    public var manifest: Manifest?
 
     enum CodingKeys: String, CodingKey {
         case schemaVersion = "schema_version"
@@ -30,6 +32,7 @@ public struct LabReport: Codable, Equatable, Sendable {
         case watchTier = "watch_tier"
         case stretches
         case slowTrends = "slow_trends"
+        case manifest
     }
 
     public var generatedDate: Date? {
@@ -283,6 +286,25 @@ public struct LabReport: Codable, Equatable, Sendable {
 // MARK: - Slow trends (schema v2)
 
 extension LabReport {
+    public struct Manifest: Codable, Equatable, Sendable {
+        public var id: String
+        public var integrity: String
+        public var integrityLine: String
+        public var codeCommit: String?
+        public var auditFile: String?
+
+        enum CodingKeys: String, CodingKey {
+            case id, integrity
+            case integrityLine = "integrity_line"
+            case codeCommit = "code_commit"
+            case auditFile = "audit_file"
+        }
+
+        public var integrityPassed: Bool { integrity == "pass" || integrity == "warn" }
+        /// e.g. "Run bbbbbbbb · Integrity warn"
+        public var shortLine: String { "Run \(id.prefix(8)) · Integrity \(integrity)" }
+    }
+
     public struct SlowTrends: Codable, Equatable, Sendable {
         public var threshold: Double
         public var falseMatchRate: Double?

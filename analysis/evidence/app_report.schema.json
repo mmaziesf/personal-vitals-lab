@@ -245,6 +245,43 @@
           }
         }
       }
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "integrity",
+        "integrity_line"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "integrity": {
+          "enum": [
+            "pass",
+            "warn",
+            "fail",
+            "not_run"
+          ]
+        },
+        "integrity_line": {
+          "type": "string"
+        },
+        "code_commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "audit_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
     }
   },
   "$defs": {

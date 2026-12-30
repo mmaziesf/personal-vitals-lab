@@ -56,6 +56,7 @@ SIGNAL_PLAIN = {
     "hrv_amplitude": "HRV day-night rhythm",
     "dipping": "Night heart-rate dipping",
     "sri": "Sleep regularity",
+    "sleep_offset_sd": "Wake-time variability",
     "act_amp": "Day-night activity contrast",
     "hrv_mesor": "HRV daily average (rhythm fit)",
 }
@@ -205,6 +206,17 @@ def build_slow_trends(tr: dict, by_id: dict) -> dict:
             "current": cur, "episodes": eps}
 
 
+def report_manifest(trends: dict | None, matches: dict) -> dict:
+    """Short manifest for the phone: ids and the integrity line only (full manifests stay on the Jetson)."""
+    ms = [m for m in ((trends or {}).get("manifest"), matches.get("manifest")) if m]
+    status = [m["integrity"]["status"] for m in ms]
+    worst = "fail" if "fail" in status else "warn" if "warn" in status else "pass" if status else "not_run"
+    lines = [m["integrity"].get("line") for m in ms if m["integrity"].get("line")]
+    return {"id": "+".join(m["id"] for m in ms), "integrity": worst,
+            "integrity_line": lines[0] if lines else "Integrity not run",
+            "code_commit": (ms[0].get("code_commit") or "")[:12], "audit_file": (ms[0].get("audit") or {}).get("file")}
+
+
 def build_app_report(matches: dict, detector: dict | None = None, entries: list[dict] | None = None,
                      now: dt.datetime | None = None, trends: dict | None = None) -> dict:
     entries = entries if entries is not None else load_evidence()
@@ -252,6 +264,7 @@ def build_app_report(matches: dict, detector: dict | None = None, entries: list[
                        "plain": "Single unusual nights below the alert bar. Internal only; never an alert by itself."},
         "stretches": stretches,
         **({"slow_trends": build_slow_trends(trends, by_id)} if trends else {}),
+        **({"manifest": report_manifest(trends, matches)} if (trends or {}).get("manifest") or matches.get("manifest") else {}),
     }
 
 
