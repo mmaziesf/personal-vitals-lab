@@ -31,7 +31,7 @@ def token() -> str:
                       key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"})
 
 
-def get(path: str, **params) -> dict:
+def get(path: str, _optional: bool = False, **params) -> dict:
     url = API + path + ("?" + urllib.parse.urlencode(params) if params else "")
     req = urllib.request.Request(url, headers={"Authorization": "Bearer " + token()})
     for k in range(4):
@@ -41,6 +41,8 @@ def get(path: str, **params) -> dict:
             if e.code in (429, 500, 502, 503) and k < 3:
                 time.sleep(10 * (k + 1))
                 continue
+            if _optional and e.code in (403, 404):
+                return {"_unavailable": e.code}
             raise SystemExit(f"ASC API {e.code} on {path}")
     return {}
 
@@ -103,7 +105,20 @@ def main() -> int:
         fails.append("export compliance missing")
 
     groups = get(f"/v1/apps/{app_id}/betaGroups", limit=50)["data"]
-    with_build = {g["id"] for g in get(f"/v1/builds/{build['id']}/betaGroups", limit=50).get("data", [])}
+    # The build->betaGroups relationship needs a higher key role; fall back to each group's build list.
+    rel = get(f"/v1/builds/{build['id']}/betaGroups", _optional=True, limit=50)
+    if "_unavailable" not in rel:
+        with_build = {g["id"] for g in rel.get("data", [])}
+    else:
+        with_build = set()
+        for g in groups:
+            if g["attributes"].get("hasAccessToAllBuilds"):
+                continue
+            gb = get(f"/v1/betaGroups/{g['id']}/relationships/builds", _optional=True, limit=200)
+            if "_unavailable" in gb:
+                notes.append(f"build list of group {g['attributes'].get('name')} not readable ({gb['_unavailable']})")
+            elif build["id"] in {b["id"] for b in gb.get("data", [])}:
+                with_build.add(g["id"])
     access, emails = [], []
     for g in groups:
         ga = g["attributes"]

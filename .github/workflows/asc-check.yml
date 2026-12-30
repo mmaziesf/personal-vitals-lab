@@ -1,0 +1,36 @@
+name: ASC check
+
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Build number to check (no upload)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  asc-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: App Store Connect end-to-end check (VALID, beta testing, tester access)
+        env:
+          APP_STORE_CONNECT_API_KEY_P8_B64: ${{ secrets.APP_STORE_CONNECT_API_KEY_P8_B64 }}
+          ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          ASC_TESTER_EMAIL: ${{ secrets.ASC_TESTER_EMAIL }}
+          BUILD: ${{ inputs.build }}
+        run: |
+          set -euo pipefail
+          umask 077
+          KEY="$RUNNER_TEMP/AuthKey.p8"
+          printf '%s' "$APP_STORE_CONNECT_API_KEY_P8_B64" | base64 -d > "$KEY"
+          python3 -m venv "$RUNNER_TEMP/ascvenv"
+          "$RUNNER_TEMP/ascvenv/bin/pip" install -q pyjwt cryptography
+          ASC_KEY_PATH="$KEY" "$RUNNER_TEMP/ascvenv/bin/python" scripts/asc_check.py \
+            --bundle-id dev.personalvitals.lab --build "$BUILD" --timeout-min 10 | tee "$RUNNER_TEMP/asc.txt"
+          rm -f "$KEY"
+          { echo "### App Store Connect check (build $BUILD)"; sed 's/^/    /' "$RUNNER_TEMP/asc.txt"; } >> "$GITHUB_STEP_SUMMARY"
