@@ -46,6 +46,12 @@ public struct EvidenceLibrary: Codable, Equatable, Sendable {
         public var appliesToAppleWatch: Bool?
         public var matchable: Bool
         public var citation: Citation
+        /// prediction / within_person_change / cross_sectional_association (nil in older bundles).
+        public var evidenceType: String?
+        public var evidenceTypePlain: String?
+        /// acute (days) or chronic (weeks to months).
+        public var timescale: String?
+        public var timescalePlain: String?
 
         enum CodingKeys: String, CodingKey {
             case id
@@ -55,7 +61,13 @@ public struct EvidenceLibrary: Codable, Equatable, Sendable {
             case grade, strength, result, notes
             case appliesToAppleWatch = "applies_to_apple_watch"
             case matchable, citation
+            case evidenceType = "evidence_type"
+            case evidenceTypePlain = "evidence_type_plain"
+            case timescale
+            case timescalePlain = "timescale_plain"
         }
+
+        public var isAssociationOnly: Bool { evidenceType == "cross_sectional_association" }
 
         /// e.g. "Oura users; 73 PCR-confirmed for training · n=63,153"
         public var populationText: String? {

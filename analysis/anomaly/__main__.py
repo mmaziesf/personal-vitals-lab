@@ -90,7 +90,25 @@ def main(argv: list[str] | None = None) -> int:
     em.add_argument("--random-windows", type=int, default=200)
     em.add_argument("--watch-pct", type=float, default=None)
     em.add_argument("--timezone", default="America/Los_Angeles")
+    st = sub.add_parser("slow-trend", help="Weeks-to-months drifts vs chronic evidence entries (resemblance, not diagnosis)")
+    st.add_argument("--export", required=True, type=Path)
+    st.add_argument("--gym", type=Path, default=None)
+    st.add_argument("--travel", type=Path, default=None)
+    st.add_argument("--out-root", required=True, type=Path, help="Folder that gets slow-trend-<ts>/")
+    st.add_argument("--random-windows", type=int, default=200)
+    st.add_argument("--timezone", default="America/Los_Angeles")
     args = parser.parse_args(argv)
+    if args.command == "slow-trend":
+        from analysis.evidence.trends import run_slow_trend_cli
+
+        res = run_slow_trend_cli(args.export, args.out_root, gym_csv=args.gym, travel_csv=args.travel,
+                                 tz=args.timezone, n_random=args.random_windows)
+        cal = res["calibration"]
+        cur = [r for r in res["current"] if r["matched"]]
+        print(f"slow-trend: threshold {res['threshold']} false-match {cal['false_match_rate']} on {cal['n']}; "
+              f"episodes {len(res['episodes'])}; current windows matched {len(cur)}/{len(res['current'])}; "
+              f"out {res['out_dir']}")
+        return 0
     if args.command == "evidence-match":
         from analysis.evidence.matcher import run_evidence_match
 

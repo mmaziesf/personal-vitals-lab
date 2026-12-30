@@ -21,6 +21,7 @@ def main(argv: list[str] | None = None) -> int:
     ar.add_argument("--out", required=True, type=Path, help="Output .json (written with mode 0600)")
     ar.add_argument("--detector-report", type=Path, default=None,
                     help="Optional v4 report folder (run_v4.json) for the detector settings")
+    ar.add_argument("--trend-dir", type=Path, default=None, help="Optional slow-trend-<ts>/ folder with trends.json")
     lb = sub.add_parser("library", help="Regenerate Apps/iOS/Resources/evidence.json from evidence.yaml")
     lb.add_argument("--check", action="store_true", help="Exit 1 if the bundled copy is out of date")
     lb.add_argument("--out", type=Path, default=None)
@@ -39,14 +40,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "app-report":
         from .app_report import validate, write_app_report
 
-        rep = write_app_report(args.match_dir, args.out, args.detector_report)
+        rep = write_app_report(args.match_dir, args.out, args.detector_report, args.trend_dir)
         errs = validate(rep)
         if errs:
             print("app-report: schema errors: " + "; ".join(errs[:5]), file=sys.stderr)
             return 1
         matched = sum(1 for s in rep["stretches"] if s["top_match"])
         print(f"app-report: {len(rep['stretches'])} stretches, {matched} with a research resemblance; "
-              f"threshold {rep['matching']['threshold']}; out {args.out} (0600)")
+              f"threshold {rep['matching']['threshold']}; slow-trend episodes "
+              f"{len((rep.get('slow_trends') or {}).get('episodes', []))}; out {args.out} (0600)")
         return 0
     return 2
 

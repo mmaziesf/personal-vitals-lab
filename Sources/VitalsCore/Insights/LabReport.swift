@@ -6,7 +6,9 @@ import Foundation
 /// The file holds stretch dates, directions and citations; never daily values or raw samples.
 /// Schema: analysis/evidence/app_report.schema.json.
 public struct LabReport: Codable, Equatable, Sendable {
-    public static let supportedSchemaVersion = 1
+    /// Newest version this build writes and understands; v1 reports (no slow trends) still load.
+    public static let supportedSchemaVersion = 2
+    public static let supportedSchemaVersions = 1...2
     public static let disclaimer = "Research resemblance only, for personal experiments. Not a diagnosis or medical advice."
 
     public var schemaVersion: Int
@@ -17,6 +19,8 @@ public struct LabReport: Codable, Equatable, Sendable {
     public var matching: Matching
     public var watchTier: WatchTier
     public var stretches: [Stretch]
+    /// Weeks-to-months drifts compared with long-term studies (schema v2; nil in v1 reports).
+    public var slowTrends: SlowTrends?
 
     enum CodingKeys: String, CodingKey {
         case schemaVersion = "schema_version"
@@ -25,6 +29,7 @@ public struct LabReport: Codable, Equatable, Sendable {
         case disclaimer, detector, matching
         case watchTier = "watch_tier"
         case stretches
+        case slowTrends = "slow_trends"
     }
 
     public var generatedDate: Date? {
@@ -42,7 +47,7 @@ public struct LabReport: Codable, Equatable, Sendable {
         } catch let error as DecodingError {
             throw LabReportError.unreadable(Self.describe(error))
         }
-        guard report.schemaVersion == supportedSchemaVersion else {
+        guard supportedSchemaVersions.contains(report.schemaVersion) else {
             throw LabReportError.unsupportedVersion(report.schemaVersion)
         }
         return report
@@ -195,6 +200,8 @@ public struct LabReport: Codable, Equatable, Sendable {
         public var appliesToAppleWatch: Bool?
         public var grade: String?
         public var note: String?
+        public var evidenceType: String?
+        public var timescale: String?
 
         enum CodingKeys: String, CodingKey {
             case authors
@@ -202,6 +209,8 @@ public struct LabReport: Codable, Equatable, Sendable {
             case year, title, venue, doi, url, n, population, device
             case appliesToAppleWatch = "applies_to_apple_watch"
             case grade, note
+            case evidenceType = "evidence_type"
+            case timescale
         }
 
         /// e.g. "Mason et al., 2022 · Sci Rep · n=63,153"
@@ -268,6 +277,149 @@ public struct LabReport: Codable, Equatable, Sendable {
         let parts = text.split(separator: "-").compactMap { Int($0) }
         guard parts.count == 3 else { return nil }
         return calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
+    }
+}
+
+// MARK: - Slow trends (schema v2)
+
+extension LabReport {
+    public struct SlowTrends: Codable, Equatable, Sendable {
+        public var threshold: Double
+        public var falseMatchRate: Double?
+        public var randomWindows: Int?
+        public var chronicEntries: Int?
+        public var baselineDays: Int?
+        public var windowWeeks: [Int]
+        public var plain: String
+        public var current: [TrendWindow]
+        public var episodes: [TrendEpisode]
+
+        enum CodingKeys: String, CodingKey {
+            case threshold
+            case falseMatchRate = "false_match_rate"
+            case randomWindows = "random_windows"
+            case chronicEntries = "chronic_entries"
+            case baselineDays = "baseline_days"
+            case windowWeeks = "window_weeks"
+            case plain, current, episodes
+        }
+
+        public var currentMatches: [TrendWindow] { current.filter { $0.topMatch != nil } }
+    }
+
+    public struct TrendSignal: Codable, Equatable, Sendable, Identifiable {
+        public var signal: String
+        public var label: String
+        public var direction: TrendDirection
+        public var shiftSD: Double
+        public var change: Double
+        public var unit: String?
+        public var slopePerWeek: Double
+        public var id: String { signal }
+
+        enum CodingKeys: String, CodingKey {
+            case signal, label, direction
+            case shiftSD = "shift_sd"
+            case change, unit
+            case slopePerWeek = "slope_per_week"
+        }
+
+        /// e.g. "Resting heart rate up 2.5 bpm (1.1 SD)"
+        public var text: String {
+            let amount = abs(change)
+            let value = amount >= 100 ? String(Int(amount.rounded())) : String(format: "%.1f", amount)
+            let unitText = unit.map { " \($0 == "degC" ? "°C" : $0)" } ?? ""
+            return "\(label) \(direction.word) \(value)\(unitText) (\(String(format: "%.1f", abs(shiftSD))) SD)"
+        }
+    }
+
+    public struct TrendMatch: Codable, Equatable, Sendable {
+        public var evidenceID: String
+        public var conditionClass: String
+        public var labelPlain: String
+        public var similarity: Double
+        public var evidenceType: String?
+        public var evidenceTypePlain: String
+        public var agreeing: [Signal]
+        public var disagreeing: [Signal]
+        public var citation: Citation
+
+        enum CodingKeys: String, CodingKey {
+            case evidenceID = "evidence_id"
+            case conditionClass = "condition_class"
+            case labelPlain = "label_plain"
+            case similarity
+            case evidenceType = "evidence_type"
+            case evidenceTypePlain = "evidence_type_plain"
+            case agreeing, disagreeing, citation
+        }
+
+        /// Cross-sectional studies compare groups of people; they say nothing about timing.
+        public var isAssociationOnly: Bool { evidenceType == "cross_sectional_association" }
+    }
+
+    public struct TrendConfounders: Codable, Equatable, Sendable {
+        public var season: String
+        public var quarter: String
+        public var gymPerWeek: Double?
+        public var gymPerWeekBefore: Double?
+        public var travelDaysAway: Int?
+
+        enum CodingKeys: String, CodingKey {
+            case season, quarter
+            case gymPerWeek = "gym_per_week"
+            case gymPerWeekBefore = "gym_per_week_before"
+            case travelDaysAway = "travel_days_away"
+        }
+
+        public var chips: [String] {
+            var out = ["\(season.prefix(1).uppercased())\(season.dropFirst()) · \(quarter)"]
+            if let gym = gymPerWeek {
+                let before = gymPerWeekBefore.map { String(format: " (was %.1f)", $0) } ?? ""
+                out.append(String(format: "Gym %.1f/wk", gym) + before)
+            }
+            if let travel = travelDaysAway, travel > 0 { out.append("Travel \(travel) days") }
+            return out
+        }
+    }
+
+    public struct TrendWindow: Codable, Equatable, Sendable, Identifiable {
+        public var weeks: Int
+        public var start: String
+        public var end: String
+        public var drifting: [TrendSignal]
+        public var topMatch: TrendMatch?
+        public var bestSimilarity: Double?
+        public var confounders: TrendConfounders
+        public var changepoints: [String]
+        public var id: Int { weeks }
+
+        enum CodingKeys: String, CodingKey {
+            case weeks, start, end, drifting
+            case topMatch = "top_match"
+            case bestSimilarity = "best_similarity"
+            case confounders, changepoints
+        }
+    }
+
+    public struct TrendEpisode: Codable, Equatable, Sendable, Identifiable {
+        public var start: String
+        public var end: String
+        public var weeksWindow: Int
+        public var similarity: Double
+        public var drifting: [TrendSignal]
+        public var topMatch: TrendMatch?
+        public var confounders: TrendConfounders
+        public var changepoints: [String]
+        public var id: String { "\(start)|\(end)" }
+
+        enum CodingKeys: String, CodingKey {
+            case start, end
+            case weeksWindow = "weeks_window"
+            case similarity, drifting
+            case topMatch = "top_match"
+            case confounders, changepoints
+        }
     }
 }
 

@@ -210,7 +210,7 @@ def describe(entry: dict) -> str:
 
 def match_window(df: pd.DataFrame, w: Window, entries: list[dict], threshold: float,
                  exclude: np.ndarray | None = None, top: int = 3) -> dict:
-    episodic = [e for e in entries if e.get("episodic", True)]
+    episodic = [e for e in entries if e.get("episodic", True) and e.get("timescale", "acute") == "acute"]
     sigs = signal_names(episodic)
     base = baseline_stats(df, w.start, sigs, exclude)
     deltas = phase_deltas(df, w, base)
@@ -409,7 +409,7 @@ def run_evidence_match(export_path: Path, report_dir: Path, out_root: Path, gym_
     by_id = {e["id"]: e for e in entries}
     cited = sorted({m["id"] for r in rows for m in r["matches"]})
     res = {"generated": dt.datetime.now().isoformat(timespec="seconds"), "n_entries": len(entries),
-           "n_episodic": sum(1 for e in entries if e.get("episodic", True)), "calibration": cal,
+           "n_episodic": sum(1 for e in entries if e.get("episodic", True) and e.get("timescale", "acute") == "acute"), "calibration": cal,
            "stretches": rows, "watch": {"pct": watch_pct, "n": len(wrows), "matched": sum(1 for r in wrows if r["matches"]),
                                         "classes": classes, "rows": wrows},
            "entries_cited": [f"{by_id[i]['citation']['authors']} ({by_id[i]['citation']['year']}). "

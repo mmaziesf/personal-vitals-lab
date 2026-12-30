@@ -48,19 +48,56 @@ def synthetic_matches() -> dict:
             "entries_cited": []}
 
 
-def build() -> dict:
+def synthetic_trends() -> dict:
+    sig = lambda n, d, a: {"signal": n, "direction": d, "z": -1.3 if d == "down" else 1.1, "native": 0.5, "agreement": a,
+                           "plausibility": 1.0}
+    m = {"id": "recover2026_longcovid", "condition_class": "long_covid_post_viral", "similarity": 0.66, "present": 3,
+         "n_signals": 3, "grade": "A", "evidence_type": "cross_sectional_association",
+         "signals": [sig("hrv_sdnn_night", "down", 1.0), sig("resting_hr", "up", 1.0), sig("steps", "down", -0.2)]}
+    drift = lambda n, z, nat, sl: {"signal": n, "z": z, "native": nat, "slope_week": sl, "direction": "up" if z > 0 else "down"}
+    conf = {"season": "winter", "quarter": "2030-Q1", "gym_per_week": 1.5, "gym_per_week_before": 3.0, "travel_days_away": 4}
+    cur = lambda w, matched: {"weeks": w, "start": "2030-01-01", "end": "2030-03-01",
+                              "drifts": [drift("resting_hr", 1.1, 2.5, 0.21), drift("hrv_sdnn_night", -1.3, -6.0, -0.5)],
+                              "all_signals": {}, "top_match": m, "matched": matched, "confounders": conf,
+                              "changepoints": ["2030-01-20"]}
+    return {"calibration": {"threshold": 0.61, "p95": 0.61, "n": 200, "false_match_rate": 0.05, "floor": 0.5},
+            "threshold": 0.61, "n_chronic_entries": 29, "window_weeks": [4, 8, 12], "baseline_days": 180,
+            "current": [cur(4, False), cur(8, True), cur(12, True)],
+            "episodes": [{"start": "2029-06-01", "end": "2029-07-20", "peak": "2029-07-06", "weeks_window": 8,
+                          "similarity": 0.7, "top_match": m, "n_points": 4,
+                          "drifts": [drift("steps", -0.9, -1500.0, -120.0)],
+                          "confounders": dict(conf, season="summer", quarter="2029-Q3", travel_days_away=None),
+                          "changepoints": []}]}
+
+
+def build(trends: bool = True) -> dict:
     return app_report.build_app_report(synthetic_matches(), {"operating_point": "kofn_k2|p91|x0.5|L10|W30",
-                                                             "scored_nights": 400}, now=NOW)
+                                                             "scored_nights": 400}, now=NOW,
+                                       trends=synthetic_trends() if trends else None)
 
 
 class AppReportTests(unittest.TestCase):
     def test_validates_against_schema(self):
         self.assertEqual(app_report.validate(build()), [])
 
+    def test_v2_slow_trends_and_v1_compat(self):
+        rep = build()
+        self.assertEqual(rep["schema_version"], 2)
+        st = rep["slow_trends"]
+        self.assertIsNone(st["current"][0]["top_match"])          # below threshold: no match shown
+        self.assertEqual(st["current"][1]["top_match"]["evidence_id"], "recover2026_longcovid")
+        self.assertEqual(st["current"][1]["top_match"]["evidence_type"], "cross_sectional_association")
+        self.assertEqual([s["signal"] for s in st["current"][1]["top_match"]["disagreeing"]], ["steps"])
+        self.assertEqual(st["episodes"][0]["confounders"]["season"], "summer")
+        old = build(trends=False)
+        self.assertNotIn("slow_trends", old)
+        old["schema_version"] = 1
+        self.assertEqual(app_report.validate(old), [])
+
     def test_schema_rejects_extra_keys_and_bad_version(self):
         rep = build()
         rep["stretches"][0]["daily_values"] = [1, 2, 3]
-        rep["schema_version"] = 2
+        rep["schema_version"] = 3
         errs = app_report.validate(rep)
         self.assertTrue(any("daily_values" in e for e in errs))
         self.assertTrue(any("schema_version" in e for e in errs))

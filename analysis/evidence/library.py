@@ -27,13 +27,25 @@ GROUPS = [
     ("covid19", "COVID-19"),
     ("influenza", "Flu"),
     ("viral_respiratory_infection", "Other infections"),
-    ("inflammation_autoimmune_flare", "Inflammation / flare"),
+    ("inflammation_autoimmune_flare", "Autoimmune / inflammatory flare"),
+    ("systemic_inflammation", "Low-grade inflammation"),
+    ("long_covid_post_viral", "Long COVID / post-viral"),
     ("vaccination_response", "Vaccination"),
     ("alcohol", "Alcohol"),
     ("overtraining_illness_load", "Overtraining"),
     ("sleep_circadian_disruption", "Sleep / circadian"),
+    ("sleep_disordered_breathing", "Sleep breathing"),
+    ("metabolic_risk", "Metabolic"),
+    ("mood_depression", "Mood"),
+    ("cardiovascular_risk", "Heart and fitness (long-term)"),
     ("cardiovascular_rhythm", "Heart rhythm"),
 ]
+EVIDENCE_TYPE_PLAIN = {
+    "prediction": "Prediction: the signal forecast or detected the outcome in the study",
+    "within_person_change": "Within-person change: the same people's signals moved around the event",
+    "cross_sectional_association": "Association only: people with the condition differed on average; no timing or cause",
+}
+TIMESCALE_PLAIN = {"acute": "Days", "chronic": "Weeks to months"}
 SIGNAL_LABEL = {
     "resting_hr": "Resting heart rate",
     "night_hr": "Heart rate during sleep",
@@ -52,6 +64,10 @@ SIGNAL_LABEL = {
     "dipping": "Night heart-rate dipping",
     "sri": "Sleep regularity",
     "irregular_rhythm_notification": "Irregular rhythm notifications",
+    "act_amp": "Day-night activity contrast",
+    "vo2max": "Cardio fitness (VO2max)",
+    "breathing_disturbances": "Breathing disturbances",
+    "spo2_night_min": "Lowest blood oxygen during sleep",
 }
 VERB = {"up": "rose", "down": "fell", "either": "changed"}
 VERB_OVERRIDE = {("irregular_rhythm_notification", "up"): "were sent"}
@@ -59,6 +75,9 @@ STRENGTH = {"A": "strong", "B": "moderate", "C": "early"}
 ANCHOR = {"symptom_onset": "symptoms", "test": "the test", "diagnosis": "diagnosis", "dose": "the vaccine dose",
           "exposure": "drinking"}
 EVENT_BY_CLASS = {"influenza": "flu-like illness", "inflammation_autoimmune_flare": "a flare",
+                  "systemic_inflammation": "the measurement", "long_covid_post_viral": "the measurement",
+                  "metabolic_risk": "the measurement", "mood_depression": "the episode",
+                  "cardiovascular_risk": "the measurement", "sleep_disordered_breathing": "the measurement",
                   "overtraining_illness_load": "overreaching", "sleep_circadian_disruption": "travel"}
 
 
@@ -141,6 +160,14 @@ def last_updated() -> str | None:
     return dates[-1] if dates else None
 
 
+def matchable(e: dict) -> bool:
+    """Acute entries feed the stretch matcher; chronic entries with a computed signal feed slow trends."""
+    from .schema import UNCOMPUTED_FEATURES
+    if e.get("timescale") == "chronic":
+        return any(s["name"] not in UNCOMPUTED_FEATURES for s in e.get("signals", []))
+    return bool(e.get("episodic", True))
+
+
 def build_library(entries: list[dict] | None = None) -> dict:
     entries = entries if entries is not None else load_evidence()
     titles = dict(GROUPS)
@@ -162,8 +189,10 @@ def build_library(entries: list[dict] | None = None) -> dict:
             "population": p.get("description"), "n": p.get("n") if isinstance(p.get("n"), int) else None,
             "device": e.get("device"), "study_type": e.get("study_type"),
             "grade": e["evidence_grade"], "strength": STRENGTH[e["evidence_grade"]],
+            "evidence_type": e["evidence_type"], "evidence_type_plain": EVIDENCE_TYPE_PLAIN[e["evidence_type"]],
+            "timescale": e["timescale"], "timescale_plain": TIMESCALE_PLAIN[e["timescale"]],
             "result": perf.get("other"), "notes": e.get("notes"),
-            "applies_to_apple_watch": e.get("applies_to_apple_watch"), "matchable": bool(e.get("episodic", True)),
+            "applies_to_apple_watch": e.get("applies_to_apple_watch"), "matchable": matchable(e),
             "citation": {"authors": c["authors"], "first_author": str(c["authors"]).split(",")[0].split(" ")[0],
                          "year": int(c["year"]), "title": c.get("title"), "venue": c["venue"], "doi": doi,
                          "pmid": str(c["pmid"]) if c.get("pmid") else None,

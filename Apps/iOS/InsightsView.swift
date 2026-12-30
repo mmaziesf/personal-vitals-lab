@@ -184,6 +184,9 @@ struct InsightsView: View {
                     StretchCard(stretch: stretch, threshold: report.matching.threshold)
                 }
             }
+            if let trends = report.slowTrends {
+                SlowTrendSections(trends: trends)
+            }
             Section {
                 Button("Import a newer report") { importing = true }
                 Button("Delete report", role: .destructive) { confirmDelete = true }

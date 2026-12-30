@@ -16,7 +16,10 @@
   ],
   "properties": {
     "schema_version": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "generated_at": {
       "type": "string",
@@ -176,6 +179,71 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/stretch"
+      }
+    },
+    "slow_trends": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "threshold",
+        "false_match_rate",
+        "random_windows",
+        "chronic_entries",
+        "baseline_days",
+        "window_weeks",
+        "plain",
+        "current",
+        "episodes"
+      ],
+      "properties": {
+        "threshold": {
+          "type": "number"
+        },
+        "false_match_rate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "random_windows": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "chronic_entries": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "baseline_days": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "window_weeks": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "plain": {
+          "type": "string"
+        },
+        "current": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trend_window"
+          }
+        },
+        "episodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trend_episode"
+          }
+        }
       }
     }
   },
@@ -464,6 +532,255 @@
             "string",
             "null"
           ]
+        },
+        "evidence_type": {
+          "enum": [
+            "prediction",
+            "within_person_change",
+            "cross_sectional_association",
+            null
+          ]
+        },
+        "timescale": {
+          "enum": [
+            "acute",
+            "chronic",
+            null
+          ]
+        }
+      }
+    },
+    "trend_signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "signal",
+        "label",
+        "direction",
+        "shift_sd",
+        "change",
+        "unit",
+        "slope_per_week"
+      ],
+      "properties": {
+        "signal": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "up",
+            "down"
+          ]
+        },
+        "shift_sd": {
+          "type": "number",
+          "$comment": "median shift of the window vs the 180-day baseline, in baseline SDs (an aggregate, not a daily value)"
+        },
+        "change": {
+          "type": "number"
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slope_per_week": {
+          "type": "number"
+        }
+      }
+    },
+    "trend_match": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "condition_class",
+        "label_plain",
+        "similarity",
+        "evidence_type",
+        "evidence_type_plain",
+        "agreeing",
+        "disagreeing",
+        "citation"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string"
+        },
+        "condition_class": {
+          "type": "string"
+        },
+        "label_plain": {
+          "type": "string"
+        },
+        "similarity": {
+          "type": "number"
+        },
+        "evidence_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_type_plain": {
+          "type": "string"
+        },
+        "agreeing": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/signal"
+          }
+        },
+        "disagreeing": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/signal"
+          }
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        }
+      },
+      "$comment": "null when no drift reaches the threshold"
+    },
+    "trend_confounders": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "season",
+        "quarter"
+      ],
+      "properties": {
+        "season": {
+          "enum": [
+            "winter",
+            "spring",
+            "summer",
+            "fall"
+          ]
+        },
+        "quarter": {
+          "type": "string"
+        },
+        "gym_per_week": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gym_per_week_before": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "travel_days_away": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "trend_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "weeks",
+        "start",
+        "end",
+        "drifting",
+        "top_match",
+        "best_similarity",
+        "confounders",
+        "changepoints"
+      ],
+      "properties": {
+        "start": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        },
+        "drifting": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trend_signal"
+          }
+        },
+        "top_match": {
+          "$ref": "#/$defs/trend_match"
+        },
+        "confounders": {
+          "$ref": "#/$defs/trend_confounders"
+        },
+        "changepoints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "weeks": {
+          "type": "integer"
+        },
+        "best_similarity": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "trend_episode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "weeks_window",
+        "similarity",
+        "drifting",
+        "top_match",
+        "confounders",
+        "changepoints"
+      ],
+      "properties": {
+        "start": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        },
+        "drifting": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trend_signal"
+          }
+        },
+        "top_match": {
+          "$ref": "#/$defs/trend_match"
+        },
+        "confounders": {
+          "$ref": "#/$defs/trend_confounders"
+        },
+        "changepoints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "weeks_window": {
+          "type": "integer"
+        },
+        "similarity": {
+          "type": "number"
         }
       }
     }

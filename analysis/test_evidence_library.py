@@ -26,7 +26,10 @@ class EvidenceLibraryTests(unittest.TestCase):
         self.assertEqual(len(lib["entries"]), len(entries))
         self.assertEqual({e["id"] for e in lib["entries"]}, {e["id"] for e in entries})
         groups = {g["id"] for g in lib["groups"]}
-        self.assertEqual(len(groups), 9)
+        self.assertEqual(len(groups), len(library.GROUPS))
+        for e in lib["entries"]:
+            self.assertIn(e["evidence_type"], library.EVIDENCE_TYPE_PLAIN)
+            self.assertIn(e["timescale"], ("acute", "chronic"))
         for e in lib["entries"]:
             self.assertIn(e["condition_class"], groups)
             self.assertEqual(e["strength"], {"A": "strong", "B": "moderate", "C": "early"}[e["grade"]])

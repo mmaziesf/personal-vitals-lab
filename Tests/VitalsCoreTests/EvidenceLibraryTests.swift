@@ -16,16 +16,22 @@ final class EvidenceLibraryTests: XCTestCase {
 
     func testBundledLibraryDecodesAllEntries() throws {
         let library = try bundledLibrary()
-        XCTAssertEqual(library.entries.count, 26)
-        XCTAssertEqual(library.groups.map(\.title), ["COVID-19", "Flu", "Other infections", "Inflammation / flare",
-                                                    "Vaccination", "Alcohol", "Overtraining", "Sleep / circadian", "Heart rhythm"])
-        XCTAssertEqual(library.grouped().reduce(0) { $0 + $1.entries.count }, 26)
+        XCTAssertEqual(library.entries.count, 52)
+        XCTAssertEqual(library.groups.map(\.title), ["COVID-19", "Flu", "Other infections", "Autoimmune / inflammatory flare",
+                                                    "Low-grade inflammation", "Long COVID / post-viral", "Vaccination", "Alcohol",
+                                                    "Overtraining", "Sleep / circadian", "Sleep breathing", "Metabolic",
+                                                    "Mood", "Heart and fitness (long-term)", "Heart rhythm"])
+        XCTAssertEqual(library.grouped().reduce(0) { $0 + $1.entries.count }, 52)
         for entry in library.entries {
             XCTAssertTrue(["strong", "moderate", "early"].contains(entry.strength), entry.id)
             XCTAssertFalse(entry.signals.isEmpty, entry.id)
             XCTAssertNotNil(entry.citation.link, entry.id)
             XCTAssertFalse(entry.signals.contains { $0.direction == .unknown }, entry.id)
+            XCTAssertTrue(["prediction", "within_person_change", "cross_sectional_association"].contains(entry.evidenceType ?? ""), entry.id)
+            XCTAssertTrue(["acute", "chronic"].contains(entry.timescale ?? ""), entry.id)
+            XCTAssertNotNil(entry.evidenceTypePlain, entry.id)
         }
+        XCTAssertTrue(library.entries.contains { $0.isAssociationOnly })
         XCTAssertTrue(library.disclaimer.contains("Not a diagnosis"))
         XCTAssertTrue(library.updatedLine().hasPrefix("Last updated"))
         XCTAssertTrue(library.updatedLine().hasSuffix("refreshed weekly from PubMed after review"))

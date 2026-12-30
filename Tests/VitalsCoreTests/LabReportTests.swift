@@ -6,7 +6,7 @@ import XCTest
 /// analysis/evidence/fixtures/app_report_synthetic.json by analysis/test_evidence_app_report.py.
 let syntheticReportJSON = """
     {
-     "schema_version": 1,
+     "schema_version": 2,
      "generated_at": "2030-03-01T12:00:00Z",
      "source_generated": "2030-03-01T04:00:00",
      "disclaimer": "Research resemblance only, for personal experiments. Not a diagnosis or medical advice.",
@@ -105,7 +105,9 @@ let syntheticReportJSON = """
          "device": "Oura ring",
          "applies_to_apple_watch": true,
          "grade": "A",
-         "note": "Full multi-signal infection signature; ring temperature, not wrist."
+         "note": "Full multi-signal infection signature; ring temperature, not wrist.",
+         "evidence_type": "prediction",
+         "timescale": "acute"
         }
        },
        "confounders": {
@@ -145,7 +147,299 @@ let syntheticReportJSON = """
         "matched_classes": []
        }
       }
-     ]
+     ],
+     "slow_trends": {
+      "threshold": 0.61,
+      "false_match_rate": 0.05,
+      "random_windows": 200,
+      "chronic_entries": 29,
+      "baseline_days": 180,
+      "window_weeks": [
+       4,
+       8,
+       12
+      ],
+      "plain": "Weeks-to-months drifts against the 180 days before each window. A drift counts as resembling a study only at similarity 0.61 or more; 5% of 200 shuffled random windows reach that bar.",
+      "current": [
+       {
+        "weeks": 4,
+        "start": "2030-01-01",
+        "end": "2030-03-01",
+        "drifting": [
+         {
+          "signal": "resting_hr",
+          "label": "Resting heart rate",
+          "direction": "up",
+          "shift_sd": 1.1,
+          "change": 2.5,
+          "unit": "bpm",
+          "slope_per_week": 0.21
+         },
+         {
+          "signal": "hrv_sdnn_night",
+          "label": "HRV (SDNN) during sleep",
+          "direction": "down",
+          "shift_sd": -1.3,
+          "change": -6.0,
+          "unit": "ms",
+          "slope_per_week": -0.5
+         }
+        ],
+        "top_match": null,
+        "best_similarity": 0.66,
+        "confounders": {
+         "season": "winter",
+         "quarter": "2030-Q1",
+         "gym_per_week": 1.5,
+         "gym_per_week_before": 3.0,
+         "travel_days_away": 4
+        },
+        "changepoints": [
+         "2030-01-20"
+        ]
+       },
+       {
+        "weeks": 8,
+        "start": "2030-01-01",
+        "end": "2030-03-01",
+        "drifting": [
+         {
+          "signal": "resting_hr",
+          "label": "Resting heart rate",
+          "direction": "up",
+          "shift_sd": 1.1,
+          "change": 2.5,
+          "unit": "bpm",
+          "slope_per_week": 0.21
+         },
+         {
+          "signal": "hrv_sdnn_night",
+          "label": "HRV (SDNN) during sleep",
+          "direction": "down",
+          "shift_sd": -1.3,
+          "change": -6.0,
+          "unit": "ms",
+          "slope_per_week": -0.5
+         }
+        ],
+        "top_match": {
+         "evidence_id": "recover2026_longcovid",
+         "condition_class": "long_covid_post_viral",
+         "label_plain": "A drift seen after viral illness (long COVID) (Vogel 2026)",
+         "similarity": 0.66,
+         "evidence_type": "cross_sectional_association",
+         "evidence_type_plain": "Association only (group difference, no timing)",
+         "agreeing": [
+          {
+           "signal": "hrv_sdnn_night",
+           "label": "HRV (SDNN) during sleep",
+           "expected": "down",
+           "observed": "down"
+          },
+          {
+           "signal": "resting_hr",
+           "label": "Resting heart rate",
+           "expected": "up",
+           "observed": "up"
+          }
+         ],
+         "disagreeing": [
+          {
+           "signal": "steps",
+           "label": "Steps",
+           "expected": "down",
+           "observed": "down"
+          }
+         ],
+         "citation": {
+          "authors": "Vogel JM, Jenkins T, Cerda M, et al.",
+          "first_author": "Vogel",
+          "year": 2026,
+          "title": "Sustained Reduction in Cardiopulmonary Fitness in Long COVID: A Report from the RECOVER-adult Cohort Study.",
+          "venue": "JACC Adv",
+          "doi": "10.1016/j.jacadv.2026.102923",
+          "url": "https://doi.org/10.1016/j.jacadv.2026.102923",
+          "n": 1475,
+          "population": "Adults a median 21 months after SARS-CoV-2 infection; 498 with high Long COVID index",
+          "device": "Wearable (digital health substudy)",
+          "applies_to_apple_watch": true,
+          "grade": "A",
+          "note": "Group comparison; months-long levels, not days.",
+          "evidence_type": "cross_sectional_association",
+          "timescale": "chronic"
+         }
+        },
+        "best_similarity": 0.66,
+        "confounders": {
+         "season": "winter",
+         "quarter": "2030-Q1",
+         "gym_per_week": 1.5,
+         "gym_per_week_before": 3.0,
+         "travel_days_away": 4
+        },
+        "changepoints": [
+         "2030-01-20"
+        ]
+       },
+       {
+        "weeks": 12,
+        "start": "2030-01-01",
+        "end": "2030-03-01",
+        "drifting": [
+         {
+          "signal": "resting_hr",
+          "label": "Resting heart rate",
+          "direction": "up",
+          "shift_sd": 1.1,
+          "change": 2.5,
+          "unit": "bpm",
+          "slope_per_week": 0.21
+         },
+         {
+          "signal": "hrv_sdnn_night",
+          "label": "HRV (SDNN) during sleep",
+          "direction": "down",
+          "shift_sd": -1.3,
+          "change": -6.0,
+          "unit": "ms",
+          "slope_per_week": -0.5
+         }
+        ],
+        "top_match": {
+         "evidence_id": "recover2026_longcovid",
+         "condition_class": "long_covid_post_viral",
+         "label_plain": "A drift seen after viral illness (long COVID) (Vogel 2026)",
+         "similarity": 0.66,
+         "evidence_type": "cross_sectional_association",
+         "evidence_type_plain": "Association only (group difference, no timing)",
+         "agreeing": [
+          {
+           "signal": "hrv_sdnn_night",
+           "label": "HRV (SDNN) during sleep",
+           "expected": "down",
+           "observed": "down"
+          },
+          {
+           "signal": "resting_hr",
+           "label": "Resting heart rate",
+           "expected": "up",
+           "observed": "up"
+          }
+         ],
+         "disagreeing": [
+          {
+           "signal": "steps",
+           "label": "Steps",
+           "expected": "down",
+           "observed": "down"
+          }
+         ],
+         "citation": {
+          "authors": "Vogel JM, Jenkins T, Cerda M, et al.",
+          "first_author": "Vogel",
+          "year": 2026,
+          "title": "Sustained Reduction in Cardiopulmonary Fitness in Long COVID: A Report from the RECOVER-adult Cohort Study.",
+          "venue": "JACC Adv",
+          "doi": "10.1016/j.jacadv.2026.102923",
+          "url": "https://doi.org/10.1016/j.jacadv.2026.102923",
+          "n": 1475,
+          "population": "Adults a median 21 months after SARS-CoV-2 infection; 498 with high Long COVID index",
+          "device": "Wearable (digital health substudy)",
+          "applies_to_apple_watch": true,
+          "grade": "A",
+          "note": "Group comparison; months-long levels, not days.",
+          "evidence_type": "cross_sectional_association",
+          "timescale": "chronic"
+         }
+        },
+        "best_similarity": 0.66,
+        "confounders": {
+         "season": "winter",
+         "quarter": "2030-Q1",
+         "gym_per_week": 1.5,
+         "gym_per_week_before": 3.0,
+         "travel_days_away": 4
+        },
+        "changepoints": [
+         "2030-01-20"
+        ]
+       }
+      ],
+      "episodes": [
+       {
+        "start": "2029-06-01",
+        "end": "2029-07-20",
+        "weeks_window": 8,
+        "similarity": 0.7,
+        "drifting": [
+         {
+          "signal": "steps",
+          "label": "Steps",
+          "direction": "down",
+          "shift_sd": -0.9,
+          "change": -1500.0,
+          "unit": "steps/day",
+          "slope_per_week": -120.0
+         }
+        ],
+        "top_match": {
+         "evidence_id": "recover2026_longcovid",
+         "condition_class": "long_covid_post_viral",
+         "label_plain": "A drift seen after viral illness (long COVID) (Vogel 2026)",
+         "similarity": 0.66,
+         "evidence_type": "cross_sectional_association",
+         "evidence_type_plain": "Association only (group difference, no timing)",
+         "agreeing": [
+          {
+           "signal": "hrv_sdnn_night",
+           "label": "HRV (SDNN) during sleep",
+           "expected": "down",
+           "observed": "down"
+          },
+          {
+           "signal": "resting_hr",
+           "label": "Resting heart rate",
+           "expected": "up",
+           "observed": "up"
+          }
+         ],
+         "disagreeing": [
+          {
+           "signal": "steps",
+           "label": "Steps",
+           "expected": "down",
+           "observed": "down"
+          }
+         ],
+         "citation": {
+          "authors": "Vogel JM, Jenkins T, Cerda M, et al.",
+          "first_author": "Vogel",
+          "year": 2026,
+          "title": "Sustained Reduction in Cardiopulmonary Fitness in Long COVID: A Report from the RECOVER-adult Cohort Study.",
+          "venue": "JACC Adv",
+          "doi": "10.1016/j.jacadv.2026.102923",
+          "url": "https://doi.org/10.1016/j.jacadv.2026.102923",
+          "n": 1475,
+          "population": "Adults a median 21 months after SARS-CoV-2 infection; 498 with high Long COVID index",
+          "device": "Wearable (digital health substudy)",
+          "applies_to_apple_watch": true,
+          "grade": "A",
+          "note": "Group comparison; months-long levels, not days.",
+          "evidence_type": "cross_sectional_association",
+          "timescale": "chronic"
+         }
+        },
+        "confounders": {
+         "season": "summer",
+         "quarter": "2029-Q3",
+         "gym_per_week": 1.5,
+         "gym_per_week_before": 3.0,
+         "travel_days_away": null
+        },
+        "changepoints": []
+       }
+      ]
+     }
     }
     """
 
@@ -159,7 +453,7 @@ final class LabReportTests: XCTestCase {
 
     func testDecodesSyntheticFixture() throws {
         let report = try LabReport.decode(Data(syntheticReportJSON.utf8))
-        XCTAssertEqual(report.schemaVersion, 1)
+        XCTAssertEqual(report.schemaVersion, 2)
         XCTAssertEqual(report.stretches.count, 2)
         XCTAssertEqual(report.matchedCount, 1)
         XCTAssertEqual(report.matching.threshold, 0.724, accuracy: 1e-9)
@@ -191,10 +485,39 @@ final class LabReportTests: XCTestCase {
         XCTAssertEqual(second.confounders.chips, ["Gym in the last 2 days"])
     }
 
+    func testDecodesSlowTrends() throws {
+        let report = try LabReport.decode(Data(syntheticReportJSON.utf8))
+        let trends = try XCTUnwrap(report.slowTrends)
+        XCTAssertEqual(trends.threshold, 0.61, accuracy: 1e-9)
+        XCTAssertEqual(trends.falseMatchRate ?? 0, 0.05, accuracy: 1e-9)
+        XCTAssertEqual(trends.current.map(\.weeks), [4, 8, 12])
+        XCTAssertNil(trends.current[0].topMatch)
+        XCTAssertEqual(trends.currentMatches.count, 2)
+        let match = try XCTUnwrap(trends.current[1].topMatch)
+        XCTAssertEqual(match.evidenceID, "recover2026_longcovid")
+        XCTAssertTrue(match.isAssociationOnly)
+        XCTAssertEqual(match.disagreeing.map(\.signal), ["steps"])
+        XCTAssertEqual(trends.current[1].drifting.first?.direction, .up)
+        XCTAssertTrue(trends.current[1].drifting.first?.text.hasPrefix("Resting heart rate up 2.5 bpm") ?? false)
+        XCTAssertEqual(trends.current[1].confounders.chips, ["Winter · 2030-Q1", "Gym 1.5/wk (was 3.0)", "Travel 4 days"])
+        XCTAssertEqual(trends.episodes.count, 1)
+        XCTAssertEqual(trends.episodes[0].confounders.chips, ["Summer · 2029-Q3", "Gym 1.5/wk (was 3.0)"])
+    }
+
+    func testVersionOneReportStillLoads() throws {
+        var object = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(syntheticReportJSON.utf8)) as? [String: Any])
+        object["schema_version"] = 1
+        object.removeValue(forKey: "slow_trends")
+        let report = try LabReport.decode(try JSONSerialization.data(withJSONObject: object))
+        XCTAssertEqual(report.schemaVersion, 1)
+        XCTAssertNil(report.slowTrends)
+        XCTAssertEqual(report.stretches.count, 2)
+    }
+
     func testRejectsWrongVersionAndGarbage() {
-        let v2 = syntheticReportJSON.replacingOccurrences(of: "\"schema_version\": 1", with: "\"schema_version\": 2")
-        XCTAssertThrowsError(try LabReport.decode(Data(v2.utf8))) { error in
-            XCTAssertEqual(error as? LabReportError, .unsupportedVersion(2))
+        let v3 = syntheticReportJSON.replacingOccurrences(of: "\"schema_version\": 2", with: "\"schema_version\": 3")
+        XCTAssertThrowsError(try LabReport.decode(Data(v3.utf8))) { error in
+            XCTAssertEqual(error as? LabReportError, .unsupportedVersion(3))
         }
         XCTAssertThrowsError(try LabReport.decode(Data("{\"hello\": 1}".utf8)))
         XCTAssertThrowsError(try LabReport.decode(Data("not json".utf8)))

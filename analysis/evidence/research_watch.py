@@ -33,17 +33,29 @@ WEARABLE = ['wearable*[tiab]', 'smartwatch*[tiab]', '"smart watch"[tiab]', '"App
             'Oura[tiab]', 'WHOOP[tiab]', '"consumer wearable"[tiab]', '"wrist-worn"[tiab]', '"smart ring"[tiab]']
 SIGNAL = ['"resting heart rate"[tiab]', '"heart rate variability"[tiab]', '"respiratory rate"[tiab]',
           '"skin temperature"[tiab]', '"wrist temperature"[tiab]', '"body temperature"[tiab]', 'sleep[tiab]',
-          '"heart rate"[tiab]']
+          '"heart rate"[tiab]', '"step count"[tiab]', '"daily steps"[tiab]', '"oxygen saturation"[tiab]', 'SpO2[tiab]',
+          '"rest-activity"[tiab]', '"circadian rhythm"[tiab]', '"sleep regularity"[tiab]', 'VO2max[tiab]',
+          '"cardiorespiratory fitness"[tiab]']
 OUTCOME = ['infection*[tiab]', 'illness[tiab]', 'flare*[tiab]', '"early detection"[tiab]', 'presymptomatic[tiab]',
            'pre-symptomatic[tiab]', 'influenza[tiab]', 'COVID-19[tiab]', 'vaccin*[tiab]', 'alcohol[tiab]',
-           'overtraining[tiab]', 'inflammat*[tiab]', 'sepsis[tiab]']
+           'overtraining[tiab]', 'inflammat*[tiab]', 'sepsis[tiab]', '"C-reactive protein"[tiab]', 'interleukin-6[tiab]',
+           '"rheumatoid arthritis"[tiab]', 'lupus[tiab]', '"multiple sclerosis"[tiab]', '"inflammatory bowel"[tiab]',
+           '"long COVID"[tiab]', 'post-COVID[tiab]', '"chronic fatigue"[tiab]', '"myalgic encephalomyelitis"[tiab]',
+           'overreaching[tiab]', '"training load"[tiab]', '"sleep apnea"[tiab]', '"sleep apnoea"[tiab]',
+           '"sleep-disordered breathing"[tiab]', 'diabetes[tiab]', '"insulin resistance"[tiab]', 'prediabetes[tiab]',
+           'depress*[tiab]', '"mood disorder*"[tiab]', '"atrial fibrillation"[tiab]', '"cardiovascular disease"[tiab]',
+           'hypertension[tiab]']
 EXCLUDE = '(menstrua*[tiab] OR ovulation[tiab] OR pregnan*[tiab])'
 
 KEY = re.compile(r"(AUC|AUROC|area under|sensitivity|specificity|recall|precision|bpm|beats|ms\b|breaths|"
                  r"°C|degrees|days? (before|prior|earlier)|hours? (before|prior)|odds ratio|hazard ratio|"
                  r"\bn\s*=|participants|individuals|subjects)", re.I)
-SIG_WORDS = re.compile(r"resting heart rate|heart rate variability|HRV|respiratory rate|temperature|sleep|steps", re.I)
-OUT_WORDS = re.compile(r"infection|illness|flare|COVID|influenza|vaccin|alcohol|overtrain|inflamm|sepsis|presymptomatic|pre-symptomatic", re.I)
+SIG_WORDS = re.compile(r"resting heart rate|heart rate variability|HRV|respiratory rate|temperature|sleep|steps|"
+                       r"oxygen saturation|SpO2|rest-activity|circadian|VO2|fitness", re.I)
+OUT_WORDS = re.compile(r"infection|illness|flare|COVID|influenza|vaccin|alcohol|overtrain|overreach|inflamm|sepsis|"
+                       r"presymptomatic|pre-symptomatic|C-reactive|interleukin|arthritis|lupus|sclerosis|bowel|"
+                       r"fatigue|encephalomyelitis|apnea|apnoea|diabet|insulin|depress|mood|atrial fibrillation|"
+                       r"cardiovascular|hypertension", re.I)
 
 
 def build_query() -> str:
@@ -174,8 +186,10 @@ def dedupe(recs: list[dict], known: set[str]) -> list[dict]:
 def europepmc(http: Http, days: int, limit: int) -> list[dict]:
     start = (dt.date.today() - dt.timedelta(days=days)).isoformat()
     q = ('(wearable OR smartwatch OR "Apple Watch" OR Fitbit OR Oura OR WHOOP) AND ("resting heart rate" OR '
-         '"heart rate variability" OR "respiratory rate" OR "skin temperature") AND (infection OR illness OR flare OR '
-         f'"early detection") AND FIRST_PDATE:[{start} TO {dt.date.today().isoformat()}] AND SRC:MED')
+         '"heart rate variability" OR "respiratory rate" OR "skin temperature" OR "oxygen saturation" OR steps OR '
+         '"sleep regularity" OR "rest-activity") AND (infection OR illness OR flare OR "early detection" OR '
+         '"C-reactive protein" OR "long COVID" OR "sleep apnea" OR diabetes OR depression OR overtraining OR '
+         f'"atrial fibrillation" OR "cardiovascular disease") AND FIRST_PDATE:[{start} TO {dt.date.today().isoformat()}] AND SRC:MED')
     url = EUROPEPMC + "?" + urllib.parse.urlencode({"query": q, "format": "json", "resultType": "core", "pageSize": limit})
     data = json.loads(http.get(url))
     recs = []

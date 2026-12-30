@@ -20,7 +20,7 @@ from pathlib import Path
 
 from .schema import load_evidence
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2  # v2 adds slow_trends and citation evidence_type/timescale; v1 files stay readable
 SCHEMA_PATH = Path(__file__).resolve().parent / "app_report.schema.json"
 DISCLAIMER = "Research resemblance only, for personal experiments. Not a diagnosis or medical advice."
 
@@ -34,6 +34,12 @@ CLASS_PLAIN = {
     "overtraining_illness_load": "a pattern seen with heavy training load",
     "inflammation_autoimmune_flare": "a pattern seen before inflammatory flares",
     "cardiovascular_rhythm": "a heart-rhythm pattern",
+    "systemic_inflammation": "a drift seen with low-grade inflammation",
+    "long_covid_post_viral": "a drift seen after viral illness (long COVID)",
+    "sleep_disordered_breathing": "a sleep-breathing pattern",
+    "metabolic_risk": "a drift linked to metabolic risk",
+    "mood_depression": "a rhythm drift linked to low mood",
+    "cardiovascular_risk": "a drift linked to long-term heart and fitness risk",
 }
 SIGNAL_PLAIN = {
     "resting_hr": "Resting heart rate",
@@ -50,6 +56,8 @@ SIGNAL_PLAIN = {
     "hrv_amplitude": "HRV day-night rhythm",
     "dipping": "Night heart-rate dipping",
     "sri": "Sleep regularity",
+    "act_amp": "Day-night activity contrast",
+    "hrv_mesor": "HRV daily average (rhythm fit)",
 }
 KIND_PLAIN = {
     "base": "Flagged by the main detector",
@@ -86,7 +94,8 @@ def citation(entry: dict) -> dict:
             "n": p.get("n") if isinstance(p.get("n"), int) else None,
             "population": p.get("description") or None, "device": entry.get("device"),
             "applies_to_apple_watch": entry.get("applies_to_apple_watch"),
-            "grade": entry.get("evidence_grade"), "note": entry.get("notes")}
+            "grade": entry.get("evidence_grade"), "note": entry.get("notes"),
+            "evidence_type": entry.get("evidence_type"), "timescale": entry.get("timescale")}
 
 
 def top_match(stretch: dict, by_id: dict) -> dict | None:
@@ -135,8 +144,69 @@ def parse_operating_point(op: str | None) -> dict:
     return out
 
 
+TREND_UNITS = {"resting_hr": "bpm", "night_hr": "bpm", "hrv_sdnn_night": "ms", "hrv_mesor": "ms", "hrv_amplitude": "ms",
+               "resp_rate_night": "breaths/min", "wrist_temp": "degC", "steps": "steps/day", "sleep_hours": "h"}
+ETYPE_PLAIN = {"prediction": "Prediction study", "within_person_change": "Within-person change",
+               "cross_sectional_association": "Association only (group difference, no timing)"}
+
+
+def trend_signal(d: dict) -> dict:
+    s = d["signal"]
+    return {"signal": s, "label": SIGNAL_PLAIN.get(s, s.replace("_", " ")), "direction": d["direction"],
+            "shift_sd": round(float(d["z"]), 2), "change": round(float(d["native"]), 3), "unit": TREND_UNITS.get(s),
+            "slope_per_week": round(float(d["slope_week"]), 4)}
+
+
+def trend_match(m: dict | None, by_id: dict) -> dict | None:
+    if not m or m.get("id") not in by_id:
+        return None
+    e, c = by_id[m["id"]], by_id[m["id"]]["citation"]
+    plain = CLASS_PLAIN.get(m["condition_class"], "a published pattern")
+    sig = m.get("signals", [])
+    item = lambda r: signal_item({"signal": r["signal"], "direction": r["direction"], "z": r["z"]})
+    return {"evidence_id": m["id"], "condition_class": m["condition_class"],
+            "label_plain": f"{plain[0].upper()}{plain[1:]} ({first_author(c['authors'])} {c['year']})",
+            "similarity": round(float(m["similarity"]), 3), "evidence_type": e.get("evidence_type"),
+            "evidence_type_plain": ETYPE_PLAIN.get(e.get("evidence_type"), "Study"),
+            "agreeing": [item(r) for r in sig if r["agreement"] > 0],
+            "disagreeing": [item(r) for r in sig if r["agreement"] < 0],
+            "citation": citation(e)}
+
+
+def trend_conf(c: dict) -> dict:
+    return {k: c.get(k) for k in ("season", "quarter", "gym_per_week", "gym_per_week_before", "travel_days_away")}
+
+
+def _d(x) -> str:
+    return str(x)[:10]
+
+
+def build_slow_trends(tr: dict, by_id: dict) -> dict:
+    cal = tr["calibration"]
+    fmr = cal.get("false_match_rate")
+    cur = [{"weeks": int(r["weeks"]), "start": _d(r["start"]), "end": _d(r["end"]),
+            "drifting": [trend_signal(d) for d in r["drifts"]],
+            "top_match": trend_match(r["top_match"], by_id) if r.get("matched") else None,
+            "best_similarity": None if not r.get("top_match") else round(float(r["top_match"]["similarity"]), 3),
+            "confounders": trend_conf(r["confounders"]),
+            "changepoints": [_d(x) for x in r.get("changepoints", [])]} for r in tr["current"]]
+    eps = [{"start": _d(e["start"]), "end": _d(e["end"]), "weeks_window": int(e["weeks_window"]),
+            "similarity": round(float(e["similarity"]), 3),
+            "drifting": [trend_signal(d) for d in e["drifts"]],
+            "top_match": trend_match(e["top_match"], by_id),
+            "confounders": trend_conf(e["confounders"]),
+            "changepoints": [_d(x) for x in e.get("changepoints", [])]} for e in tr["episodes"]]
+    return {"threshold": tr["threshold"], "false_match_rate": fmr, "random_windows": cal.get("n"),
+            "chronic_entries": tr.get("n_chronic_entries"), "baseline_days": tr.get("baseline_days"),
+            "window_weeks": tr.get("window_weeks"),
+            "plain": (f"Weeks-to-months drifts against the {tr.get('baseline_days')} days before each window. "
+                      f"A drift counts as resembling a study only at similarity {tr['threshold']} or more; "
+                      + (f"{fmr:.0%} of {cal.get('n')} shuffled random windows reach that bar." if fmr is not None else "")),
+            "current": cur, "episodes": eps}
+
+
 def build_app_report(matches: dict, detector: dict | None = None, entries: list[dict] | None = None,
-                     now: dt.datetime | None = None) -> dict:
+                     now: dt.datetime | None = None, trends: dict | None = None) -> dict:
     entries = entries if entries is not None else load_evidence()
     by_id = {e["id"]: e for e in entries}
     cal = matches["calibration"]
@@ -181,6 +251,7 @@ def build_app_report(matches: dict, detector: dict | None = None, entries: list[
                        "classes": watch.get("classes") or {},
                        "plain": "Single unusual nights below the alert bar. Internal only; never an alert by itself."},
         "stretches": stretches,
+        **({"slow_trends": build_slow_trends(trends, by_id)} if trends else {}),
     }
 
 
@@ -194,9 +265,11 @@ def load_detector(report_dir: Path | None) -> dict | None:
     return {"operating_point": d.get("operating_point"), "scored_nights": d.get("scored_nights")}
 
 
-def write_app_report(match_dir: Path, out: Path, detector_report: Path | None = None) -> dict:
+def write_app_report(match_dir: Path, out: Path, detector_report: Path | None = None,
+                     trend_dir: Path | None = None) -> dict:
     matches = json.loads((Path(match_dir) / "matches.json").read_text())
-    rep = build_app_report(matches, load_detector(detector_report))
+    trends = json.loads((Path(trend_dir) / "trends.json").read_text()) if trend_dir else None
+    rep = build_app_report(matches, load_detector(detector_report), trends=trends)
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(out.suffix + ".tmp")

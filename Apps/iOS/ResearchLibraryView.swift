@@ -102,6 +102,12 @@ struct EvidenceRow: View {
                     .accessibilityElement(children: .combine)
                 }
             }
+            if let typeText = entry.evidenceTypePlain {
+                LibraryLine(title: entry.isAssociationOnly ? "Association only" : "Evidence type", text: typeText)
+            }
+            if let scale = entry.timescalePlain {
+                LibraryLine(title: "Timescale", text: scale)
+            }
             if let timing = entry.timing {
                 LibraryLine(title: "Timing", text: timing)
             }

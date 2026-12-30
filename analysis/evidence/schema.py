@@ -26,7 +26,20 @@ CONDITION_CLASSES = {
     "alcohol",
     "vaccination_response",
     "cardiovascular_rhythm",
+    "systemic_inflammation",
+    "long_covid_post_viral",
+    "sleep_disordered_breathing",
+    "metabolic_risk",
+    "mood_depression",
+    "cardiovascular_risk",
 }
+# How strong a claim the study can support (shown in the app):
+#   prediction = forecasts or detects an outcome (prospective, or tested on held-out data);
+#   within_person_change = signals change inside the same people around an event;
+#   cross_sectional_association = people with X differ from people without X (no timing, no causation).
+EVIDENCE_TYPES = {"prediction", "within_person_change", "cross_sectional_association"}
+# acute = days (matched against flagged stretches); chronic = weeks to months (matched against slow trends).
+TIMESCALES = {"acute", "chronic"}
 SKIPPED_CLASSES = {"menstrual"}
 GRADES = {"A", "B", "C"}
 DIRECTIONS = {"up", "down", "either"}
@@ -37,7 +50,10 @@ KNOWN_FEATURES = {
     "wrist_temp", "spo2_night_median", "spo2_night_min", "sleep_hours", "sleep_efficiency", "steps",
     "hrv_mesor", "hrv_amplitude", "dipping", "sri", "act_amp", "iv",
 }
-REQUIRED = ["id", "citation", "study_type", "population", "device", "condition_class", "signals",
+# Named in entries but not computed from the current HealthKit reads (count as missing; see README).
+UNCOMPUTED_FEATURES = {"vo2max", "activity_temp_coupling", "breathing_disturbances", "irregular_rhythm_notification", "sleep_rem_pct",
+                       "sleep_light_pct"}
+REQUIRED = ["id", "citation", "study_type", "population", "device", "condition_class", "evidence_type", "timescale", "signals",
             "performance", "evidence_grade", "applies_to_apple_watch", "notes"]
 CITATION_REQUIRED = ["authors", "year", "title", "venue", "url"]
 # Words that would turn a resemblance note into a clinical statement.
@@ -84,6 +100,10 @@ def validate_entry(e: dict) -> list[str]:
         errs.append(f"{eid}: condition_class {cls} is out of scope")
     elif cls not in CONDITION_CLASSES:
         errs.append(f"{eid}: unknown condition_class {cls}")
+    if e.get("evidence_type") not in EVIDENCE_TYPES:
+        errs.append(f"{eid}: evidence_type must be one of {sorted(EVIDENCE_TYPES)}")
+    if e.get("timescale") not in TIMESCALES:
+        errs.append(f"{eid}: timescale must be acute or chronic")
     if e.get("evidence_grade") not in GRADES:
         errs.append(f"{eid}: evidence_grade must be A, B or C")
     if not isinstance(e.get("applies_to_apple_watch"), bool):
@@ -165,6 +185,13 @@ def known_refs(entries: list[dict]) -> set[str]:
         for ref in (c.get("doi"), c.get("pmid")):
             if ref:
                 out.add(str(ref).lower())
+    return out
+
+
+def counts_by(entries: list[dict], key: str) -> dict:
+    out: dict = {}
+    for e in entries:
+        out[e.get(key)] = out.get(e.get(key), 0) + 1
     return out
 
 
