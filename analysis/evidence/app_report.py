@@ -18,11 +18,16 @@ import os
 import re
 from pathlib import Path
 
+from analysis.anomaly.locked_config import KNOWN_LIMITS as LOCKED_LIMITS
+
 from .schema import load_evidence
 
 SCHEMA_VERSION = 2  # v2 adds slow_trends and citation evidence_type/timescale; v1 files stay readable
 SCHEMA_PATH = Path(__file__).resolve().parent / "app_report.schema.json"
 DISCLAIMER = "Research resemblance only, for personal experiments. Not a diagnosis or medical advice."
+# Known limits of the locked alerter (analysis/anomaly/locked_config.py). Shown by the app through
+# detector.plain, which the Insights screen lists; the app's disclaimer line itself is built in.
+KNOWN_LIMITS = list(LOCKED_LIMITS)
 
 CLASS_PLAIN = {
     "covid19": "a pattern seen before COVID-19 symptoms",
@@ -141,6 +146,7 @@ def parse_operating_point(op: str | None) -> dict:
     if out["exit_sd"] is not None:
         plain.append(f"It ends after 2 nights back within {out['exit_sd']:g} SD of normal"
                      + (f", and lasts at most {out['max_nights']} nights." if out["max_nights"] else "."))
+    plain.extend(KNOWN_LIMITS)
     out["plain"] = plain
     return out
 
@@ -251,7 +257,7 @@ def build_app_report(matches: dict, detector: dict | None = None, entries: list[
         "schema_version": SCHEMA_VERSION,
         "generated_at": now.astimezone(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         "source_generated": matches.get("generated"),
-        "disclaimer": DISCLAIMER,
+        "disclaimer": DISCLAIMER + " " + " ".join(KNOWN_LIMITS),
         "detector": det,
         "matching": {"threshold": cal["threshold"], "false_match_rate": cal["false_match_rate"],
                      "random_windows": cal["n"], "floor": cal.get("floor"),

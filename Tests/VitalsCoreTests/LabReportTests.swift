@@ -9,7 +9,7 @@ let syntheticReportJSON = """
      "schema_version": 2,
      "generated_at": "2030-03-01T12:00:00Z",
      "source_generated": "2030-03-01T04:00:00",
-     "disclaimer": "Research resemblance only, for personal experiments. Not a diagnosis or medical advice.",
+     "disclaimer": "Research resemblance only, for personal experiments. Not a diagnosis or medical advice. Smallest reliably caught change (MDE): 2.0 SD at 80% clean detection. Onset hit rate 0.61 at a 1.5 SD change. Median lead 0 to +1 night. Personal experiment; not a diagnosis.",
      "detector": {
       "operating_point": "kofn_k2|p91|x0.5|L10|W30",
       "baseline_nights": 30,
@@ -21,7 +21,11 @@ let syntheticReportJSON = """
        "Each night is compared with your own last 30 nights with data.",
        "A night scores high when at least 2 signals are unusual at once.",
        "A stretch starts when the score is in your top 9% on 2 of 3 nights.",
-       "It ends after 2 nights back within 0.5 SD of normal, and lasts at most 10 nights."
+       "It ends after 2 nights back within 0.5 SD of normal, and lasts at most 10 nights.",
+       "Smallest reliably caught change (MDE): 2.0 SD at 80% clean detection.",
+       "Onset hit rate 0.61 at a 1.5 SD change.",
+       "Median lead 0 to +1 night.",
+       "Personal experiment; not a diagnosis."
       ],
       "scored_nights": 400
      },

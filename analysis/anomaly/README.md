@@ -177,3 +177,30 @@ within 5 calendar days, (b) a one-night fast path (kofn at p98, or RHR / wrist-t
 (c) an internal early-watch tier capped at 4 starts per 30 nights. A change is kept only if it
 improves onset lead (or onset hit with no lead loss) and alert starts stay <= 1 per 30 scored nights.
 Jetson: `bash analysis/anomaly/jetson/run_v4.sh` runs tests, v4, then v5 (one PASS/FAIL line).
+
+## Locked alerter (ML Ideas R&D sign-off, 2026-12-30)
+
+The single source of truth is `analysis/anomaly/locked_config.py` (asserted by
+`analysis/test_locked_config.py`):
+
+- Alerter: `kofn_k2`, entry at the 91st percentile, exit 0.5 score-SD below entry, max length 10
+  scored nights, baseline = fixed trailing window of 30 observed nights.
+- Isolation Forest: severity tag on active alerts only; it never starts or ends an alert.
+- Watch tier: one night above the kofn 70th percentile, outside an alert. Internal only
+  (dashboard or morning summary), never a push alert.
+- Dipping, HRV cosinor, sleep regularity (SRI), rest-activity and steps stay out of the alerter;
+  they are trend panels only.
+
+Diagnostics: `python -m analysis.anomaly.lock_diagnostics --export EXPORT.zip --out DIR`
+(watch-tier precision by year and the per-year MDE diagnosis; aggregates only).
+
+### Known limits
+
+- Smallest reliably caught change (MDE): 2.0 SD at 80% clean detection.
+- Onset hit rate 0.61 at a 1.5 SD change.
+- Median lead 0 to +1 night.
+- Personal experiment; not a diagnosis.
+
+Later, not now: a CuSum slow-drift channel on resting HR and temperature, and re-evaluation at
+90 days live or once 5 or more events are logged (used only to check hits and lead, no tuning
+below 5 events).
