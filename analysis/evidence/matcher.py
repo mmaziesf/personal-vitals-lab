@@ -399,10 +399,9 @@ def run_evidence_match(export_path: Path, report_dir: Path, out_root: Path, gym_
     for w in wins:
         w.peak = peak_day(score, w.start, w.end)
     if watch_pct is None:
-        v5 = report_dir / "run_v5.json"
-        watch_pct = 70.0
-        if v5.exists():
-            watch_pct = float(json.loads(v5.read_text()).get("watch_pct") or 70.0)
+        from analysis.anomaly.locked_config import WATCH_PCT
+
+        watch_pct = WATCH_PCT  # locked internal watch tier (p70)
     watches = watch_starts(score, scored, watch_pct, wins)
 
     gym_days = None

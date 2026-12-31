@@ -39,7 +39,7 @@ from .shaping import Shape, local_run, real_run, thresholds
 from .stability import OFFSETS, jaccard
 from .v2detectors import full_scores
 
-BASE = Shape("kofn_k2", 91.0, 0.5, 10)
+from .locked_config import BASELINE_WINDOW, LOCKED_SHAPE as BASE, WATCH_PCT  # locked 2026-12-30
 WATCH_PCTS = tuple(float(x) for x in range(70, 91, 2))
 MAX_STARTS = 1.0
 _G: dict = {}
@@ -152,7 +152,7 @@ def run_v5(export_path: Path, out_dir: Path, tz: str = "America/Los_Angeles", ep
     events = load_events(export.events, tz, episodes_csv)
     illness = events[events["category"] == "illness"].reset_index(drop=True)
     start = pd.Timestamp(era_b) if era_b else era_b_start(daily)
-    frame = build_frame(daily, start, window=30)
+    frame = build_frame(daily, start, window=BASELINE_WINDOW)
     scores, cache = _frame_scores(frame)
     _G.clear()
     _G.update(frame=frame, scores=scores, cache=cache, daily=daily, start=start)
@@ -172,7 +172,8 @@ def run_v5(export_path: Path, out_dir: Path, tz: str = "America/Los_Angeles", ep
         wstarts[sh.watch_pct] = per30(frame, rr["watch_entries"])
         if wp is None and wstarts[sh.watch_pct] <= 4.0:
             wp = sh.watch_pct
-    wp = wp or max(WATCH_PCTS)
+    calibrated_wp = wp or max(WATCH_PCTS)
+    wp = WATCH_PCT  # locked: the internal watch tier stays at p70
     shapes = variants(wp)
     got = mapf(_real_job, list(shapes.items()))
     thr = {nm: th for nm, _, th, _ in got}
@@ -250,7 +251,7 @@ def run_v5(export_path: Path, out_dir: Path, tz: str = "America/Los_Angeles", ep
     if not kept:
         notes.append("No lead-time option improved lead within 1 start per 30 nights; the base alerter stays.")
     result = {"note": NOTE, "era_b_start": str(start.date()), "scored_nights": int(frame.scored_mask.sum()),
-              "watch_pct": wp, "watch_calibration": wstarts, "acute_injections": len(acute),
+              "watch_pct": wp, "watch_pct_calibrated": calibrated_wp, "watch_calibration": wstarts, "acute_injections": len(acute),
               "slow_injections": len(slow), "table": table, "keep": keep, "recommended": rec["variant"],
               "recommended_shape": rec["shape"], "per_year_mde": per_year, "timings": timings, "notes": notes}
     (out_dir / "run_v5.json").write_text(json.dumps(result, indent=2, default=str))

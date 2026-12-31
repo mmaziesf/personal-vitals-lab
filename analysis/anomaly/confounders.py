@@ -227,6 +227,7 @@ def exposure_window(days: pd.DatetimeIndex, events: pd.DatetimeIndex, lo: int = 
 def build_daily(export_path: Path, report_dir: Path, tz: str = "America/Los_Angeles"):
     from .features import build_features
     from .loader import load_export
+    from .locked_config import BASELINE_WINDOW
     from .pipeline_v4 import CARRY, OP
     from .rhythm import build_rhythm
     from .scoring import build_frame, era_b_start
@@ -239,7 +240,7 @@ def build_daily(export_path: Path, report_dir: Path, tz: str = "America/Los_Ange
     full = daily.join(rh.drop(columns=[c for c in rh.columns if c in daily.columns]), how="left")
     start = era_b_start(daily)
     carry = [c for c in CARRY if c in full.columns]
-    frame = build_frame(full, start, window=30, extra=[], carry=carry)
+    frame = build_frame(full, start, window=BASELINE_WINDOW, extra=[], carry=carry)
     scores, cache = full_scores(frame, seeds=range(1), n_estimators=10)
     thr = thresholds(frame, scores, cache, OP)
     run = real_run(frame, OP, thr)

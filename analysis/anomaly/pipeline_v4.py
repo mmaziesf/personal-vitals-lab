@@ -57,7 +57,7 @@ CHANNEL_SETS = {"base": [], **{f"+{g}": cs for g, cs in GROUPS.items()}, "+all":
 CARRY = ["hrv_mesor", "hrv_amplitude", "hrv_acrophase", "day_hr", "sri", "midsleep", "midsleep_shift",
          "sleep_onset_sd", "sleep_offset_sd", "ra", "is_", "iv", "act_amp", "m10", "l5"]
 TRAILING = {"hrv_mesor": 5}
-OP = Shape("kofn_k2", 91.0, 0.5, 10)
+from .locked_config import BASELINE_WINDOW, LOCKED_SHAPE as OP  # locked 2026-12-30
 MULTI_EXT = {**MULTI, "hrv_mesor": -1.0}
 LIT = {"lit_hr": {"resting_hr": 5.0, "night_hr": 5.0},
        "lit_hr_day": {"resting_hr": 5.0, "night_hr": 5.0, "day_hr": 5.0},
@@ -255,7 +255,7 @@ def run_v4(export_path: Path, out_dir: Path, tz: str = "America/Los_Angeles", ep
     start = pd.Timestamp(era_b) if era_b else era_b_start(daily)
     sets = dict(sets or CHANNEL_SETS)
     carry = [c for c in CARRY if c in full.columns]
-    frames = {nm: build_frame(full, start, window=30, extra=cs, carry=carry) for nm, cs in sets.items()}
+    frames = {nm: build_frame(full, start, window=BASELINE_WINDOW, extra=cs, carry=carry) for nm, cs in sets.items()}
     _G.clear()
     _G.update(frames=frames)
     _, OPthr, OPreal = _set_job("base")[1:]
@@ -390,7 +390,7 @@ def run_v4(export_path: Path, out_dir: Path, tz: str = "America/Los_Angeles", ep
             ref_days = set(frames[nm].days[reals[nm]["alert"]])
             js = []
             for off in OFFSETS:
-                fr = build_frame(full, start + pd.Timedelta(days=off), window=30, extra=sets[nm], carry=carry)
+                fr = build_frame(full, start + pd.Timedelta(days=off), window=BASELINE_WINDOW, extra=sets[nm], carry=carry)
                 sc, cc = full_scores(fr, seeds=range(1), n_estimators=10)
                 th = thresholds(fr, sc, cc, shapes[nm])
                 o = real_run(fr, shapes[nm], th)
